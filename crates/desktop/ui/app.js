@@ -553,8 +553,10 @@
   // Each reads one screen and returns what changed. Nothing is stored until `load` knows the answer is still wanted.
   const LOADERS = {
     async overview(id) {
-      const boxes = await readBoxes(runtimes()), stats = await invoke("stats", { id });
-      return { boxes, listed: true, stats, samples: [...S.samples, stats].slice(-60) };
+      // Apps shows this list at once, so it needs to know whose apps these are.
+      const names = runtimes(), runtime = names.includes(S.runtime) ? S.runtime : names[0];
+      const boxes = await readBoxes(names), stats = await invoke("stats", { id });
+      return { runtime, boxes, listed: true, stats, samples: [...S.samples, stats].slice(-60) };
     },
     async containers(id) {
       const names = runtimes(), runtime = names.includes(S.runtime) ? S.runtime : names[0];
