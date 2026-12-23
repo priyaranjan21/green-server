@@ -157,7 +157,7 @@
   }
 
   /* One server */
-  const supportButtons = () => html`${S.support.donate ? html`<button data-act="support" data-page="donate">${icon("heart")}Support this project</button>` : ""}${S.support.code ? html`<button data-act="support" data-page="code">${icon("external-link")}See the code on GitHub</button>` : ""}`;
+  const supportButtons = () => html`${S.support.donate ? html`<button data-act="support" data-page="donate">${icon("heart")}Support this project</button>` : ""}${S.support.guide ? html`<button data-act="support" data-page="guide">${icon("external-link")}Read the guide</button>` : ""}${S.support.code ? html`<button data-act="support" data-page="code">${icon("external-link")}See the code on GitHub</button>` : ""}`;
   const support = () => html`<section class="block" data-key="support"><h2>About Green Server</h2><p class="lead">See what Green Server does with your data${S.support.donate ? ", or help keep it going" : ""}.</p><div class="row">${supportButtons()}<button data-act="about" data-page="privacy" aria-haspopup="dialog">${icon("shield-check")}Privacy policy</button></div></section>`;
   const TABS = [["overview", "Overview", "layout-dashboard"], ["terminal", "Terminal", "square-terminal"], ["containers", "Apps", "boxes"], ["kubernetes", "Kubernetes", "ship-wheel"], ["files", "Files", "folder"], ["network", "Ports", "waypoints"], ["backups", "Backups", "archive"], ["logs", "Logs", "scroll-text"], ["settings", "Settings", "settings"]];
   function serverTop(one) {

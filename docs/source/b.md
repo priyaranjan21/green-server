@@ -524,7 +524,8 @@ Press the **i** icon beside the name Green Server. It’s there on every page.
 
 | Button | What it opens |
 |---|---|
-| **Support this project** | The Ko-fi page, where you can give something towards the work |
+| **Support this project** | The payment page, where you can give something towards the work |
+| **Read the guide** | This documentation |
 | **See the code on GitHub** | The source code of Green Server |
 | **Privacy policy** | What stays on your PC, what is downloaded, and what passes through Cloudflare or Tailscale |
 

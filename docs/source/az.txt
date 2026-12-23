@@ -46,6 +46,7 @@ Ports | Ports | Reach a server’s app from your PC | ports
 Privacy policy | About, Settings | What stays on your PC and what doesn’t | about-app
 Python | Files | Run a Python project with one button | host-python
 Quick sizes | New server, Settings | Keep my computer fast, or Give the server more | first-server
+Read the guide | About, Settings | Opens this documentation | about-app
 Remove an address | Go live | Delete a web address made on your own domain | remove-an-address
 Restart policy | Apps | Bring an app back after a crash or restart | run-an-app
 Restore | Backups, First page | Make a new server from a backup | restore
@@ -56,7 +57,7 @@ Services | Kubernetes | Fixed addresses for pods | the-lists
 SSH command | Overview, Ports | Log in with other programs | ssh
 Start and Stop | Top of the page | Power on, or shut down safely | start-and-stop
 Stop sharing | Green bar | Close a public link at once | stop-sharing
-Support this project | About, Settings | Opens the Ko-fi page | about-app
+Support this project | About, Settings | Opens the payment page | about-app
 Temporary link | Go live | A free public address without an account | temporary-link
 Terminal | Terminal | A Linux shell with several tabs | terminal
 Tray icon | Next to the clock | Open or close Green Server | background

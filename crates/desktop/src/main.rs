@@ -363,7 +363,9 @@ fn open_page(app: State<App>, provider: String, page: Page) -> Result<()> {
 }
 
 /// Green Server's own pages. While an address is empty, the window shows no button for it.
-const DONATE: &str = "https://ko-fi.com/priyaranjan";
+/// The donation page only sends visitors on, so the service behind it can change without a release.
+const DONATE: &str = "https://priyaranjan21.github.io/green-server/donate/";
+const GUIDE: &str = "https://priyaranjan21.github.io/green-server/";
 const CODE: &str = "https://github.com/priyaranjan21/green-server";
 /// The same file that GitHub shows, built in so that it can be read without internet.
 const PRIVACY: &str = include_str!("../../../PRIVACY.md");
@@ -372,6 +374,7 @@ const PRIVACY: &str = include_str!("../../../PRIVACY.md");
 #[serde(rename_all = "lowercase")]
 enum Support {
     Donate,
+    Guide,
     Code,
 }
 
@@ -379,6 +382,7 @@ impl Support {
     fn address(self) -> Option<&'static str> {
         let address = match self {
             Self::Donate => DONATE,
+            Self::Guide => GUIDE,
             Self::Code => CODE,
         };
         address.starts_with("https://").then_some(address)
@@ -388,6 +392,7 @@ impl Support {
 #[derive(Serialize)]
 struct SupportPages {
     donate: bool,
+    guide: bool,
     code: bool,
     version: &'static str,
     privacy: &'static str,
@@ -397,6 +402,7 @@ struct SupportPages {
 fn support_pages() -> SupportPages {
     SupportPages {
         donate: Support::Donate.address().is_some(),
+        guide: Support::Guide.address().is_some(),
         code: Support::Code.address().is_some(),
         version: env!("CARGO_PKG_VERSION"),
         privacy: PRIVACY,

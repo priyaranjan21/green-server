@@ -2,7 +2,7 @@
 
 **Turn your Windows PC into a real Linux server, without giving up your PC.**
 
-[Support this project on Ko-fi](https://ko-fi.com/priyaranjan)
+[Documentation](https://priyaranjan21.github.io/green-server/) · [Download](https://github.com/priyaranjan21/green-server/releases/latest) · [Support this project](https://priyaranjan21.github.io/green-server/donate/)
 
 ![Green Server showing a running server as a house with one lit window for each app](docs/img/overview.webp)
 
@@ -48,7 +48,7 @@ To remove Green Server, delete your servers and backups in the app if you no lon
 
 ## Guides
 
-The full documentation, with tutorials for every feature, is in [`docs`](docs). Download the folder and open `index.html`.
+The full documentation, with tutorials for every feature, is at [priyaranjan21.github.io/green-server](https://priyaranjan21.github.io/green-server/). Its source is in [`docs`](docs).
 
 ## Security
 
@@ -93,7 +93,7 @@ cargo deny check
 
 ## Support this project
 
-Green Server is free. If it saves you a hosting bill or teaches you something, you can [support its development on Ko-fi](https://ko-fi.com/priyaranjan). Starring the repository and telling a friend help too.
+Green Server is free. If it saves you a hosting bill or teaches you something, you can [support its development](https://priyaranjan21.github.io/green-server/donate/). Starring the repository and telling a friend help too.
 
 ## Contribute
 
