@@ -20,6 +20,8 @@ Green Server turns a Windows computer into a real server. It creates Ubuntu Linu
 6. **Your apps.** Each lit window in the house is one running app.
 7. **This computer.** What your PC has in total.
 
+The **i** icon beside the name Green Server opens [About](#about-app), on every page.
+
 ## Words used in these pages
 
 | Word | Meaning |
@@ -150,7 +152,10 @@ Green Server is young. This page says plainly what has been tried on real server
 | Hosting and Balanced sizes | {ok} |
 | Going back to the old size when a new one fails to start | {no} |
 | Free permanent address (Tailscale) | {ok} |
-| My own domain (Cloudflare) | {ok} |
+| Inviting people to a temporary link | {part} Strangers are asked to sign in. Opening the link with an emailed code hasn’t been tried |
+| My own domain (Cloudflare), with https and removing an address | {ok} |
+| Disconnecting a Cloudflare account | {no} |
+| Opening by itself when you sign in to Windows | {no} |
 | Keep awake, laptop sleep, low battery shutdown | {no} |
 
 ## Not available

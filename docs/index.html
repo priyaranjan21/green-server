@@ -143,6 +143,7 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 <a href="#power">Power and battery</a>
 <a href="#background">Closing and the background</a>
 <a href="#logs">Logs</a>
+<a href="#about-app">About, support and privacy</a>
 <a href="#delete-server">Delete a server</a>
 <h2>Reference</h2>
 <a href="#a-to-z">All features, A to Z</a>
@@ -187,6 +188,7 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 <li><strong>Your apps.</strong> Each lit window in the house is one running app.</li>
 <li><strong>This computer.</strong> What your PC has in total.</li>
 </ol>
+<p>The <strong>i</strong> icon beside the name Green Server opens <a href="#about-app">About</a>, on every page.</p>
 <h2 id="words-used-in-these-pages" data-name="Words used in these pages">Words used in these pages<a class="link" href="#words-used-in-these-pages" aria-label="Link to Words used in these pages">#</a></h2>
 <div class="scroll"><table>
 <thead>
@@ -405,8 +407,20 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 <td><span class="state ok">Tested</span></td>
 </tr>
 <tr>
-<td>My own domain (Cloudflare)</td>
+<td>Inviting people to a temporary link</td>
+<td><span class="state part">Partly tested</span> Strangers are asked to sign in. Opening the link with an emailed code hasn’t been tried</td>
+</tr>
+<tr>
+<td>My own domain (Cloudflare), with https and removing an address</td>
 <td><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td>Disconnecting a Cloudflare account</td>
+<td><span class="state no">Not tested yet</span></td>
+</tr>
+<tr>
+<td>Opening by itself when you sign in to Windows</td>
+<td><span class="state no">Not tested yet</span></td>
 </tr>
 <tr>
 <td>Keep awake, laptop sleep, low battery shutdown</td>
@@ -743,7 +757,7 @@ spec:
 <ul>
 <li>Press <strong>Start server</strong> at the top or on <strong>Overview</strong>.</li>
 <li>Press <strong>Stop</strong> to shut down safely, as with a power button. It can take up to two minutes. Public links close.</li>
-<li>Press <strong>Force off</strong>, then <strong>Cut the power now</strong>, only when Stop doesn’t work. Unsaved data in the server is lost.</li>
+<li>Press <strong>Force off</strong>, then <strong>Cut the power now</strong>, only when Stop doesn’t work. Unsaved data in the server is lost. If the server hangs, this can take 15 seconds or more.</li>
 </ul>
 <p>Apps with <strong>Start again after a crash or a restart</strong> ticked come back with the server. In our tests Docker was ready about 30 seconds after a start, and Kubernetes after about 43.</p>
 <h2 id="add-another-server" data-name="Add another server">Add another server<a class="link" href="#add-another-server" aria-label="Link to Add another server">#</a></h2>
@@ -1299,14 +1313,14 @@ kubectl describe deployment web
 <li>Read the terms and the privacy policy. Tick the box if you accept them.</li>
 <li>Press <strong>Go live</strong>.</li>
 </ol>
-<figure><button type="button" aria-label="Enlarge picture"><img src="img/live-form.webp" width="534" height="932" loading="lazy" alt="The form for a temporary link."></button><figcaption>The form for a temporary link.</figcaption></figure>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/live-form.webp" width="534" height="916" loading="lazy" alt="The form for a temporary link."></button><figcaption>The form for a temporary link.</figcaption></figure>
 
 <p>Making the link can take a few minutes. Then a green bar shows the address on every tab, so you never forget that something is public.</p>
 <figure><button type="button" aria-label="Enlarge picture"><img src="img/live-on.webp" width="573" height="129" loading="lazy" alt="Copy the link, open it, or stop sharing."></button><figcaption>Copy the link, open it, or stop sharing.</figcaption></figure>
 
 <h2 id="free-permanent-address" data-name="Free permanent address">Free permanent address<a class="link" href="#free-permanent-address" aria-label="Link to Free permanent address">#</a></h2>
 <p>This uses Tailscale Funnel. The address stays the same, and each server can share one app this way.</p>
-<figure><button type="button" aria-label="Enlarge picture"><img src="img/live-tailscale.webp" width="534" height="840" loading="lazy" alt="The form for a permanent address."></button><figcaption>The form for a permanent address.</figcaption></figure>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/live-tailscale.webp" width="534" height="823" loading="lazy" alt="The form for a permanent address."></button><figcaption>The form for a permanent address.</figcaption></figure>
 
 <ol>
 <li>Choose <strong>Free permanent address</strong>, read the terms and press <strong>Go live</strong>.</li>
@@ -1324,7 +1338,7 @@ kubectl describe deployment web
 
 <h2 id="my-own-domain" data-name="My own domain">My own domain<a class="link" href="#my-own-domain" aria-label="Link to My own domain">#</a></h2>
 <p>For a domain you already own and use with Cloudflare.</p>
-<figure><button type="button" aria-label="Enlarge picture"><img src="img/live-domain.webp" width="534" height="999" loading="lazy" alt="The form, once Cloudflare is connected."></button><figcaption>The form, once Cloudflare is connected.</figcaption></figure>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/live-domain.webp" width="534" height="1099" loading="lazy" alt="The form, once Cloudflare is connected."></button><figcaption>The form, once Cloudflare is connected.</figcaption></figure>
 
 <ol>
 <li>Choose <strong>My own domain</strong>, read the terms and press <strong>Connect Cloudflare</strong>.</li>
@@ -1332,10 +1346,19 @@ kubectl describe deployment web
 <li>Back in Green Server, type an address such as <code>shop.example.com</code>. Press <strong>Go live</strong>. In our test the page opened in under a minute.</li>
 </ol>
 <p>Green Server creates the address and never replaces one that’s already in use, so your existing website stays as it is. It keeps a key for that one domain, encrypted on your PC, until you press <strong>Disconnect</strong>.</p>
-<p>After <strong>Stop sharing</strong>, the address itself stays in your Cloudflare account. Visitors see a Cloudflare error page until you go live again. If you no longer want the address, delete its DNS record in Cloudflare.</p>
-<div class="admonition note">
-<p class="admonition-title">What the app says</p>
-<p>The app may still call this choice “not tested with a real account yet”, as in the picture. It has since passed a test with one.</p>
+<p>Visitors who type <code>http://</code> are sent to the secure <code>https://</code> address.</p>
+<h3 id="remove-an-address" data-name="Remove an address">Remove an address<a class="link" href="#remove-an-address" aria-label="Link to Remove an address">#</a></h3>
+<p>After <strong>Stop sharing</strong>, the address stays in your Cloudflare account, ready for next time. Until then, visitors see an error page from Cloudflare. To remove it for good:</p>
+<ol>
+<li>Press <strong>Stop sharing</strong> in the bar.</li>
+<li>Press <strong>Go live</strong> next to an app and choose <strong>My own domain</strong>.</li>
+<li>Under <strong>Addresses Green Server made</strong>, press <strong>Remove</strong>, then <strong>Remove for good</strong>.</li>
+</ol>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/addresses.webp" width="472" height="126" loading="lazy" alt="Each address that Green Server made has its own Remove button."></button><figcaption>Each address that Green Server made has its own Remove button.</figcaption></figure>
+
+<div class="admonition warning">
+<p class="admonition-title">Remove first, disconnect later</p>
+<p>After <strong>Disconnect</strong>, Green Server can’t remove addresses any more. You would have to delete the DNS records in Cloudflare yourself.</p>
 </div>
 <h2 id="stop-sharing" data-name="Stop sharing">Stop sharing<a class="link" href="#stop-sharing" aria-label="Link to Stop sharing">#</a></h2>
 <p>Press <strong>Stop sharing</strong> in the bar. Links also close when the server stops or Green Server closes. They never come back by themselves, not even with a schedule.</p>
@@ -1474,7 +1497,42 @@ kubectl describe deployment web
 
 <p>For one app’s messages, press <strong>Logs</strong> next to it in <a href="#apps">Apps</a>. For a pod, use the <a href="#kubernetes">Kubernetes</a> tab.</p>
 </div>
-<nav class="next" aria-label="More pages"><a href="#background"><span>Previous</span>Closing and the background</a><a href="#delete-server"><span>Next</span>Delete a server</a></nav>
+<nav class="next" aria-label="More pages"><a href="#background"><span>Previous</span>Closing and the background</a><a href="#about-app"><span>Next</span>About, support and privacy</a></nav>
+</article>
+<article id="about-app" data-name="About, support and privacy" data-group="Guides" hidden>
+<h1>About, support and privacy</h1>
+<div class="text">
+<p>Press the <strong>i</strong> icon beside the name Green Server. It’s there on every page.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/about.webp" width="465" height="160" loading="lazy" alt="The About panel."></button><figcaption>The About panel.</figcaption></figure>
+
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Support this project</strong></td>
+<td>The Ko-fi page, where you can give something towards the work</td>
+</tr>
+<tr>
+<td><strong>See the code on GitHub</strong></td>
+<td>The source code of Green Server</td>
+</tr>
+<tr>
+<td><strong>Privacy policy</strong></td>
+<td>What stays on your PC, what is downloaded, and what passes through Cloudflare or Tailscale</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first two open in your browser. The privacy policy opens inside the app, so you can read it without internet. All three are also at the bottom of <strong>Settings</strong>.</p>
+<p>The panel shows the version number too. Please mention it when you report a problem.</p>
+<h2 id="licence" data-name="Licence">Licence<a class="link" href="#licence" aria-label="Link to Licence">#</a></h2>
+<p>Green Server is free software under the GNU General Public License, version 3. You may use, change and share it. If you pass on a changed version, you have to share its code under the same licence. It comes without a warranty.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#logs"><span>Previous</span>Logs</a><a href="#delete-server"><span>Next</span>Delete a server</a></nav>
 </article>
 <article id="delete-server" data-name="Delete a server" data-group="Guides" hidden>
 <h1>Delete a server</h1>
@@ -1490,13 +1548,13 @@ kubectl describe deployment web
 
 <p>Backups are kept. Your other servers and the downloaded Ubuntu are not affected.</p>
 </div>
-<nav class="next" aria-label="More pages"><a href="#logs"><span>Previous</span>Logs</a><a href="#a-to-z"><span>Next</span>All features, A to Z</a></nav>
+<nav class="next" aria-label="More pages"><a href="#about-app"><span>Previous</span>About, support and privacy</a><a href="#a-to-z"><span>Next</span>All features, A to Z</a></nav>
 </article>
 <article id="a-to-z" data-name="All features, A to Z" data-group="Reference" data-toc=no hidden>
 <h1>All features, A to Z</h1>
 <div class="text">
 <p>Every feature, where to find it in the app, and the page that explains it.</p>
-<nav class="letters" aria-label="Letters"><a href="#letter-a">A</a> <a href="#letter-b">B</a> <a href="#letter-c">C</a> <a href="#letter-d">D</a> <a href="#letter-e">E</a> <a href="#letter-f">F</a> <a href="#letter-g">G</a> <a href="#letter-h">H</a> <a href="#letter-i">I</a> <a href="#letter-k">K</a> <a href="#letter-m">M</a> <a href="#letter-n">N</a> <a href="#letter-o">O</a> <a href="#letter-p">P</a> <a href="#letter-q">Q</a> <a href="#letter-r">R</a> <a href="#letter-s">S</a> <a href="#letter-t">T</a> <a href="#letter-u">U</a> <a href="#letter-v">V</a> <a href="#letter-w">W</a> <a href="#letter-y">Y</a></nav>
+<nav class="letters" aria-label="Letters"><a href="#letter-a">A</a> <a href="#letter-b">B</a> <a href="#letter-c">C</a> <a href="#letter-d">D</a> <a href="#letter-e">E</a> <a href="#letter-f">F</a> <a href="#letter-g">G</a> <a href="#letter-h">H</a> <a href="#letter-i">I</a> <a href="#letter-k">K</a> <a href="#letter-l">L</a> <a href="#letter-m">M</a> <a href="#letter-n">N</a> <a href="#letter-o">O</a> <a href="#letter-p">P</a> <a href="#letter-q">Q</a> <a href="#letter-r">R</a> <a href="#letter-s">S</a> <a href="#letter-t">T</a> <a href="#letter-u">U</a> <a href="#letter-v">V</a> <a href="#letter-w">W</a> <a href="#letter-y">Y</a></nav>
 
 <h2 id="letter-a" data-name="A">A<a class="link" href="#letter-a" aria-label="Link to A">#</a></h2>
 <div class="scroll"><table class="stack">
@@ -1508,6 +1566,11 @@ kubectl describe deployment web
 </tr>
 </thead>
 <tbody>
+<tr>
+<td data-l="Feature"><a href="#about-app">About panel</a></td>
+<td data-l="What it does">Version, support page, source code and privacy policy</td>
+<td data-l="Where">Icon beside the name</td>
+</tr>
 <tr>
 <td data-l="Feature"><a href="#sign-out">Account sign-in</a></td>
 <td data-l="What it does">Connect Tailscale or Cloudflare on their own pages</td>
@@ -1778,6 +1841,23 @@ kubectl describe deployment web
 </tr>
 </tbody>
 </table></div>
+<h2 id="letter-l" data-name="L">L<a class="link" href="#letter-l" aria-label="Link to L">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#licence">Licence</a></td>
+<td data-l="What it does">Free software under GPL 3.0</td>
+<td data-l="Where">About</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="letter-m" data-name="M">M<a class="link" href="#letter-m" aria-label="Link to M">#</a></h2>
 <div class="scroll"><table class="stack">
 <thead>
@@ -1875,6 +1955,11 @@ kubectl describe deployment web
 <td data-l="Where">Ports</td>
 </tr>
 <tr>
+<td data-l="Feature"><a href="#about-app">Privacy policy</a></td>
+<td data-l="What it does">What stays on your PC and what doesn’t</td>
+<td data-l="Where">About, Settings</td>
+</tr>
+<tr>
 <td data-l="Feature"><a href="#host-python">Python</a></td>
 <td data-l="What it does">Run a Python project with one button</td>
 <td data-l="Where">Files</td>
@@ -1908,6 +1993,11 @@ kubectl describe deployment web
 </tr>
 </thead>
 <tbody>
+<tr>
+<td data-l="Feature"><a href="#remove-an-address">Remove an address</a></td>
+<td data-l="What it does">Delete a web address made on your own domain</td>
+<td data-l="Where">Go live</td>
+</tr>
 <tr>
 <td data-l="Feature"><a href="#run-an-app">Restart policy</a></td>
 <td data-l="What it does">Bring an app back after a crash or restart</td>
@@ -1964,6 +2054,11 @@ kubectl describe deployment web
 <td data-l="Feature"><a href="#stop-sharing">Stop sharing</a></td>
 <td data-l="What it does">Close a public link at once</td>
 <td data-l="Where">Green bar</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#about-app">Support this project</a></td>
+<td data-l="What it does">Opens the Ko-fi page</td>
+<td data-l="Where">About, Settings</td>
 </tr>
 </tbody>
 </table></div>
@@ -2233,6 +2328,7 @@ kubectl describe deployment web
 <li><strong>No administrator rights</strong> are used to run servers.</li>
 <li><strong>Checked downloads.</strong> QEMU, Ubuntu and the tunnel programs are compared with known fingerprints.</li>
 <li><strong>No passwords.</strong> You sign in to Tailscale and Cloudflare on their own pages.</li>
+<li><strong>No tracking.</strong> The app has no account of its own and sends nothing about you to its makers. The <a href="#about-app">privacy policy</a> in the app has the details.</li>
 <li><strong>Nothing public by itself.</strong> Every public link starts with your click and ends with the server.</li>
 </ul>
 <h2 id="what-you-should-do" data-name="What you should do">What you should do<a class="link" href="#what-you-should-do" aria-label="Link to What you should do">#</a></h2>
@@ -2453,7 +2549,7 @@ kubectl describe deployment web
 <h3 id="will-it-slow-my-computer-down" data-name="Will it slow my computer down?">Will it slow my computer down?<a class="link" href="#will-it-slow-my-computer-down" aria-label="Link to Will it slow my computer down?">#</a></h3>
 <p>A running server uses the memory and processor you gave it. Press <strong>Personal</strong>, or stop the server, to get everything back.</p>
 <h3 id="does-it-cost-anything" data-name="Does it cost anything?">Does it cost anything?<a class="link" href="#does-it-cost-anything" aria-label="Link to Does it cost anything?">#</a></h3>
-<p>Green Server, QEMU, Ubuntu, Docker, Podman and k3s are free to use here. The temporary and permanent links are free for personal use. A domain of your own usually costs money each year.</p>
+<p>Green Server is free and open source. QEMU, Ubuntu, Docker, Podman and k3s are free to use here too. You can <a href="#about-app">support the project</a> if you like. The temporary and permanent links are free for personal use. A domain of your own usually costs money each year.</p>
 <h3 id="can-friends-on-my-wi-fi-open-my-app" data-name="Can friends on my Wi-Fi open my app?">Can friends on my Wi-Fi open my app?<a class="link" href="#can-friends-on-my-wi-fi-open-my-app" aria-label="Link to Can friends on my Wi-Fi open my app?">#</a></h3>
 <p>Not directly. Ports open on your PC only. Use a <a href="#temporary-link">temporary link</a>.</p>
 <h3 id="can-i-use-wsl-or-docker-desktop-at-the-same-time" data-name="Can I use WSL or Docker Desktop at the same time?">Can I use WSL or Docker Desktop at the same time?<a class="link" href="#can-i-use-wsl-or-docker-desktop-at-the-same-time" aria-label="Link to Can I use WSL or Docker Desktop at the same time?">#</a></h3>
@@ -2766,6 +2862,16 @@ engine.start(&amp;id)?;
 <td data-l="Method"><code>go_live_at(id, port, p, address)</code></td>
 <td data-l="Does">Same, on the person’s own domain</td>
 <td data-l="Follow with"><code>live(id)</code></td>
+</tr>
+<tr>
+<td data-l="Method"><code>addresses(p)</code></td>
+<td data-l="Does">Lists the addresses made on the person’s domain</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>remove_address(p, address)</code></td>
+<td data-l="Does">Removes one that isn’t live</td>
+<td data-l="Follow with"></td>
 </tr>
 <tr>
 <td data-l="Method"><code>go_offline(id, port)</code></td>

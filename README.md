@@ -30,7 +30,7 @@ Your servers work while your computer is awake. Web access, games and public lin
 
 This is a young project. Keep backups, and don't use it for anything that must never fail.
 
-What has been tested so far, on one Windows 11 Home laptop: Docker, Podman, Kubernetes, Node.js, Python, a database, a game server, backups with restore, and links through Tailscale and an own domain. These parts are written but not tested yet: sleep and wake, invitations by email code, removing an own-domain address, disconnecting an account, the folder picker, and start at sign-in. Nobody independent has reviewed the security.
+What has been tested so far, on one Windows 11 Home laptop: Docker, Podman, Kubernetes, Node.js, Python, a database, a game server, backups with restore, and links through Tailscale and an own domain, which can be removed again. These parts are written but not tested yet: sleep and wake, invitations by email code, disconnecting an account, the folder picker, and start at sign-in. Nobody independent has reviewed the security.
 
 ## Install
 

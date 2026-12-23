@@ -66,6 +66,7 @@ What protects your PC, and what is up to you.
 - **No administrator rights** are used to run servers.
 - **Checked downloads.** QEMU, Ubuntu and the tunnel programs are compared with known fingerprints.
 - **No passwords.** You sign in to Tailscale and Cloudflare on their own pages.
+- **No tracking.** The app has no account of its own and sends nothing about you to its makers. The [privacy policy](#about-app) in the app has the details.
 - **Nothing public by itself.** Every public link starts with your click and ends with the server.
 
 ## What you should do
@@ -153,7 +154,7 @@ Yes. Your server lives in your PC. When the PC is off or asleep, so are your app
 A running server uses the memory and processor you gave it. Press **Personal**, or stop the server, to get everything back.
 
 ### Does it cost anything?
-Green Server, QEMU, Ubuntu, Docker, Podman and k3s are free to use here. The temporary and permanent links are free for personal use. A domain of your own usually costs money each year.
+Green Server is free and open source. QEMU, Ubuntu, Docker, Podman and k3s are free to use here too. You can [support the project](#about-app) if you like. The temporary and permanent links are free for personal use. A domain of your own usually costs money each year.
 
 ### Can friends on my Wi-Fi open my app?
 Not directly. Ports open on your PC only. Use a [temporary link](#temporary-link).
@@ -296,6 +297,8 @@ QEMU and the image must be downloaded first.
 | `terms_accepted(p)`, `accept_terms(p)` | Reads or records the person’s consent | |
 | `go_live(id, port, p, mails)` | Makes a link. No mails means everyone. | `live(id)` |
 | `go_live_at(id, port, p, address)` | Same, on the person’s own domain | `live(id)` |
+| `addresses(p)` | Lists the addresses made on the person’s domain | |
+| `remove_address(p, address)` | Removes one that isn’t live | |
 | `go_offline(id, port)` | Closes a link | |
 | `connect(p)`, `disconnect(p)` | An account shared by all servers | `account(p)` |
 | `sign_out(id, p)`, `forget_account(id, p)` | Removes a server from an account | |

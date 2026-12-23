@@ -19,7 +19,7 @@ You can have several servers. Each has its own Linux, memory, disk and apps, and
 
 - Press **Start server** at the top or on **Overview**.
 - Press **Stop** to shut down safely, as with a power button. It can take up to two minutes. Public links close.
-- Press **Force off**, then **Cut the power now**, only when Stop doesn’t work. Unsaved data in the server is lost.
+- Press **Force off**, then **Cut the power now**, only when Stop doesn’t work. Unsaved data in the server is lost. If the server hangs, this can take 15 seconds or more.
 
 Apps with **Start again after a crash or a restart** ticked come back with the server. In our tests Docker was ready about 30 seconds after a start, and Kubernetes after about 43.
 
@@ -395,10 +395,20 @@ For a domain you already own and use with Cloudflare.
 
 Green Server creates the address and never replaces one that’s already in use, so your existing website stays as it is. It keeps a key for that one domain, encrypted on your PC, until you press **Disconnect**.
 
-After **Stop sharing**, the address itself stays in your Cloudflare account. Visitors see a Cloudflare error page until you go live again. If you no longer want the address, delete its DNS record in Cloudflare.
+Visitors who type `http://` are sent to the secure `https://` address.
 
-!!! note "What the app says"
-    The app may still call this choice “not tested with a real account yet”, as in the picture. It has since passed a test with one.
+### Remove an address
+
+After **Stop sharing**, the address stays in your Cloudflare account, ready for next time. Until then, visitors see an error page from Cloudflare. To remove it for good:
+
+1. Press **Stop sharing** in the bar.
+2. Press **Go live** next to an app and choose **My own domain**.
+3. Under **Addresses Green Server made**, press **Remove**, then **Remove for good**.
+
+@fig addresses | Each address that Green Server made has its own Remove button.
+
+!!! warning "Remove first, disconnect later"
+    After **Disconnect**, Green Server can’t remove addresses any more. You would have to delete the DNS records in Cloudflare yourself.
 
 ## Stop sharing
 
@@ -506,6 +516,25 @@ Look here first when something goes wrong.
 @fig logs-engine | The Engine log, with the time of each step.
 
 For one app’s messages, press **Logs** next to it in [Apps](#apps). For a pod, use the [Kubernetes](#kubernetes) tab.
+
+@@ about-app | Guides | About, support and privacy
+Press the **i** icon beside the name Green Server. It’s there on every page.
+
+@fig about | The About panel.
+
+| Button | What it opens |
+|---|---|
+| **Support this project** | The Ko-fi page, where you can give something towards the work |
+| **See the code on GitHub** | The source code of Green Server |
+| **Privacy policy** | What stays on your PC, what is downloaded, and what passes through Cloudflare or Tailscale |
+
+The first two open in your browser. The privacy policy opens inside the app, so you can read it without internet. All three are also at the bottom of **Settings**.
+
+The panel shows the version number too. Please mention it when you report a problem.
+
+## Licence
+
+Green Server is free software under the GNU General Public License, version 3. You may use, change and share it. If you pass on a changed version, you have to share its code under the same licence. It comes without a warranty.
 
 @@ delete-server | Guides | Delete a server
 Deleting erases the server’s disk with all its apps, databases and files. It can’t be undone, so [make a backup](#backups) first if you may need it.

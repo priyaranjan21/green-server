@@ -1,3 +1,4 @@
+About panel | Icon beside the name | Version, support page, source code and privacy policy | about-app
 Account sign-in | Settings, Go live | Connect Tailscale or Cloudflare on their own pages | sign-out
 Add a server | Left side | Make another server on the same PC | add-another-server
 App examples | Apps | Website, database, fast storage, uptime monitor, block game | the-examples
@@ -30,6 +31,7 @@ Keep awake | Settings | Stop the PC from sleeping while a server is on | keep-th
 Kept folders (volumes) | Apps, More choices | Data that survives when an app is removed | more-choices
 kubectl | Terminal | Control Kubernetes by command | use-kubectl
 Kubernetes | Overview, Kubernetes | Install k3s and run workloads | kubernetes
+Licence | About | Free software under GPL 3.0 | licence
 Memory and processor | New server, Settings | Choose how much a server gets | change-the-size
 Meters | Overview | Live processor and memory use | overview-details
 My own domain | Go live | An address such as shop.example.com | my-own-domain
@@ -40,8 +42,10 @@ Personal | Overview | Stop every server | sharing-pc
 Podman | Overview, Apps | Containers without a background service | docker
 Pods | Kubernetes | See, read and delete running copies | the-lists
 Ports | Ports | Reach a server’s app from your PC | ports
+Privacy policy | About, Settings | What stays on your PC and what doesn’t | about-app
 Python | Files | Run a Python project with one button | host-python
 Quick sizes | New server, Settings | Keep my computer fast, or Give the server more | first-server
+Remove an address | Go live | Delete a web address made on your own domain | remove-an-address
 Restart policy | Apps | Bring an app back after a crash or restart | run-an-app
 Restore | Backups, First page | Make a new server from a backup | restore
 Run this project | Files | Recognises Node.js, Python and websites | host-node
@@ -51,6 +55,7 @@ Services | Kubernetes | Fixed addresses for pods | the-lists
 SSH command | Overview, Ports | Log in with other programs | ssh
 Start and Stop | Top of the page | Power on, or shut down safely | start-and-stop
 Stop sharing | Green bar | Close a public link at once | stop-sharing
+Support this project | About, Settings | Opens the Ko-fi page | about-app
 Temporary link | Go live | A free public address without an account | temporary-link
 Terminal | Terminal | A Linux shell with several tabs | terminal
 Tray icon | Next to the clock | Open or close Green Server | background
