@@ -11,7 +11,7 @@ Green Server runs on your own computer. It has no account of its own, no ads and
 - The key that logs in to each server.
 - Backups, in the folder you choose. Backups are not encrypted. Anyone who can open that folder can read what is in the server. If the folder is synced to an online drive, that company gets a copy.
 
-Servers, settings, logs and keys are in the folder LocalServer inside your Windows user's local app data. The app also keeps a few settings of its own window there.
+Servers, settings, logs and keys are in the folder LocalServer inside your Windows user's local app data. The app also keeps a few settings of its own window in folders called app.localserver.desktop in your app data.
 
 ## What the app downloads
 
@@ -56,7 +56,7 @@ If you open the GitHub page or the donation page, your browser opens that websit
 
 ## Removing your data
 
-Deleting a server in the app erases its disk. Backups stay until you delete them. Uninstalling Green Server leaves the folder LocalServer in place, so that you don't lose servers by accident. Delete that folder and your backups to remove everything. To clean up your online accounts too, press Sign out or Disconnect in the app before you uninstall it.
+Deleting a server in the app erases its disk. Backups stay until you delete them. Uninstalling Green Server leaves the folder LocalServer in place, so that you don't lose servers by accident. To remove everything, delete that folder, the folders called app.localserver.desktop and your backups. To clean up your online accounts too, press Sign out or Disconnect in the app before you uninstall it.
 
 ## Changes and questions
 
