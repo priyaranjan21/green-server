@@ -615,10 +615,15 @@ pub fn import(server: Server, parent: &str, name: &str, review: &Review) -> Resu
     let broken =
         |error: std::io::Error| Error::new("pack", "The project could not be packed.", error);
     let mut archive = tar::Builder::new(Vec::new());
+    // Browsers keep a page longer the older its file is, so a missing date would hide later changes.
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |time| time.as_secs());
     for (path, size) in review.manifest() {
         let mut header = tar::Header::new_gnu();
         header.set_size(size as u64);
         header.set_mode(0o644);
+        header.set_mtime(now);
         let contents = review.contents(path).unwrap_or_default();
         archive
             .append_data(&mut header, path, contents)

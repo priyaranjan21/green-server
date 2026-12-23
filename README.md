@@ -34,7 +34,7 @@ What has been tested so far, on one Windows 11 Home laptop: Docker, Podman, Kube
 
 ## Install
 
-Download the installer, `Green-Server_0.3.0_x64-setup.exe`, from this repository's [Releases](https://github.com/priyaranjan21/green-server/releases) page and open it. It installs for your Windows user only and needs no administrator rights. To update, install the newer version over the old one. Your servers stay.
+Download the installer, `Green-Server_0.3.1_x64-setup.exe`, from this repository's [Releases](https://github.com/priyaranjan21/green-server/releases) page and open it. It installs for your Windows user only and needs no administrator rights. To update, install the newer version over the old one. Your servers stay.
 
 The installer is not signed yet, so Windows may say that it protected your PC. To check that your download is the file we published, compare its checksum with `SHA256SUMS.txt` on the same page:
 

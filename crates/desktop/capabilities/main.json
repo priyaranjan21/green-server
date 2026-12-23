@@ -82,6 +82,7 @@
     "allow-open-support",
     "allow-addresses",
     "allow-remove-address",
+    "allow-free-port",
     "allow-on-close",
     "allow-leave"
   ]

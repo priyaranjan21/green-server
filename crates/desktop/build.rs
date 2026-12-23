@@ -76,6 +76,7 @@ const COMMANDS: &[&str] = &[
     "open_support",
     "addresses",
     "remove_address",
+    "free_port",
     "on_close",
     "leave",
 ];

@@ -219,7 +219,9 @@
   // Each preset only fills in the form. The user still reads it and presses Run.
   // Luanti is an open source block building game. The first start installs it from Ubuntu's own packages.
   const GAME = 'sh -c "test -x /usr/games/minetestserver || { apt-get update && apt-get install -y --no-install-recommends minetest-server; }; echo ipv6_server=false > /tmp/game.conf; exec /usr/games/minetestserver --config /tmp/game.conf --gameid minetest_game --worldname world"';
-  const PRESETS = [["globe", "Website", { image: "nginx:alpine", name: "website", ports: "8080:80" }], ["database", "Database", { image: "postgres:17-alpine", name: "database", ports: "5432:5432", volumes: "database:/var/lib/postgresql/data", secret: "POSTGRES_PASSWORD" }], ["zap", "Fast storage", { image: "redis:7-alpine", name: "redis", ports: "6379:6379", volumes: "redis:/data" }], ["activity", "Uptime monitor", { image: "louislam/uptime-kuma:1", name: "monitor", ports: "3001:3001", volumes: "monitor:/app/data" }], ["gamepad-2", "Block game", { image: "ubuntu:24.04", name: "block-game", ports: "30000:30000/udp", volumes: "block-game:/root/.minetest", command: GAME, slow: true }]];
+  // Browsers must ask for the newest page each time. Otherwise a page that another app showed at this address can stay.
+  const NGINX = `sh -c "echo 'add_header Cache-Control no-cache;' > /etc/nginx/conf.d/newest.conf && exec nginx -g 'daemon off;'"`;
+  const PRESETS = [["globe", "Empty website", { image: "nginx:alpine", name: "website", ports: "8080:80", command: NGINX }], ["database", "Database", { image: "postgres:17-alpine", name: "database", ports: "5432:5432", volumes: "database:/var/lib/postgresql/data", secret: "POSTGRES_PASSWORD" }], ["zap", "Fast storage", { image: "redis:7-alpine", name: "redis", ports: "6379:6379", volumes: "redis:/data" }], ["activity", "Uptime monitor", { image: "louislam/uptime-kuma:1", name: "monitor", ports: "3001:3001", volumes: "monitor:/app/data" }], ["gamepad-2", "Block game", { image: "ubuntu:24.04", name: "block-game", ports: "30000:30000/udp", volumes: "block-game:/root/.minetest", command: GAME, slow: true }]];
   // Projects this window knows how to run. Each only fills in the form, like the examples above.
   // PORT tells the program which port to use, and the project's folder is shared with its container.
   const slug = (path) => path.split("/").at(-1).toLowerCase().replace(/[^a-z0-9_.-]+/g, "-").replace(/^[^a-z0-9]+/, "") || "project";
@@ -229,7 +231,7 @@
   const kindOf = (listing) => (has(listing, "package.json") || first(listing, NODE) && !has(listing, "index.html") ? "Node.js" : first(listing, ["manage.py", ...PYTHON]) ? "Python" : has(listing, "index.html") ? "website" : null);
   function recipe(listing, manifest) {
     const { path } = listing, name = slug(path), kind = kindOf(listing);
-    if (kind === "website") return { image: "nginx:alpine", name, ports: "8080:80", volumes: `${path}:/usr/share/nginx/html:ro` };
+    if (kind === "website") return { image: "nginx:alpine", name, ports: "8080:80", volumes: `${path}:/usr/share/nginx/html:ro`, command: NGINX };
     if (kind === "Node.js") {
       const main = typeof manifest?.main === "string" && has(listing, manifest.main.replace(/^\.\//, "")) ? manifest.main : first(listing, NODE);
       const start = manifest?.scripts?.start ? "npm start" : main ? `node ${main}` : null;
@@ -243,6 +245,18 @@
       command: `sh -c "cd /app && ${has(listing, "requirements.txt") ? "pip install --root-user-action=ignore -r requirements.txt && " : ""}${django ? "python manage.py runserver 0.0.0.0:8000" : `python ${first(listing, PYTHON)}`}"` };
   }
   const fillRun = ({ image, name, ports = "", env = "", volumes = "", command = "" }) => { for (const [id, text] of Object.entries({ image, name, ports, env, volumes, command })) document.getElementById(`c-${id}`).value = text; };
+  // Another server, app or program may already use the usual port, so the next free one is filled in.
+  async function withFreePort(filled) {
+    const [host, rest] = filled.ports.split(":");
+    if (rest.endsWith("/udp")) return filled;
+    const boxes = await readBoxes(runtimes());
+    let port = Number(host);
+    for (;;) {
+      port = await invoke("free_port", { from: port });
+      if (!boxes.some((box) => new RegExp(`(^|[ :])${port}->`).test(box.ports))) return { ...filled, ports: `${port}:${rest}` };
+      port += 1;
+    }
+  }
   // Words split at spaces, except inside quotes.
   const words = (text) => (text.match(/"[^"]*"|'[^']*'|\S+/g) ?? []).map((word) => word.replace(/^(["'])(.*)\1$/, "$2"));
   // The ports of one container that already lead to this computer.
@@ -264,7 +278,7 @@
     return html`<section class="page" data-key="containers"><div class="row between">${appsIntro}<div class="row">${usable.length > 1 ? html`<div class="seg">${usable.map((name) => html`<button data-act="runtime" data-name="${name}" aria-pressed="${S.runtime === name}">${PARTS[name][0]}</button>`)}</div>` : ""}
       <button class="${S.form?.run ? "" : "go"}" data-act="run-form">${S.form?.run ? html`${icon("x")}Cancel` : html`${icon("plus")}Run an app`}</button></div></div>
       ${S.trouble ? trouble(S.trouble) : ""}
-      ${S.form?.run ? html`<form class="panel grid" data-form="run"><div class="wide"><strong>${S.form.project ? `Your ${S.form.project} project is filled in. Check it, then press Run` : "Start from an example, or fill it in yourself"}</strong>${S.form.project && S.form.project !== "website" ? html`<p class="soft">Your program must listen on the port in PORT, and on address 0.0.0.0 so it can be reached from outside its box.</p>` : ""}<div class="presets">${PRESETS.map(([picture, label], i) => html`<button type="button" data-act="example" data-index="${i}">${icon(picture)}${label}</button>`)}</div></div>
+      ${S.form?.run ? html`<form class="panel grid" data-form="run"><div class="wide"><strong>${S.form.project ? `Your ${S.form.project} project is filled in. Check it, then press Run` : "Start from an example, or fill it in yourself"}</strong>${S.form.project && S.form.project !== "website" ? html`<p class="soft">Your program must listen on the port in PORT, and on address 0.0.0.0 so it can be reached from outside its box.</p>` : ""}${S.form.project ? "" : html`<div class="presets">${PRESETS.map(([picture, label], i) => html`<button type="button" data-act="example" data-index="${i}">${icon(picture)}${label}</button>`)}</div><p class="soft">To show your own website or program, copy its folder in with Files and press Run there.</p>`}</div>
         <div><label for="c-image">Image</label><input id="c-image" required placeholder="nginx:alpine" spellcheck="false" autocomplete="off"><span class="soft">The packaged app to download</span></div>
         <div><label for="c-name">Name</label><input id="c-name" placeholder="website" spellcheck="false" autocomplete="off"><span class="soft">What you want to call it</span></div>
         <div><label for="c-ports">Ports</label><input id="c-ports" placeholder="8080:80" spellcheck="false" autocomplete="off"><span class="soft">Server port, then app port. Some games need /udp at the end</span></div>
@@ -802,13 +816,13 @@
     "engine-get": () => work("engine-get", () => { S.asked = true; return invoke("setup_backend"); }),
     "engine-stop": () => work("engine-stop", () => { S.asked = false; return invoke("cancel_backend_setup"); }),
     internet: ({ on }) => work("internet", () => invoke("set_internet", { id: S.id, internet: on === "true" })),
-    example({ index }) {
+    example: ({ index }) => work("example", async () => {
       const { secret, slow, ...preset } = PRESETS[index][2];
       S.form = { ...S.form, slow };
       // A fresh random password, so no example ever runs with a known one.
       const password = secret && Array.from(crypto.getRandomValues(new Uint8Array(18)), (byte) => byte.toString(16).padStart(2, "0")).join("");
-      fillRun({ ...preset, env: secret && `${secret}=${password}` });
-    },
+      fillRun({ ...await withFreePort(preset), env: secret && `${secret}=${password}` });
+    }),
     "run-folder": () => work("run-folder", async () => {
       const { listing } = S;
       const manifest = has(listing, "package.json") ? JSON.parse(await invoke("read_file", { id: S.id, path: join(listing.path, "package.json") })) : null;
@@ -818,8 +832,9 @@
       if (!runtimes().length) { say("Install Docker or Podman first, then run the project from Files."); return; }
       S.runtime ??= runtimes()[0];
       S.form = { run: true, project: kindOf(listing), slow: kindOf(listing) !== "website" };
+      const ready = await withFreePort(filled);
       render();
-      fillRun(filled);
+      fillRun(ready);
     }),
     share: ({ port, name }) => work(`share-${port}`, async () => {
       const providers = await readProviders();

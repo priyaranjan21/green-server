@@ -184,6 +184,14 @@ fn unpublish(app: State<App>, id: String, host_port: u16, protocol: Protocol) ->
     app.engine()?.unpublish_as(&id, host_port, protocol)
 }
 
+/// The first port from `from` on that no program on this computer uses.
+#[tauri::command(async)]
+fn free_port(from: u16) -> Result<u16> {
+    (from..=from.saturating_add(200))
+        .find(|port| std::net::TcpListener::bind(("127.0.0.1", *port)).is_ok())
+        .ok_or_else(|| Error::new("port", "No free port was found.", from))
+}
+
 /// Opens a published port in the user's own browser. The window supplies a number, never an address.
 #[tauri::command(async)]
 fn open_port(host_port: u16) -> Result<()> {
@@ -880,6 +888,7 @@ fn main() {
             open_support,
             addresses,
             remove_address,
+            free_port,
             on_close,
             leave
         ])

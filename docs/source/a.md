@@ -55,7 +55,7 @@ You don’t need administrator rights to run Green Server. You may need them onc
 ## Download and install it
 
 1. Open the [Releases page](https://github.com/priyaranjan21/green-server/releases) of Green Server on GitHub.
-2. Under the newest version, download the file that ends in `x64-setup.exe`. For version 0.3.0 it’s `Green-Server_0.3.0_x64-setup.exe`.
+2. Under the newest version, download the file that ends in `x64-setup.exe`. For version 0.3.1 it’s `Green-Server_0.3.1_x64-setup.exe`.
 3. [Check the file](#check-your-download), then open it. If Windows warns you, see [“Windows protected your PC”](#windows-protected-your-pc).
 4. On **Welcome to Green Server Setup**, press **Next**.
 5. **Choose Install Location** proposes a folder of your own user. You can leave it. When you press **Next**, the installation starts right away. It needs about 15 MB.
@@ -92,7 +92,7 @@ The warning means that Windows doesn’t know the publisher. It doesn’t tell y
 If the numbers match:
 
 1. Open the installer again and press **More info**.
-2. Windows shows the app as `Green-Server_0.3.0_x64-setup.exe` and the publisher as **Unknown publisher**. Check that the name is the same as your file.
+2. Windows shows the app as `Green-Server_0.3.1_x64-setup.exe` and the publisher as **Unknown publisher**. Check that the name is the same as your file.
 3. Press **Run anyway**.
 
 ## Update
@@ -174,14 +174,14 @@ On **Overview**, find **Tools in this server** and press **Install** under **Doc
 ## 5. Run a website
 
 1. Open the **Apps** tab and press **Run an app**.
-2. Press the **Website** example. It fills in the form.
+2. Press the **Empty website** example. It fills in the form.
 3. Press **Run**.
 4. When the website appears in the list, press **Open**.
 
 Your browser shows the nginx welcome page from your own server. Next, [host your own website](#host-website).
 
 !!! note "Already have a website on another server?"
-    Two servers can’t use the same port on your PC, so the app says that 8080 is taken. Open the [Ports](#ports) tab and open port 8080 of this server under another number, such as 8081.
+    Two servers can’t use the same port on your PC, so the form fills in the next free one, such as 8081. **Open** next to the app takes you to the right address.
 
 @@ features-status | Start here | What works today
 Green Server is young. This page says plainly what has been tried on real servers, so you know what to rely on. The tests ran on one Windows 11 Home laptop with 16 GB of memory in December 2026.

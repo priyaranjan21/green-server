@@ -277,7 +277,7 @@ blockquote{margin:16px 0;padding:10px 18px;border:1px solid var(--line);border-r
 <h2 id="download-and-install-it" data-name="Download and install it">Download and install it<a class="link" href="#download-and-install-it" aria-label="Link to Download and install it">#</a></h2>
 <ol>
 <li>Open the <a rel="noopener" href="https://github.com/priyaranjan21/green-server/releases">Releases page</a> of Green Server on GitHub.</li>
-<li>Under the newest version, download the file that ends in <code>x64-setup.exe</code>. For version 0.3.0 it’s <code>Green-Server_0.3.0_x64-setup.exe</code>.</li>
+<li>Under the newest version, download the file that ends in <code>x64-setup.exe</code>. For version 0.3.1 it’s <code>Green-Server_0.3.1_x64-setup.exe</code>.</li>
 <li><a href="#check-your-download">Check the file</a>, then open it. If Windows warns you, see <a href="#windows-protected-your-pc">“Windows protected your PC”</a>.</li>
 <li>On <strong>Welcome to Green Server Setup</strong>, press <strong>Next</strong>.</li>
 <li><strong>Choose Install Location</strong> proposes a folder of your own user. You can leave it. When you press <strong>Next</strong>, the installation starts right away. It needs about 15 MB.</li>
@@ -308,7 +308,7 @@ blockquote{margin:16px 0;padding:10px 18px;border:1px solid var(--line);border-r
 <p>If the numbers match:</p>
 <ol>
 <li>Open the installer again and press <strong>More info</strong>.</li>
-<li>Windows shows the app as <code>Green-Server_0.3.0_x64-setup.exe</code> and the publisher as <strong>Unknown publisher</strong>. Check that the name is the same as your file.</li>
+<li>Windows shows the app as <code>Green-Server_0.3.1_x64-setup.exe</code> and the publisher as <strong>Unknown publisher</strong>. Check that the name is the same as your file.</li>
 <li>Press <strong>Run anyway</strong>.</li>
 </ol>
 <h2 id="update" data-name="Update">Update<a class="link" href="#update" aria-label="Link to Update">#</a></h2>
@@ -383,14 +383,14 @@ blockquote{margin:16px 0;padding:10px 18px;border:1px solid var(--line);border-r
 <h2 id="5-run-a-website" data-name="5. Run a website">5. Run a website<a class="link" href="#5-run-a-website" aria-label="Link to 5. Run a website">#</a></h2>
 <ol>
 <li>Open the <strong>Apps</strong> tab and press <strong>Run an app</strong>.</li>
-<li>Press the <strong>Website</strong> example. It fills in the form.</li>
+<li>Press the <strong>Empty website</strong> example. It fills in the form.</li>
 <li>Press <strong>Run</strong>.</li>
 <li>When the website appears in the list, press <strong>Open</strong>.</li>
 </ol>
 <p>Your browser shows the nginx welcome page from your own server. Next, <a href="#host-website">host your own website</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Already have a website on another server?</p>
-<p>Two servers can’t use the same port on your PC, so the app says that 8080 is taken. Open the <a href="#ports">Ports</a> tab and open port 8080 of this server under another number, such as 8081.</p>
+<p>Two servers can’t use the same port on your PC, so the form fills in the next free one, such as 8081. <strong>Open</strong> next to the app takes you to the right address.</p>
 </div>
 </div>
 <nav class="next" aria-label="More pages"><a href="#install"><span>Previous</span>Install Green Server</a><a href="#features-status"><span>Next</span>What works today</a></nav>
@@ -1019,7 +1019,7 @@ docker compose version
 </thead>
 <tbody>
 <tr>
-<td data-l="Example">Website</td>
+<td data-l="Example">Empty website</td>
 <td data-l="Image"><code>nginx:alpine</code></td>
 <td data-l="Port">8080</td>
 </tr>

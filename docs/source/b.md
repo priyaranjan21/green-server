@@ -148,7 +148,7 @@ Press **Run an app**, choose an example or fill in the form, and press **Run**.
 
 | Example | Image | Port |
 |---|---|---|
-| Website | `nginx:alpine` | 8080 |
+| Empty website | `nginx:alpine` | 8080 |
 | Database | `postgres:17-alpine` | 5432 |
 | Fast storage | `redis:7-alpine` | 6379 |
 | Uptime monitor | `louislam/uptime-kuma:1` | 3001 |

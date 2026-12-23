@@ -1,3 +1,13 @@
+## 0.3.1
+
+- Browsers check for the newest version of a website that you run, so an old page from another app on the same address no longer stays. Remove a website you already run and run it again to get this
+- When a port is already taken, the form fills in the next free one
+- The examples no longer replace the settings of your own project
+
+To update, install this version over the old one. Your servers stay.
+
+## 0.3.0
+
 The first public version. Expect rough edges, and keep backups of anything important.
 
 - Real Ubuntu servers on Windows 11, Home edition included, without administrator rights
