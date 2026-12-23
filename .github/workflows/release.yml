@@ -1,5 +1,6 @@
-# Builds the installer on GitHub's own computers, from this code, and puts it in a draft
-# release. Start it by hand under Actions. A person looks at the draft and publishes it.
+# Builds the installer on GitHub's own computers, from this code. Start it by hand under
+# Actions, and download the result from the run's page. A person tests it and then puts
+# both files in a release.
 name: Release
 on:
   workflow_dispatch:
@@ -9,7 +10,7 @@ jobs:
   installer:
     runs-on: windows-latest
     permissions:
-      contents: write
+      contents: read
       id-token: write
       attestations: write
       artifact-metadata: write
@@ -22,10 +23,9 @@ jobs:
           persist-credentials: false
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: cargo test --locked --workspace
-      - run: cargo install --locked tauri-cli --version "^2"
       - name: Build the installer
         working-directory: crates/desktop
-        run: cargo tauri build --bundles nsis -- --locked
+        run: npx --yes @tauri-apps/cli@2.13.1 build --bundles nsis -- --locked
       - name: Checksums
         run: |
           mkdir out
@@ -38,10 +38,8 @@ jobs:
         if: ${{ !github.event.repository.private }}
         with:
           subject-path: out/*.exe
-      - name: Draft release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          version=$(cargo metadata --locked --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "desktop") | .version')
-          gh release create "v$version" out/* --draft --target "$GITHUB_SHA" --title "Green Server $version" --notes-file CHANGELOG.md
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer
+          path: out/
+          if-no-files-found: error
