@@ -1,5 +1,6 @@
 //! Windows is about to shut down or sign out. It waits a few seconds for programs, and longer
 //! only if the user agrees, so the servers are asked to stop at once and Windows is told why.
+//! An installer sends the same messages to replace this program. The servers then stay on.
 use crate::App;
 use std::{sync::OnceLock, thread, time::Duration};
 use tauri::{AppHandle, Manager, WebviewWindow};
@@ -9,7 +10,7 @@ use windows_sys::{
         System::Shutdown::ShutdownBlockReasonCreate,
         UI::{
             Shell::{DefSubclassProc, SetWindowSubclass},
-            WindowsAndMessaging::WM_QUERYENDSESSION,
+            WindowsAndMessaging::{ENDSESSION_CLOSEAPP, WM_ENDSESSION, WM_QUERYENDSESSION},
         },
     },
     w,
@@ -33,7 +34,14 @@ unsafe extern "system" fn answer(
     _: usize,
     _: usize,
 ) -> LRESULT {
-    if message == WM_QUERYENDSESSION && stopping() {
+    if only_this_program(long) {
+        match message {
+            WM_QUERYENDSESSION => return 1,
+            // Servers are programs of their own and keep running, as with "leave the servers on".
+            WM_ENDSESSION if wide != 0 => engine::end_process(),
+            _ => {}
+        }
+    } else if message == WM_QUERYENDSESSION && stopping() {
         // SAFETY: called on the window's own thread with its own handle.
         unsafe {
             ShutdownBlockReasonCreate(window, w!("Your servers are saving their work."));
@@ -42,6 +50,11 @@ unsafe extern "system" fn answer(
     }
     // SAFETY: passes on exactly what Windows sent.
     unsafe { DefSubclassProc(window, message, wide, long) }
+}
+
+/// True when an installer wants to replace this program, and Windows itself stays on.
+fn only_this_program(long: LPARAM) -> bool {
+    long as u32 == ENDSESSION_CLOSEAPP
 }
 
 /// Asks every server to stop. False when nothing has to be waited for.
@@ -60,4 +73,25 @@ fn stopping() -> bool {
         engine::end_process();
     });
     true
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use windows_sys::Win32::UI::WindowsAndMessaging::{ENDSESSION_CRITICAL, ENDSESSION_LOGOFF};
+
+    #[test]
+    fn only_an_installer_leaves_the_servers_on() {
+        assert!(only_this_program(ENDSESSION_CLOSEAPP as LPARAM));
+        let logoff = ENDSESSION_LOGOFF as i32 as LPARAM;
+        let sign_out_with_installer = (ENDSESSION_LOGOFF | ENDSESSION_CLOSEAPP) as i32 as LPARAM;
+        for windows_ends in [
+            0,
+            logoff,
+            ENDSESSION_CRITICAL as LPARAM,
+            sign_out_with_installer,
+        ] {
+            assert!(!only_this_program(windows_ends));
+        }
+    }
 }
