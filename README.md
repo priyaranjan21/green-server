@@ -6,7 +6,7 @@
 
 Green Server runs Ubuntu inside your computer, in a virtual machine of its own. Host a website, a Node.js or Python app, a database, a game server or a small Kubernetes cluster. Put it online when you want to, and take your computer back when you're done.
 
-It is free and open source. It has no account, no ads and no tracking.
+It is free and open source. It has no account of its own, no ads and no tracking.
 
 ## What you can do
 
@@ -51,6 +51,10 @@ The full documentation, with tutorials for every feature, is in [`docs`](docs). 
 ## Security
 
 Servers have no direct network route to your computer or home network, and nothing is public until you choose it. [SECURITY.md](SECURITY.md) explains what is protected, what isn't, and how to report a fault privately.
+
+## Privacy
+
+The app has no account and no tracking, and sends nothing to its makers. [PRIVACY.md](PRIVACY.md) says what is downloaded, and what passes through Cloudflare or Tailscale when you go live.
 
 ## Build it yourself
 
