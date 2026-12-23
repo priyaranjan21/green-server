@@ -20,6 +20,7 @@ button{font:inherit;cursor:pointer}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:10px 24px;background:var(--rail);color:#fff}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-weight:600;font-size:18px;text-decoration:none;white-space:nowrap}
 .find{position:relative;flex:1;max-width:520px;margin-left:auto}
+.give{order:1;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:#fff;color:#0f2c20;font-weight:600;text-decoration:none;white-space:nowrap}
 .find input{width:100%;height:44px;padding:0 14px;border:1px solid #3c6552;border-radius:8px;background:#163a2b;color:#fff;font:inherit}
 .find input::placeholder{color:#b7cdc2}
 #hits{position:absolute;top:50px;right:0;left:0;max-height:min(70vh,520px);overflow:auto;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:0 12px 32px #0004}
@@ -97,7 +98,7 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 
 @media(max-width:1180px){.view{grid-template-columns:minmax(0,760px)}#toc{display:none}}
 @media(max-width:900px){
- .top{flex-wrap:wrap;gap:8px 12px;padding:8px 16px}#menu{display:block;margin-left:auto}.find{order:3;flex-basis:100%;max-width:none}
+ .top{flex-wrap:wrap;gap:8px 12px;padding:8px 16px}.give{order:0;margin-left:auto}.give span{display:none}#menu{display:block;order:3}.find{order:2;flex-basis:200px;max-width:none}
  html{scroll-padding-top:128px}
  .body{display:block}#side{display:none;position:static;height:auto;border:0;border-bottom:1px solid var(--line)}#side.open{display:block}#side a{padding:11px 10px}
  .view{padding:28px 16px 64px}.hero{margin:-28px -16px 28px;padding:36px 16px 0}.hero>div{grid-template-columns:minmax(0,1fr);gap:0}.hero nav{padding-bottom:32px}
@@ -108,6 +109,7 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 <body>
 <header class="top">
 <a class="brand" href="#home">{{LOGO}}Green Server docs</a>
+<a class="give" rel="noopener" href="https://priyaranjan21.github.io/green-server/donate/">Support<span>&nbsp;this project</span></a>
 <button id="menu" type="button" aria-expanded="false" aria-controls="side">Pages</button>
 <div class="find"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="hits" hidden></div></div>
 </header>

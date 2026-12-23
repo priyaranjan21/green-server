@@ -524,12 +524,12 @@ Press the **i** icon beside the name Green Server. It’s there on every page.
 
 | Button | What it opens |
 |---|---|
-| **Support this project** | The payment page, where you can give something towards the work |
+| **Support this project** | The [payment page](https://priyaranjan21.github.io/green-server/donate/), where you can give something towards the work |
 | **Read the guide** | This documentation |
 | **See the code on GitHub** | The source code of Green Server |
 | **Privacy policy** | What stays on your PC, what is downloaded, and what passes through Cloudflare or Tailscale |
 
-The first two open in your browser. The privacy policy opens inside the app, so you can read it without internet. All three are also at the bottom of **Settings**.
+The first three open in your browser. The privacy policy opens inside the app, so you can read it without internet. All four are also at the bottom of **Settings**.
 
 The panel shows the version number too. Please mention it when you report a problem.
 

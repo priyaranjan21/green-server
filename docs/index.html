@@ -20,6 +20,7 @@ button{font:inherit;cursor:pointer}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:10px 24px;background:var(--rail);color:#fff}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-weight:600;font-size:18px;text-decoration:none;white-space:nowrap}
 .find{position:relative;flex:1;max-width:520px;margin-left:auto}
+.give{order:1;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:#fff;color:#0f2c20;font-weight:600;text-decoration:none;white-space:nowrap}
 .find input{width:100%;height:44px;padding:0 14px;border:1px solid #3c6552;border-radius:8px;background:#163a2b;color:#fff;font:inherit}
 .find input::placeholder{color:#b7cdc2}
 #hits{position:absolute;top:50px;right:0;left:0;max-height:min(70vh,520px);overflow:auto;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:0 12px 32px #0004}
@@ -97,7 +98,7 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 
 @media(max-width:1180px){.view{grid-template-columns:minmax(0,760px)}#toc{display:none}}
 @media(max-width:900px){
- .top{flex-wrap:wrap;gap:8px 12px;padding:8px 16px}#menu{display:block;margin-left:auto}.find{order:3;flex-basis:100%;max-width:none}
+ .top{flex-wrap:wrap;gap:8px 12px;padding:8px 16px}.give{order:0;margin-left:auto}.give span{display:none}#menu{display:block;order:3}.find{order:2;flex-basis:200px;max-width:none}
  html{scroll-padding-top:128px}
  .body{display:block}#side{display:none;position:static;height:auto;border:0;border-bottom:1px solid var(--line)}#side.open{display:block}#side a{padding:11px 10px}
  .view{padding:28px 16px 64px}.hero{margin:-28px -16px 28px;padding:36px 16px 0}.hero>div{grid-template-columns:minmax(0,1fr);gap:0}.hero nav{padding-bottom:32px}
@@ -108,6 +109,7 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 <body>
 <header class="top">
 <a class="brand" href="#home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 14h18v11a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z" fill="#34c77b"/><path d="M14.700 4a2 2 0 0 1 2.600 0l11.200 9.600c1.200 1 .5 2.900-1 2.900h-23c-1.500 0-2.200-1.900-1-2.900z" fill="#fff"/><path d="M11.700 25.600c-1-5 2.600-7.900 9.300-7.900.5 6.200-2.300 8.900-6.300 8.900-1.200 0-2.300-.4-3-1z" fill="#0c3324"/><path d="M12.200 25.800c1.700-2.600 3.500-4.100 6-5.300" stroke="#34c77b" stroke-width=".9" stroke-linecap="round" fill="none"/></svg>Green Server docs</a>
+<a class="give" rel="noopener" href="https://priyaranjan21.github.io/green-server/donate/">Support<span>&nbsp;this project</span></a>
 <button id="menu" type="button" aria-expanded="false" aria-controls="side">Pages</button>
 <div class="find"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="hits" hidden></div></div>
 </header>
@@ -1552,7 +1554,7 @@ kubectl describe deployment web
 <tbody>
 <tr>
 <td><strong>Support this project</strong></td>
-<td>The payment page, where you can give something towards the work</td>
+<td>The <a rel="noopener" href="https://priyaranjan21.github.io/green-server/donate/">payment page</a>, where you can give something towards the work</td>
 </tr>
 <tr>
 <td><strong>Read the guide</strong></td>
@@ -1568,7 +1570,7 @@ kubectl describe deployment web
 </tr>
 </tbody>
 </table></div>
-<p>The first two open in your browser. The privacy policy opens inside the app, so you can read it without internet. All three are also at the bottom of <strong>Settings</strong>.</p>
+<p>The first three open in your browser. The privacy policy opens inside the app, so you can read it without internet. All four are also at the bottom of <strong>Settings</strong>.</p>
 <p>The panel shows the version number too. Please mention it when you report a problem.</p>
 <h2 id="licence" data-name="Licence">Licence<a class="link" href="#licence" aria-label="Link to Licence">#</a></h2>
 <p>Green Server is free software under the GNU General Public License, version 3. You may use, change and share it. If you pass on a changed version, you have to share its code under the same licence. It comes without a warranty.</p>

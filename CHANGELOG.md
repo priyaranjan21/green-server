@@ -9,3 +9,5 @@ The first public version. Expect rough edges, and keep backups of anything impor
 Tested on one laptop only. The README lists what has not been tested yet.
 
 The installer is not signed yet, so Windows may show a warning. `SHA256SUMS.txt` holds its checksum.
+
+New here? Read the [documentation](https://priyaranjan21.github.io/green-server/). Green Server is free. If it helps you, you can [support this project](https://priyaranjan21.github.io/green-server/donate/).
