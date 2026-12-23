@@ -70,6 +70,7 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 .admonition.warning{background:var(--warn)}.admonition.danger{background:var(--stop)}
 .admonition p,.admonition ul{margin:4px 0}
 .admonition-title{font-weight:600}
+blockquote{margin:16px 0;padding:10px 18px;border:1px solid var(--line);border-radius:10px}
 .state{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--hit);font-size:14px;font-weight:600;white-space:nowrap}
 .state.part{background:var(--warn)}.state.no{background:var(--fill)}
 .letters{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0}
@@ -277,7 +278,7 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 <ol>
 <li>Open the <a rel="noopener" href="https://github.com/priyaranjan21/green-server/releases">Releases page</a> of Green Server on GitHub.</li>
 <li>Under the newest version, download the file that ends in <code>x64-setup.exe</code>. For version 0.3.0 it’s <code>Green-Server_0.3.0_x64-setup.exe</code>.</li>
-<li><a href="#check-your-download">Check the file</a>, then open it.</li>
+<li><a href="#check-your-download">Check the file</a>, then open it. If Windows warns you, see <a href="#windows-protected-your-pc">“Windows protected your PC”</a>.</li>
 <li>On <strong>Welcome to Green Server Setup</strong>, press <strong>Next</strong>.</li>
 <li><strong>Choose Install Location</strong> proposes a folder of your own user. You can leave it. When you press <strong>Next</strong>, the installation starts right away. It needs about 15 MB.</li>
 <li>On <strong>Installation Complete</strong>, press <strong>Next</strong>.</li>
@@ -285,7 +286,7 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 </ol>
 <p>The Green Server window opens. Now <a href="#first-server">create your first server</a>.</p>
 <h2 id="check-your-download" data-name="Check your download">Check your download<a class="link" href="#check-your-download" aria-label="Link to Check your download">#</a></h2>
-<p>The installer isn’t signed yet, so Windows or your browser may warn you about it. A warning alone doesn’t tell you whether the file is good. This check shows that it’s the file we published:</p>
+<p>Download Green Server only from its Releases page. This check shows that your file is the one we published there:</p>
 <ol>
 <li>On the Releases page, open <code>SHA256SUMS.txt</code>.</li>
 <li>Open PowerShell in your Downloads folder and run this command.</li>
@@ -297,6 +298,19 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 <p class="admonition-title">If the numbers differ, don’t open the file</p>
 <p>Delete it and download it again, only from the Releases page.</p>
 </div>
+<h2 id="windows-protected-your-pc" data-name="“Windows protected your PC”">“Windows protected your PC”<a class="link" href="#windows-protected-your-pc" aria-label="Link to “Windows protected your PC”">#</a></h2>
+<p>Windows shows this window because the installer isn’t signed yet:</p>
+<blockquote>
+<p><strong>Windows protected your PC</strong></p>
+<p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+</blockquote>
+<p>The warning means that Windows doesn’t know the publisher. It doesn’t tell you whether the file is good, so <a href="#check-your-download">check your download</a> first. If you haven’t done that yet, press <strong>Don’t run</strong>.</p>
+<p>If the numbers match:</p>
+<ol>
+<li>Open the installer again and press <strong>More info</strong>.</li>
+<li>Windows shows the app as <code>Green-Server_0.3.0_x64-setup.exe</code> and the publisher as <strong>Unknown publisher</strong>. Check that the name is the same as your file.</li>
+<li>Press <strong>Run anyway</strong>.</li>
+</ol>
 <h2 id="update" data-name="Update">Update<a class="link" href="#update" aria-label="Link to Update">#</a></h2>
 <p>Green Server doesn’t update itself. Close it, then download the newer installer and run it over the old version. Your servers are kept in a different folder.</p>
 <div class="admonition note">
@@ -2421,6 +2435,10 @@ kubectl describe deployment web
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Windows protected your PC</td>
+<td>Check the installer first, then see <a href="#windows-protected-your-pc">what to press</a>.</td>
+</tr>
 <tr>
 <td>Hardware virtualization is turned off</td>
 <td>Turn on VT-x or AMD-V. See <a href="#turn-on-virtualization">Install</a>.</td>

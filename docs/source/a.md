@@ -56,7 +56,7 @@ You don’t need administrator rights to run Green Server. You may need them onc
 
 1. Open the [Releases page](https://github.com/priyaranjan21/green-server/releases) of Green Server on GitHub.
 2. Under the newest version, download the file that ends in `x64-setup.exe`. For version 0.3.0 it’s `Green-Server_0.3.0_x64-setup.exe`.
-3. [Check the file](#check-your-download), then open it.
+3. [Check the file](#check-your-download), then open it. If Windows warns you, see [“Windows protected your PC”](#windows-protected-your-pc).
 4. On **Welcome to Green Server Setup**, press **Next**.
 5. **Choose Install Location** proposes a folder of your own user. You can leave it. When you press **Next**, the installation starts right away. It needs about 15 MB.
 6. On **Installation Complete**, press **Next**.
@@ -66,7 +66,7 @@ The Green Server window opens. Now [create your first server](#first-server).
 
 ## Check your download
 
-The installer isn’t signed yet, so Windows or your browser may warn you about it. A warning alone doesn’t tell you whether the file is good. This check shows that it’s the file we published:
+Download Green Server only from its Releases page. This check shows that your file is the one we published there:
 
 1. On the Releases page, open `SHA256SUMS.txt`.
 2. Open PowerShell in your Downloads folder and run this command.
@@ -78,6 +78,22 @@ Get-FileHash .\Green-Server*.exe
 
 !!! danger "If the numbers differ, don’t open the file"
     Delete it and download it again, only from the Releases page.
+
+## “Windows protected your PC”
+
+Windows shows this window because the installer isn’t signed yet:
+
+> **Windows protected your PC**
+>
+> Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.
+
+The warning means that Windows doesn’t know the publisher. It doesn’t tell you whether the file is good, so [check your download](#check-your-download) first. If you haven’t done that yet, press **Don’t run**.
+
+If the numbers match:
+
+1. Open the installer again and press **More info**.
+2. Windows shows the app as `Green-Server_0.3.0_x64-setup.exe` and the publisher as **Unknown publisher**. Check that the name is the same as your file.
+3. Press **Run anyway**.
 
 ## Update
 

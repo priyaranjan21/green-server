@@ -88,6 +88,7 @@ Find the message you see. If it isn’t here, open **Logs** and look at **Engine
 
 | Message | What to do |
 |---|---|
+| Windows protected your PC | Check the installer first, then see [what to press](#windows-protected-your-pc). |
 | Hardware virtualization is turned off | Turn on VT-x or AMD-V. See [Install](#turn-on-virtualization). |
 | Windows does not let programs use its hypervisor | Turn on Windows Hypervisor Platform. See [Install](#turn-on-virtualization). |
 | QEMU was downloaded but does not run on this computer | Your security program may block it. Check its history, then try again. |
