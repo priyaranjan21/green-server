@@ -1,0 +1,23 @@
+name: Something doesn't work
+description: Tell us what went wrong
+body:
+  - type: markdown
+    attributes:
+      value: Please remove passwords, keys, public addresses and your name from logs before you paste them. Everything here is public. Report security faults privately, as SECURITY.md explains.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Green Server version, and Windows edition and version
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Messages from the Logs tab
+      render: text

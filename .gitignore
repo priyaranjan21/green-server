@@ -1,0 +1,7 @@
+/target/
+/_backup/
+*.sqlite*
+*.log
+*.key
+*.pem
+.env

@@ -1,0 +1,64 @@
+Account sign-in | Settings, Go live | Connect Tailscale or Cloudflare on their own pages | sign-out
+Add a server | Left side | Make another server on the same PC | add-another-server
+App examples | Apps | Website, database, fast storage, uptime monitor, block game | the-examples
+App logs | Apps | The last 500 lines an app wrote | manage-an-app
+Apps | Apps | Run, stop, restart and remove containers | apps
+Background hosting | Closing the window | Keep servers and links on without the window | background
+Backup | Backups | Copy a whole server to a folder or drive | make-a-backup
+Balanced | Overview | Give the server up to a quarter of your PC | sharing-pc
+Battery level | Settings | Shut down safely before the battery is empty | when-the-battery-is-low
+Command | Apps, More choices | Replace what an image normally runs | more-choices
+Computer check | First page | Finds missing Windows features and says how to fix them | turn-on-virtualization
+Copy a project in | Files | Send a folder from Windows to the server | copy-a-project-in
+Database | Apps | PostgreSQL with a random password | host-database
+Delete a server | Settings | Erase a server for good | delete-server
+Details | Overview | System, size, disk use, network use, last start | overview-details
+Disk size | Settings | Let the disk grow larger | change-the-size
+Docker | Overview, Apps | Install and use Docker with Compose | docker
+Editor | Files | Change text files up to 1 MB | edit-a-file
+Engine log | Logs | What Green Server did, and what went wrong | logs
+Fast storage | Apps | Redis, a store that keeps data in memory | the-examples
+Files | Files | Browse, create, edit and delete | files
+Force off | Top of the page | Cut the power when Stop doesn’t work | start-and-stop
+Game server | Apps | The Block game example (Luanti) | host-game
+Go live | Apps, Ports | Give an app a public address | go-live
+Hosting | Overview | Give the server up to half of your PC | sharing-pc
+House picture | Overview | Every lit window is a running app | overview-details
+Images | Apps | See and remove downloaded app packages | manage-an-app
+Invited visitors | Go live | Only chosen emails can open a link | temporary-link
+Keep awake | Settings | Stop the PC from sleeping while a server is on | keep-this-computer-awake
+Kept folders (volumes) | Apps, More choices | Data that survives when an app is removed | more-choices
+kubectl | Terminal | Control Kubernetes by command | use-kubectl
+Kubernetes | Overview, Kubernetes | Install k3s and run workloads | kubernetes
+Memory and processor | New server, Settings | Choose how much a server gets | change-the-size
+Meters | Overview | Live processor and memory use | overview-details
+My own domain | Go live | An address such as shop.example.com | my-own-domain
+Node.js | Files | Run a Node.js project with one button | host-node
+Open at sign-in | Settings | Start with Windows, in the background | schedule
+Permanent address | Go live | A free address that stays the same | free-permanent-address
+Personal | Overview | Stop every server | sharing-pc
+Podman | Overview, Apps | Containers without a background service | docker
+Pods | Kubernetes | See, read and delete running copies | the-lists
+Ports | Ports | Reach a server’s app from your PC | ports
+Python | Files | Run a Python project with one button | host-python
+Quick sizes | New server, Settings | Keep my computer fast, or Give the server more | first-server
+Restart policy | Apps | Bring an app back after a crash or restart | run-an-app
+Restore | Backups, First page | Make a new server from a backup | restore
+Run this project | Files | Recognises Node.js, Python and websites | host-node
+Schedule | Settings | Start and stop at set times | schedule
+Server screen | Logs | What Linux prints while starting | logs
+Services | Kubernetes | Fixed addresses for pods | the-lists
+SSH command | Overview, Ports | Log in with other programs | ssh
+Start and Stop | Top of the page | Power on, or shut down safely | start-and-stop
+Stop sharing | Green bar | Close a public link at once | stop-sharing
+Temporary link | Go live | A free public address without an account | temporary-link
+Terminal | Terminal | A Linux shell with several tabs | terminal
+Tray icon | Next to the clock | Open or close Green Server | background
+Ubuntu versions | New server | 26.04 LTS or 24.04 LTS | first-server
+UDP | Apps, Ports | For games that need it | ports
+Uptime monitor | Apps | Tells you when a website is down | the-examples
+Variables | Apps, More choices | Settings given to an app | more-choices
+Web access | New server, Settings | Let the server reach public websites | web-access
+Website | Files, Apps | Serve HTML with nginx | host-website
+Workloads | Kubernetes | Apps and their number of copies | the-lists
+YAML | Kubernetes | Describe an app as text and apply it | describe-what-you-want

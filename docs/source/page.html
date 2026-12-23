@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Green Server docs</title>
+<meta name="claude:search" content="Documentation website for Green Server, a Windows app that turns a PC into an Ubuntu server. People read install steps, tutorials, a guide for every tab with screenshots, an A to Z list of features, troubleshooting and an engine API reference. Deep green header with search, a sidebar of pages and an on-this-page list, similar to the Node.js documentation. Also called manual, user guide or help.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1511);--ink:light-dark(#12201a,#e6efe9);--soft:light-dark(#50625a,#a3b5ab);--line:light-dark(#dbe4de,#24352c);--fill:light-dark(#f1f5f2,#14211a);--link:light-dark(#0b6b40,#5fd59a);--rail:#0c2a1e;--sun:#ffc93d;--hit:light-dark(#dff3e7,#163a29);--warn:light-dark(#fff3d1,#33290d);--stop:light-dark(#fde6e1,#3b1a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:10px 24px;background:var(--rail);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-weight:600;font-size:18px;text-decoration:none;white-space:nowrap}
+.find{position:relative;flex:1;max-width:520px;margin-left:auto}
+.find input{width:100%;height:44px;padding:0 14px;border:1px solid #3c6552;border-radius:8px;background:#163a2b;color:#fff;font:inherit}
+.find input::placeholder{color:#b7cdc2}
+#hits{position:absolute;top:50px;right:0;left:0;max-height:min(70vh,520px);overflow:auto;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:0 12px 32px #0004}
+#hits a{display:block;padding:9px 12px;border-radius:6px;color:var(--ink);text-decoration:none}
+#hits a:hover,#hits a.on{background:var(--hit)}
+#hits b{display:block;font-weight:600}
+#hits span,#hits p{color:var(--soft);font-size:14px}
+#hits p{margin:10px 12px}
+#menu{display:none;height:44px;padding:0 14px;border:1px solid #3c6552;border-radius:8px;background:none;color:#fff}
+
+.body{display:grid;grid-template-columns:264px minmax(0,1fr)}
+#side{position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;padding:20px 14px 40px;border-right:1px solid var(--line)}
+#side h2{margin:20px 10px 6px;font-size:14px;font-weight:600;color:var(--soft)}
+#side h2:first-child{margin-top:0}
+#side a{display:block;padding:6px 10px;border-radius:6px;color:var(--ink);font-size:15px;line-height:1.4;text-decoration:none}
+#side a:hover{background:var(--fill)}
+#side a[aria-current]{background:var(--hit);color:var(--link);font-weight:600}
+
+.view{display:grid;grid-template-columns:minmax(0,760px) 220px;gap:56px;justify-content:center;padding:36px 32px 80px}
+#toc{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;font-size:14px;line-height:1.4}
+#toc strong{display:block;margin-bottom:8px;font-weight:600}
+#toc a{display:block;padding:5px 0;color:var(--soft);text-decoration:none}
+#toc a:hover{color:var(--link);text-decoration:underline}
+
+h1{margin:0 0 14px;font-size:clamp(32px,5vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:650;text-wrap:balance}
+article h2{margin:44px 0 12px;font-size:25px;line-height:1.2;letter-spacing:-.01em;font-weight:620}
+article h3{margin:30px 0 8px;font-size:19px;line-height:1.3;font-weight:600}
+article p,article li{max-width:70ch}
+article li{margin:6px 0}
+article li>p{margin:6px 0}
+.link{margin-left:8px;color:var(--soft);font-weight:400;text-decoration:none;opacity:0}
+:is(h2,h3):hover .link,.link:focus{opacity:1}
+code{padding:.1em .35em;border-radius:4px;background:var(--fill);font:.9em "Geist Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.code{position:relative;margin:16px 0}
+.code pre{margin:0;padding:16px 18px;border-radius:10px;background:var(--rail);color:#e4f3ea;overflow-x:auto;font-size:14px;line-height:1.55}
+.code pre code{padding:0;background:none;font-size:inherit;overflow-wrap:normal}
+.code button{position:absolute;top:8px;right:8px;min-height:32px;padding:0 12px;border:1px solid #3c6552;border-radius:6px;background:#163a2b;color:#fff;font-size:14px}
+.scroll{margin:16px 0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+th,td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--soft);font-weight:600}
+figure{margin:22px 0}
+figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+figure img{display:block;width:auto;max-width:100%;height:auto;max-height:680px;border:1px solid var(--line);border-radius:10px}
+figcaption{margin-top:8px;color:var(--soft);font-size:14px}
+.admonition{margin:20px 0;padding:14px 18px;border-radius:10px;background:var(--hit)}
+.admonition.warning{background:var(--warn)}.admonition.danger{background:var(--stop)}
+.admonition p,.admonition ul{margin:4px 0}
+.admonition-title{font-weight:600}
+.state{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--hit);font-size:14px;font-weight:600;white-space:nowrap}
+.state.part{background:var(--warn)}.state.no{background:var(--fill)}
+.letters{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0}
+.letters a{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:var(--fill);font-weight:600;text-decoration:none}
+.next{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
+.next a{display:block;padding:8px 0;font-weight:600;text-decoration:none}
+.next a:last-child{margin-left:auto;text-align:right}
+.next span{display:block;color:var(--soft);font-size:14px;font-weight:400}
+
+.view:has(#home:not([hidden])){grid-template-columns:minmax(0,1fr)}.view:has(#home:not([hidden])) #toc{display:none}
+#home>.text,#home>.next{max-width:860px;margin-inline:auto}
+.hero{margin:-36px -32px 36px;padding:52px 32px 0;background:var(--rail);color:#fff;overflow:hidden}
+.hero>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;max-width:1160px;margin:auto}
+.hero p{margin:0 0 24px;color:#cfe0d7;font-size:18px}
+.hero h1{font-size:clamp(34px,4.4vw,52px)}
+.hero nav{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:52px}
+.hero nav a{display:flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;border:1px solid #4d7663;color:#fff;font-weight:600;text-decoration:none}
+.hero nav a:first-child{border-color:var(--sun);background:var(--sun);color:#12201a}
+.hero img{display:block;width:100%;height:auto;align-self:end;border-radius:12px 12px 0 0}
+
+#zoom{width:min(96vw,1500px);max-width:none;max-height:94vh;padding:12px;border:0;border-radius:12px;background:var(--bg);color:var(--ink)}
+#zoom::backdrop{background:#000b}
+#zoom img{display:block;max-width:100%;max-height:calc(94vh - 90px);width:auto;height:auto;margin:auto}
+#zoom form{display:flex;justify-content:flex-end;margin-bottom:8px}
+#zoom button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:var(--fill);color:var(--ink)}
+
+@media(max-width:1180px){.view{grid-template-columns:minmax(0,760px)}#toc{display:none}}
+@media(max-width:900px){
+ .top{flex-wrap:wrap;gap:8px 12px;padding:8px 16px}#menu{display:block;margin-left:auto}.find{order:3;flex-basis:100%;max-width:none}
+ html{scroll-padding-top:128px}
+ .body{display:block}#side{display:none;position:static;height:auto;border:0;border-bottom:1px solid var(--line)}#side.open{display:block}#side a{padding:11px 10px}
+ .view{padding:28px 16px 64px}.hero{margin:-28px -16px 28px;padding:36px 16px 0}.hero>div{grid-template-columns:minmax(0,1fr);gap:0}.hero nav{padding-bottom:32px}
+}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;padding:2px 0;border:0}.stack td:first-child{font-weight:600}.stack td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="#home">{{LOGO}}Green Server docs</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="side">Pages</button>
+<div class="find"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="hits" hidden></div></div>
+</header>
+<div class="body">
+<nav id="side" aria-label="Pages">
+{{SIDE}}
+</nav>
+<div class="view">
+<main>
+{{PAGES}}
+</main>
+<nav id="toc" aria-label="On this page"></nav>
+</div>
+</div>
+<dialog id="zoom" aria-label="Enlarged picture"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
+<script>
+{
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const pages = $$("main > article");
+const side = $("#side"), menu = $("#menu"), toc = $("#toc"), q = $("#q"), hits = $("#hits"), zoom = $("#zoom");
+
+// Shows the page that holds the element named in the address, then goes to it.
+function show() {
+  const target = document.getElementById(location.hash.slice(1)) ?? pages[0];
+  const page = target.closest("main > article") ?? pages[0];
+  for (const other of pages) other.hidden = other !== page;
+  for (const link of $$("a", side)) {
+    const here = link.hash === "#" + page.id;
+    link.toggleAttribute("aria-current", here);
+    if (here) { link.setAttribute("aria-current", "page"); link.scrollIntoView({ block: "nearest" }); }
+  }
+  const parts = page.dataset.toc === "no" ? [] : $$("h2", page);
+  toc.replaceChildren();
+  if (parts.length > 1) {
+    const title = document.createElement("strong");
+    title.textContent = "On this page";
+    toc.append(title, ...parts.map(part => link("#" + part.id, part.dataset.name)));
+  }
+  closeMenu();
+  if (target === page) scrollTo(0, 0); else target.scrollIntoView();
+}
+
+function link(href, text) {
+  const a = document.createElement("a");
+  a.href = href;
+  a.textContent = text;
+  return a;
+}
+
+function closeMenu() { side.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }
+menu.addEventListener("click", () => {
+  menu.setAttribute("aria-expanded", side.classList.toggle("open"));
+  scrollTo(0, 0);
+});
+
+// The search looks at each part of each page: its heading and the text below it.
+const parts = pages.flatMap(page => {
+  const title = page.dataset.name, found = [{ id: page.id, name: title, page: page.dataset.group, text: "" }];
+  // The A to Z list leads straight to the page of each feature.
+  if (page.id === "a-to-z") return found.concat($$("td a", page).map(a => ({ id: a.hash.slice(1), name: a.textContent, page: "A to Z", text: a.closest("tr").textContent }))).map(ready);
+  for (const node of $(".text", page).children) {
+    if (/^H[23]$/.test(node.tagName)) found.push({ id: node.id, name: node.dataset.name, page: title, text: "" });
+    else found.at(-1).text += " " + node.textContent;
+  }
+  return found.map(ready);
+});
+function ready(part) {
+  return { ...part, low: part.name.toLowerCase(), all: (part.page + " " + part.name + " " + part.text).toLowerCase() };
+}
+
+function search() {
+  const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  hits.hidden = !words.length;
+  if (!words.length) return;
+  const score = part => words.reduce((sum, word) => sum + (part.low === word ? 9 : part.low.startsWith(word) ? 6 : part.low.includes(word) ? 4 : 1), 0) + (part.id === "a-to-z" ? -9 : 0);
+  const best = parts.filter(part => words.every(word => part.all.includes(word))).sort((a, b) => score(b) - score(a)).slice(0, 12);
+  hits.replaceChildren(...best.map((part, index) => {
+    const a = link("#" + part.id, ""), name = document.createElement("b"), where = document.createElement("span");
+    name.textContent = part.name;
+    where.textContent = part.page;
+    a.append(name, where);
+    a.classList.toggle("on", index === 0);
+    return a;
+  }));
+  if (!best.length) {
+    const none = document.createElement("p");
+    none.textContent = "Nothing found. Try one shorter word, or open the A to Z list.";
+    hits.append(none);
+  }
+}
+q.addEventListener("input", search);
+q.addEventListener("focus", search);
+q.addEventListener("keydown", event => {
+  const all = $$("a", hits), now = all.findIndex(a => a.classList.contains("on"));
+  if (event.key === "Escape") { hits.hidden = true; return; }
+  if (event.key === "Enter" && all[now]) { all[now].click(); return; }
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  if (!step || !all.length) return;
+  event.preventDefault();
+  all[now]?.classList.remove("on");
+  const next = all[(now + step + all.length) % all.length];
+  next.classList.add("on");
+  next.scrollIntoView({ block: "nearest" });
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { event.preventDefault(); q.focus(); }
+});
+document.addEventListener("click", async event => {
+  const a = event.target.closest('a[href^="#"]');
+  if (a && a.hash === location.hash) show();
+  if (a?.closest("#hits")) { q.value = ""; q.blur(); hits.hidden = true; }
+  else if (!event.target.closest(".find")) hits.hidden = true;
+  const picture = event.target.closest("figure button");
+  if (picture) {
+    const small = $("img", picture), large = $("img", zoom);
+    large.src = small.src;
+    large.alt = small.alt;
+    zoom.showModal();
+  }
+  if (event.target === zoom) zoom.close();
+  const copy = event.target.closest(".code button");
+  if (copy) {
+    try { await navigator.clipboard.writeText($("pre", copy.parentElement).textContent.trimEnd()); copy.textContent = "Copied"; }
+    catch { copy.textContent = "Select and copy"; }
+    setTimeout(() => copy.textContent = "Copy", 1600);
+  }
+});
+addEventListener("hashchange", show);
+show();
+}
+</script>
+</body>
+</html>

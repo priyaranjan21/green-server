@@ -1,0 +1,2953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Green Server docs</title>
+<meta name="claude:search" content="Documentation website for Green Server, a Windows app that turns a PC into an Ubuntu server. People read install steps, tutorials, a guide for every tab with screenshots, an A to Z list of features, troubleshooting and an engine API reference. Deep green header with search, a sidebar of pages and an on-this-page list, similar to the Node.js documentation. Also called manual, user guide or help.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1511);--ink:light-dark(#12201a,#e6efe9);--soft:light-dark(#50625a,#a3b5ab);--line:light-dark(#dbe4de,#24352c);--fill:light-dark(#f1f5f2,#14211a);--link:light-dark(#0b6b40,#5fd59a);--rail:#0c2a1e;--sun:#ffc93d;--hit:light-dark(#dff3e7,#163a29);--warn:light-dark(#fff3d1,#33290d);--stop:light-dark(#fde6e1,#3b1a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:10px 24px;background:var(--rail);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-weight:600;font-size:18px;text-decoration:none;white-space:nowrap}
+.find{position:relative;flex:1;max-width:520px;margin-left:auto}
+.find input{width:100%;height:44px;padding:0 14px;border:1px solid #3c6552;border-radius:8px;background:#163a2b;color:#fff;font:inherit}
+.find input::placeholder{color:#b7cdc2}
+#hits{position:absolute;top:50px;right:0;left:0;max-height:min(70vh,520px);overflow:auto;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:0 12px 32px #0004}
+#hits a{display:block;padding:9px 12px;border-radius:6px;color:var(--ink);text-decoration:none}
+#hits a:hover,#hits a.on{background:var(--hit)}
+#hits b{display:block;font-weight:600}
+#hits span,#hits p{color:var(--soft);font-size:14px}
+#hits p{margin:10px 12px}
+#menu{display:none;height:44px;padding:0 14px;border:1px solid #3c6552;border-radius:8px;background:none;color:#fff}
+
+.body{display:grid;grid-template-columns:264px minmax(0,1fr)}
+#side{position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;padding:20px 14px 40px;border-right:1px solid var(--line)}
+#side h2{margin:20px 10px 6px;font-size:14px;font-weight:600;color:var(--soft)}
+#side h2:first-child{margin-top:0}
+#side a{display:block;padding:6px 10px;border-radius:6px;color:var(--ink);font-size:15px;line-height:1.4;text-decoration:none}
+#side a:hover{background:var(--fill)}
+#side a[aria-current]{background:var(--hit);color:var(--link);font-weight:600}
+
+.view{display:grid;grid-template-columns:minmax(0,760px) 220px;gap:56px;justify-content:center;padding:36px 32px 80px}
+#toc{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;font-size:14px;line-height:1.4}
+#toc strong{display:block;margin-bottom:8px;font-weight:600}
+#toc a{display:block;padding:5px 0;color:var(--soft);text-decoration:none}
+#toc a:hover{color:var(--link);text-decoration:underline}
+
+h1{margin:0 0 14px;font-size:clamp(32px,5vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:650;text-wrap:balance}
+article h2{margin:44px 0 12px;font-size:25px;line-height:1.2;letter-spacing:-.01em;font-weight:620}
+article h3{margin:30px 0 8px;font-size:19px;line-height:1.3;font-weight:600}
+article p,article li{max-width:70ch}
+article li{margin:6px 0}
+article li>p{margin:6px 0}
+.link{margin-left:8px;color:var(--soft);font-weight:400;text-decoration:none;opacity:0}
+:is(h2,h3):hover .link,.link:focus{opacity:1}
+code{padding:.1em .35em;border-radius:4px;background:var(--fill);font:.9em "Geist Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.code{position:relative;margin:16px 0}
+.code pre{margin:0;padding:16px 18px;border-radius:10px;background:var(--rail);color:#e4f3ea;overflow-x:auto;font-size:14px;line-height:1.55}
+.code pre code{padding:0;background:none;font-size:inherit;overflow-wrap:normal}
+.code button{position:absolute;top:8px;right:8px;min-height:32px;padding:0 12px;border:1px solid #3c6552;border-radius:6px;background:#163a2b;color:#fff;font-size:14px}
+.scroll{margin:16px 0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+th,td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--soft);font-weight:600}
+figure{margin:22px 0}
+figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+figure img{display:block;width:auto;max-width:100%;height:auto;max-height:680px;border:1px solid var(--line);border-radius:10px}
+figcaption{margin-top:8px;color:var(--soft);font-size:14px}
+.admonition{margin:20px 0;padding:14px 18px;border-radius:10px;background:var(--hit)}
+.admonition.warning{background:var(--warn)}.admonition.danger{background:var(--stop)}
+.admonition p,.admonition ul{margin:4px 0}
+.admonition-title{font-weight:600}
+.state{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--hit);font-size:14px;font-weight:600;white-space:nowrap}
+.state.part{background:var(--warn)}.state.no{background:var(--fill)}
+.letters{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0}
+.letters a{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:var(--fill);font-weight:600;text-decoration:none}
+.next{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
+.next a{display:block;padding:8px 0;font-weight:600;text-decoration:none}
+.next a:last-child{margin-left:auto;text-align:right}
+.next span{display:block;color:var(--soft);font-size:14px;font-weight:400}
+
+.view:has(#home:not([hidden])){grid-template-columns:minmax(0,1fr)}.view:has(#home:not([hidden])) #toc{display:none}
+#home>.text,#home>.next{max-width:860px;margin-inline:auto}
+.hero{margin:-36px -32px 36px;padding:52px 32px 0;background:var(--rail);color:#fff;overflow:hidden}
+.hero>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;max-width:1160px;margin:auto}
+.hero p{margin:0 0 24px;color:#cfe0d7;font-size:18px}
+.hero h1{font-size:clamp(34px,4.4vw,52px)}
+.hero nav{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:52px}
+.hero nav a{display:flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;border:1px solid #4d7663;color:#fff;font-weight:600;text-decoration:none}
+.hero nav a:first-child{border-color:var(--sun);background:var(--sun);color:#12201a}
+.hero img{display:block;width:100%;height:auto;align-self:end;border-radius:12px 12px 0 0}
+
+#zoom{width:min(96vw,1500px);max-width:none;max-height:94vh;padding:12px;border:0;border-radius:12px;background:var(--bg);color:var(--ink)}
+#zoom::backdrop{background:#000b}
+#zoom img{display:block;max-width:100%;max-height:calc(94vh - 90px);width:auto;height:auto;margin:auto}
+#zoom form{display:flex;justify-content:flex-end;margin-bottom:8px}
+#zoom button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:var(--fill);color:var(--ink)}
+
+@media(max-width:1180px){.view{grid-template-columns:minmax(0,760px)}#toc{display:none}}
+@media(max-width:900px){
+ .top{flex-wrap:wrap;gap:8px 12px;padding:8px 16px}#menu{display:block;margin-left:auto}.find{order:3;flex-basis:100%;max-width:none}
+ html{scroll-padding-top:128px}
+ .body{display:block}#side{display:none;position:static;height:auto;border:0;border-bottom:1px solid var(--line)}#side.open{display:block}#side a{padding:11px 10px}
+ .view{padding:28px 16px 64px}.hero{margin:-28px -16px 28px;padding:36px 16px 0}.hero>div{grid-template-columns:minmax(0,1fr);gap:0}.hero nav{padding-bottom:32px}
+}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;padding:2px 0;border:0}.stack td:first-child{font-weight:600}.stack td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="#home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 14h18v11a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z" fill="#34c77b"/><path d="M14.700 4a2 2 0 0 1 2.600 0l11.200 9.600c1.200 1 .5 2.900-1 2.900h-23c-1.500 0-2.200-1.900-1-2.900z" fill="#fff"/><path d="M11.700 25.600c-1-5 2.600-7.900 9.300-7.900.5 6.200-2.300 8.900-6.300 8.900-1.200 0-2.300-.4-3-1z" fill="#0c3324"/><path d="M12.200 25.800c1.700-2.600 3.500-4.100 6-5.300" stroke="#34c77b" stroke-width=".9" stroke-linecap="round" fill="none"/></svg>Green Server docs</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="side">Pages</button>
+<div class="find"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="hits" hidden></div></div>
+</header>
+<div class="body">
+<nav id="side" aria-label="Pages">
+<h2>Start here</h2>
+<a href="#home">About Green Server</a>
+<a href="#install">Install Green Server</a>
+<a href="#first-server">Create your first server</a>
+<a href="#features-status">What works today</a>
+<h2>Tutorials</h2>
+<a href="#host-website">Host a website</a>
+<a href="#host-node">Host a Node.js app</a>
+<a href="#host-python">Host a Python app</a>
+<a href="#host-database">Run a database</a>
+<a href="#host-game">Run a game server</a>
+<a href="#host-kubernetes">Run an app on Kubernetes</a>
+<h2>Guides</h2>
+<a href="#servers">Servers: start, stop, sizes</a>
+<a href="#overview-details">The Overview page</a>
+<a href="#sharing-pc">Hosting, Balanced and Personal</a>
+<a href="#web-access">Web access</a>
+<a href="#docker">Docker and Podman</a>
+<a href="#apps">Apps</a>
+<a href="#kubernetes">Kubernetes</a>
+<a href="#terminal">Terminal</a>
+<a href="#ssh">SSH and SFTP</a>
+<a href="#files">Files</a>
+<a href="#ports">Ports</a>
+<a href="#go-live">Public links (Go live)</a>
+<a href="#backups">Backups</a>
+<a href="#schedule">Schedule</a>
+<a href="#power">Power and battery</a>
+<a href="#background">Closing and the background</a>
+<a href="#logs">Logs</a>
+<a href="#delete-server">Delete a server</a>
+<h2>Reference</h2>
+<a href="#a-to-z">All features, A to Z</a>
+<a href="#limits">Limits and defaults</a>
+<a href="#data-location">Where your data is</a>
+<a href="#security">Security</a>
+<a href="#troubleshooting">Troubleshooting</a>
+<a href="#faq">Questions and answers</a>
+<h2>For developers</h2>
+<a href="#developers">How it is built</a>
+<a href="#engine-api">Engine API</a>
+
+</nav>
+<div class="view">
+<main>
+<article id="home" data-name="About Green Server" data-group="Start here">
+<div class="hero"><div>
+<div><h1>Run your own server on your own computer</h1>
+<p>Green Server turns a Windows computer into a real server. It creates Ubuntu Linux servers inside your PC, each with its own memory and disk, and gives you one window to run websites, apps, databases, games, Docker and Kubernetes in them. Windows keeps working as usual.</p>
+<nav aria-label="Begin"><a href="#first-server">Create your first server</a><a href="#a-to-z">All features, A to Z</a></nav></div>
+<img src="img/overview-plain.webp" width="753" height="545" alt="Green Server showing a running server as a house with lit windows, one for each app">
+</div></div>
+
+<div class="text">
+
+<h2 id="where-to-begin" data-name="Where to begin">Where to begin<a class="link" href="#where-to-begin" aria-label="Link to Where to begin">#</a></h2>
+<ul>
+<li>New here? Follow <a href="#install">Install Green Server</a>, then <a href="#first-server">Create your first server</a>.</li>
+<li>Have a project ready? Go to <a href="#host-node">Host a Node.js app</a>, <a href="#host-python">Host a Python app</a> or <a href="#host-website">Host a website</a>.</li>
+<li>Looking for one feature? Open <a href="#a-to-z">All features, A to Z</a>.</li>
+<li>Something went wrong? See <a href="#troubleshooting">Troubleshooting</a>.</li>
+</ul>
+<h2 id="the-window-at-a-glance" data-name="The window at a glance">The window at a glance<a class="link" href="#the-window-at-a-glance" aria-label="Link to The window at a glance">#</a></h2>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/overview.webp" width="885" height="615" loading="lazy" alt="The Overview page of a running server. The numbers are explained below the picture."></button><figcaption>The Overview page of a running server. The numbers are explained below the picture.</figcaption></figure>
+
+<ol>
+<li><strong>Your servers.</strong> Pick one, or add another.</li>
+<li><strong>State.</strong> Running, Asleep, Waking up and so on.</li>
+<li><strong>Power.</strong> Stop, or force off.</li>
+<li><strong>Tabs.</strong> One for each part of the server.</li>
+<li><strong>Live use</strong> of processor and memory.</li>
+<li><strong>Your apps.</strong> Each lit window in the house is one running app.</li>
+<li><strong>This computer.</strong> What your PC has in total.</li>
+</ol>
+<h2 id="words-used-in-these-pages" data-name="Words used in these pages">Words used in these pages<a class="link" href="#words-used-in-these-pages" aria-label="Link to Words used in these pages">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server</td>
+<td>A computer that answers others. Here it is a virtual one that lives inside your PC.</td>
+</tr>
+<tr>
+<td>Virtual machine</td>
+<td>The technique behind it: a complete computer made by software, separate from Windows.</td>
+</tr>
+<tr>
+<td>Container</td>
+<td>A sealed box inside the server that holds one app and everything it needs.</td>
+</tr>
+<tr>
+<td>Image</td>
+<td>The packaged app that a container is made from, such as <code>nginx:alpine</code>.</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>A numbered door. An app listens on one, and you open it to reach the app.</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>A folder that is kept when its container is removed.</td>
+</tr>
+<tr>
+<td>Thread</td>
+<td>A share of your processor. A 12-thread PC can give 4 to a server.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note">
+<p class="admonition-title">About the pictures</p>
+<p>The pictures show the app’s own screens filled with sample data. Your names, sizes and times will differ. Select a picture to enlarge it.</p>
+</div>
+</div>
+<nav class="next" aria-label="More pages"><a href="#install"><span>Next</span>Install Green Server</a></nav>
+</article>
+<article id="install" data-name="Install Green Server" data-group="Start here" hidden>
+<h1>Install Green Server</h1>
+<div class="text">
+<p>There is no ready-made installer yet, so you start Green Server from its source code. You do this once. After that you open it like any other program.</p>
+<h2 id="what-your-computer-needs" data-name="What your computer needs">What your computer needs<a class="link" href="#what-your-computer-needs" aria-label="Link to What your computer needs">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>64-bit Windows 11. Home edition is enough.</td>
+</tr>
+<tr>
+<td>Processor</td>
+<td>Intel or AMD, with virtualization turned on</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>4 GB at the very least. 8 GB or more is comfortable, because Windows needs its share.</td>
+</tr>
+<tr>
+<td>Free disk space</td>
+<td>15 GB or more, plus room for your apps</td>
+</tr>
+<tr>
+<td>Internet</td>
+<td>About 1.1 GB of downloads the first time</td>
+</tr>
+</tbody>
+</table></div>
+<p>You don’t need administrator rights to run Green Server. You may need them once, to turn on a Windows feature.</p>
+<h2 id="build-and-open-it" data-name="Build and open it">Build and open it<a class="link" href="#build-and-open-it" aria-label="Link to Build and open it">#</a></h2>
+<ol>
+<li>Install <a rel="noopener" href="https://rustup.rs">Rust</a>. Its installer offers the Microsoft C++ build tools too. Accept them.</li>
+<li>Open PowerShell in the folder that holds the Green Server source code.</li>
+<li>Run this command. The first time takes several minutes.</li>
+</ol>
+<div class="code"><pre><code class="language-powershell">cargo run --locked -p desktop
+</code></pre><button type="button">Copy</button></div>
+<p>The Green Server window opens. Node.js isn’t needed for this.</p>
+<div class="admonition note">
+<p class="admonition-title">To open it later without PowerShell</p>
+<p>Run <code>cargo build --release --locked -p desktop</code>. Then open <code>target\release\desktop.exe</code>. You can pin it to the taskbar.</p>
+</div>
+<h2 id="turn-on-virtualization" data-name="Turn on virtualization">Turn on virtualization<a class="link" href="#turn-on-virtualization" aria-label="Link to Turn on virtualization">#</a></h2>
+<p>Green Server checks this for you on its first page. If something is missing, it says so in red.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/setup-problem.webp" width="534" height="292" loading="lazy" alt="A missing Windows feature, and how to fix it."></button><figcaption>A missing Windows feature, and how to fix it.</figcaption></figure>
+
+<p><strong>“Windows does not let programs use its hypervisor”</strong></p>
+<ol>
+<li>Press the Windows key, type <em>Turn Windows features on or off</em> and open it.</li>
+<li>Tick <strong>Windows Hypervisor Platform</strong> and press <strong>OK</strong>.</li>
+<li>Restart your computer.</li>
+<li>Open Green Server and press <strong>Check again</strong>.</li>
+</ol>
+<p><strong>“Hardware virtualization is turned off”</strong></p>
+<ol>
+<li>Restart your computer and open its firmware settings (UEFI or BIOS). The key is often F2, F10 or Delete.</li>
+<li>Turn on <strong>Intel VT-x</strong>, or <strong>AMD-V</strong> (also called SVM).</li>
+<li>Save, restart and press <strong>Check again</strong>.</li>
+</ol>
+</div>
+<nav class="next" aria-label="More pages"><a href="#home"><span>Previous</span>About Green Server</a><a href="#first-server"><span>Next</span>Create your first server</a></nav>
+</article>
+<article id="first-server" data-name="Create your first server" data-group="Start here" hidden>
+<h1>Create your first server</h1>
+<div class="text">
+<p>Most of the time goes into downloading about 1.1 GB. At the end you have a running Ubuntu server with a website on it.</p>
+<h2 id="1-check-your-computer" data-name="1. Check your computer">1. Check your computer<a class="link" href="#1-check-your-computer" aria-label="Link to 1. Check your computer">#</a></h2>
+<p>Open Green Server. The first step checks your PC by itself. Continue when it shows a green tick.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/setup-check.webp" width="885" height="675" loading="lazy" alt="The first page. Step 1 is already done here."></button><figcaption>The first page. Step 1 is already done here.</figcaption></figure>
+
+<h2 id="2-get-the-two-parts" data-name="2. Get the two parts">2. Get the two parts<a class="link" href="#2-get-the-two-parts" aria-label="Link to 2. Get the two parts">#</a></h2>
+<p>Press <strong>Download</strong> next to each one. Both are free, and you download them once.</p>
+<ul>
+<li><strong>QEMU</strong>, about 329 MB, is the program that runs virtual machines. It stays in Green Server’s own folder. Nothing is installed in Windows.</li>
+<li><strong>Ubuntu Server</strong> is the Linux system inside your server. Version 26.04 LTS is about 807 MB, and 24.04 LTS about 580 MB.</li>
+</ul>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/setup-get.webp" width="534" height="265" loading="lazy" alt="Both downloads show their progress. You can cancel at any time."></button><figcaption>Both downloads show their progress. You can cancel at any time.</figcaption></figure>
+
+<p>Every download is checked against a known fingerprint, so a damaged file is never used.</p>
+<h2 id="3-choose-the-size-and-create-it" data-name="3. Choose the size and create it">3. Choose the size and create it<a class="link" href="#3-choose-the-size-and-create-it" aria-label="Link to 3. Choose the size and create it">#</a></h2>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/setup-create.webp" width="534" height="544" loading="lazy" alt="The form for a new server."></button><figcaption>The form for a new server.</figcaption></figure>
+
+<ol>
+<li><strong>Name.</strong> Small letters, numbers and dashes, up to 40.</li>
+<li><strong>System.</strong> Ubuntu 26.04 LTS is a good choice.</li>
+<li><strong>Quick sizes.</strong> <em>Keep my computer fast</em> gives the server about 30% of your PC. <em>Give the server more</em> gives about 60%.</li>
+<li><strong>Sliders</strong> for exact values. The disk is a maximum. The file grows only as the server fills it.</li>
+<li><strong>Web access.</strong> Tick this. Docker, Podman and Kubernetes can’t be installed without it.</li>
+<li><strong>Create server.</strong> It is made and started for you.</li>
+</ol>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/overview-waking.webp" width="885" height="525" loading="lazy" alt="The house stays dark while Linux starts."></button><figcaption>The house stays dark while Linux starts.</figcaption></figure>
+
+<p>In our tests, a new server was ready 53 seconds after pressing the button. Later starts took about 25 seconds.</p>
+<h2 id="4-install-docker" data-name="4. Install Docker">4. Install Docker<a class="link" href="#4-install-docker" aria-label="Link to 4. Install Docker">#</a></h2>
+<p>On <strong>Overview</strong>, find <strong>Tools in this server</strong> and press <strong>Install</strong> under <strong>Docker</strong>. It takes a few minutes.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/tools.webp" width="549" height="310" loading="lazy" alt="The three tools you can install."></button><figcaption>The three tools you can install.</figcaption></figure>
+
+<h2 id="5-run-a-website" data-name="5. Run a website">5. Run a website<a class="link" href="#5-run-a-website" aria-label="Link to 5. Run a website">#</a></h2>
+<ol>
+<li>Open the <strong>Apps</strong> tab and press <strong>Run an app</strong>.</li>
+<li>Press the <strong>Website</strong> example. It fills in the form.</li>
+<li>Press <strong>Run</strong>.</li>
+<li>When the website appears in the list, press <strong>Open</strong>.</li>
+</ol>
+<p>Your browser shows the nginx welcome page from your own server. Next, <a href="#host-website">host your own website</a>.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#install"><span>Previous</span>Install Green Server</a><a href="#features-status"><span>Next</span>What works today</a></nav>
+</article>
+<article id="features-status" data-name="What works today" data-group="Start here" hidden>
+<h1>What works today</h1>
+<div class="text">
+<p>Green Server is young. This page says plainly what has been tried on real servers, so you know what to rely on. The tests ran on one Windows 11 Home laptop with 16 GB of memory in December 2026.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create, start, stop, force off and delete a server</td>
+<td><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td>Docker, Podman and Kubernetes (k3s)</td>
+<td><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td>Node.js, Python, website, database and block game apps</td>
+<td><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td>Terminal, files, ports and logs</td>
+<td><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td>Backup, cancel a backup, restore as a new server</td>
+<td><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td>Two servers at once, separate from each other</td>
+<td><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td>Schedules, and running in the background</td>
+<td><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td>Temporary public link (Cloudflare)</td>
+<td><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td>Hosting and Balanced sizes</td>
+<td><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td>Going back to the old size when a new one fails to start</td>
+<td><span class="state no">Not tested yet</span></td>
+</tr>
+<tr>
+<td>Free permanent address (Tailscale)</td>
+<td><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td>My own domain (Cloudflare)</td>
+<td><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td>Keep awake, laptop sleep, low battery shutdown</td>
+<td><span class="state no">Not tested yet</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="not-available" data-name="Not available">Not available<a class="link" href="#not-available" aria-label="Link to Not available">#</a></h2>
+<ul>
+<li>Reaching an app from other devices on your home network. Ports open on your own computer only. A <a href="#go-live">public link</a> is the way to share an app.</li>
+<li>Public links for games. The app lists this as coming later.</li>
+<li>Joining several computers into one group.</li>
+</ul>
+</div>
+<nav class="next" aria-label="More pages"><a href="#first-server"><span>Previous</span>Create your first server</a><a href="#host-website"><span>Next</span>Host a website</a></nav>
+</article>
+<article id="host-website" data-name="Host a website" data-group="Tutorials" hidden>
+<h1>Host a website</h1>
+<div class="text">
+<p>Put a folder of HTML, CSS and images on your server and open it in your browser.</p>
+<p><strong>Before you start:</strong> a running server with <a href="#docker">Docker installed</a>.</p>
+<ol>
+<li>On your PC, make sure the folder has an <code>index.html</code> at its top level.</li>
+<li>Open the <strong>Files</strong> tab and press <strong>Copy a project in</strong>. Choose the folder.</li>
+<li>Check the list of files and press <strong>Copy</strong>.</li>
+<li>You are now inside the copied folder. Press <strong>Run this website</strong>.</li>
+<li>The form is filled in for you. Press <strong>Run</strong>.</li>
+<li>Press <strong>Open</strong> next to your website.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Built with React, Vue or Vite?</p>
+<p>Green Server never copies folders named <code>dist</code> or <code>build</code> from inside a project. Build your site, then choose the <code>dist</code> or <code>build</code> folder itself in step 2.</p>
+</div>
+<h2 id="what-was-filled-in" data-name="What was filled in">What was filled in<a class="link" href="#what-was-filled-in" aria-label="Link to What was filled in">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Field">Image</td>
+<td data-l="Value"><code>nginx:alpine</code></td>
+<td data-l="Meaning">A small web server</td>
+</tr>
+<tr>
+<td data-l="Field">Ports</td>
+<td data-l="Value"><code>8080:80</code></td>
+<td data-l="Meaning">nginx listens on 80, and you reach it on 8080</td>
+</tr>
+<tr>
+<td data-l="Field">Kept folders</td>
+<td data-l="Value"><code>/home/ubuntu/portfolio:/usr/share/nginx/html:ro</code></td>
+<td data-l="Meaning">nginx reads your folder and can’t change it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="change-the-site" data-name="Change the site">Change the site<a class="link" href="#change-the-site" aria-label="Link to Change the site">#</a></h2>
+<p>Open the file in <strong>Files</strong>, edit it and press <strong>Save</strong>. Reload the browser. The website reads the folder directly, so there is nothing to restart.</p>
+<h2 id="share-it" data-name="Share it">Share it<a class="link" href="#share-it" aria-label="Link to Share it">#</a></h2>
+<p>Press <strong>Go live</strong> next to the website. See <a href="#go-live">Public links</a>.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#features-status"><span>Previous</span>What works today</a><a href="#host-node"><span>Next</span>Host a Node.js app</a></nav>
+</article>
+<article id="host-node" data-name="Host a Node.js app" data-group="Tutorials" hidden>
+<h1>Host a Node.js app</h1>
+<div class="text">
+<p>Run your own Node.js project in a container that has Node.js 22 ready.</p>
+<p><strong>Before you start:</strong> a running server with <a href="#docker">Docker installed</a> and <a href="#web-access">web access</a> on.</p>
+<h2 id="a-project-to-try" data-name="A project to try">A project to try<a class="link" href="#a-project-to-try" aria-label="Link to A project to try">#</a></h2>
+<p>Make a folder called <code>my-shop</code> on your PC with these two files.</p>
+<p><code>package.json</code></p>
+<div class="code"><pre><code class="language-json">{
+  &quot;name&quot;: &quot;my-shop&quot;,
+  &quot;scripts&quot;: { &quot;start&quot;: &quot;node server.js&quot; }
+}
+</code></pre><button type="button">Copy</button></div>
+<p><code>server.js</code></p>
+<div class="code"><pre><code class="language-js">const http = require(&quot;node:http&quot;);
+
+const port = process.env.PORT || 3000;
+const host = process.env.HOST || &quot;0.0.0.0&quot;;
+
+http.createServer((request, response) =&gt; {
+  response.setHeader(&quot;Content-Type&quot;, &quot;text/html&quot;);
+  response.end(&quot;&lt;h1&gt;Hello from my own server&lt;/h1&gt;&quot;);
+}).listen(port, host, () =&gt; {
+  console.log(`Listening on ${host}:${port}`);
+});
+</code></pre><button type="button">Copy</button></div>
+<div class="admonition warning">
+<p class="admonition-title">Listen on 0.0.0.0, not localhost</p>
+<p>An app that listens on <code>localhost</code> can only be reached from inside its own box. Use the <code>PORT</code> and <code>HOST</code> variables as above.</p>
+</div>
+<h2 id="copy-it-in-and-run-it" data-name="Copy it in and run it">Copy it in and run it<a class="link" href="#copy-it-in-and-run-it" aria-label="Link to Copy it in and run it">#</a></h2>
+<ol>
+<li>Open <strong>Files</strong> and press <strong>Copy a project in</strong>. Choose <code>my-shop</code> and press <strong>Copy</strong>.</li>
+<li>Press <strong>Run this Node.js app</strong>.</li>
+</ol>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/files-project.webp" width="885" height="480" loading="lazy" alt="Green Server recognises the project and offers to run it."></button><figcaption>Green Server recognises the project and offers to run it.</figcaption></figure>
+
+<ol start="3">
+<li>Check the form and press <strong>Run</strong>.</li>
+<li>Press <strong>Open</strong> next to <code>my-shop</code>. Your browser shows the page at <code>http://127.0.0.1:3000</code>.</li>
+</ol>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/project-run.webp" width="549" height="691" loading="lazy" alt="The form, filled in from your project."></button><figcaption>The form, filled in from your project.</figcaption></figure>
+
+<h2 id="how-green-server-decides-what-to-run" data-name="How Green Server decides what to run">How Green Server decides what to run<a class="link" href="#how-green-server-decides-what-to-run" aria-label="Link to How Green Server decides what to run">#</a></h2>
+<ul>
+<li>It sees a Node.js project when the folder has a <code>package.json</code>. A <code>server.js</code>, <code>index.js</code>, <code>app.js</code> or <code>main.js</code> also counts if there is no <code>index.html</code>.</li>
+<li>With a <code>start</code> script, it runs <code>npm start</code>. Otherwise it runs the main file.</li>
+<li>If the project has dependencies, it runs <code>npm install</code> first. The first start then takes longer.</li>
+</ul>
+<p><code>node_modules</code> is never copied from your PC. Packages are installed fresh in the server, in a volume of their own.</p>
+<h2 id="change-the-code" data-name="Change the code">Change the code<a class="link" href="#change-the-code" aria-label="Link to Change the code">#</a></h2>
+<p>Edit the file in <strong>Files</strong>, press <strong>Save</strong>, then press <strong>Restart</strong> next to the app. If it doesn’t start, press <strong>Logs</strong>.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#host-website"><span>Previous</span>Host a website</a><a href="#host-python"><span>Next</span>Host a Python app</a></nav>
+</article>
+<article id="host-python" data-name="Host a Python app" data-group="Tutorials" hidden>
+<h1>Host a Python app</h1>
+<div class="text">
+<p>Run a Python project in a container with Python 3.13.</p>
+<p><strong>Before you start:</strong> a running server with <a href="#docker">Docker installed</a> and <a href="#web-access">web access</a> on.</p>
+<h2 id="host-python-a-project-to-try" data-name="A project to try">A project to try<a class="link" href="#host-python-a-project-to-try" aria-label="Link to A project to try">#</a></h2>
+<p>Make a folder called <code>my-api</code> with one file, <code>main.py</code>.</p>
+<div class="code"><pre><code class="language-python">import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+
+class Hello(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header(&quot;Content-Type&quot;, &quot;text/plain&quot;)
+        self.end_headers()
+        self.wfile.write(b&quot;Hello from Python on my own server\n&quot;)
+
+
+address = (os.environ.get(&quot;HOST&quot;, &quot;0.0.0.0&quot;), int(os.environ.get(&quot;PORT&quot;, &quot;8000&quot;)))
+print(&quot;Listening on&quot;, address)
+HTTPServer(address, Hello).serve_forever()
+</code></pre><button type="button">Copy</button></div>
+<h2 id="run-it" data-name="Run it">Run it<a class="link" href="#run-it" aria-label="Link to Run it">#</a></h2>
+<ol>
+<li>Open <strong>Files</strong>, press <strong>Copy a project in</strong>, choose <code>my-api</code> and press <strong>Copy</strong>.</li>
+<li>Press <strong>Run this Python app</strong>, then <strong>Run</strong>.</li>
+<li>Press <strong>Open</strong>. The page is at <code>http://127.0.0.1:8000</code>.</li>
+</ol>
+<h2 id="host-python-how-green-server-decides-what-to-run" data-name="How Green Server decides what to run">How Green Server decides what to run<a class="link" href="#host-python-how-green-server-decides-what-to-run" aria-label="Link to How Green Server decides what to run">#</a></h2>
+<ul>
+<li>It looks for <code>manage.py</code>, <code>main.py</code>, <code>app.py</code>, <code>server.py</code> or <code>bot.py</code>.</li>
+<li>A <code>requirements.txt</code> is installed first with <code>pip</code>.</li>
+<li>With a <code>manage.py</code>, it starts Django’s development server on port 8000. That is fine for learning, not for a busy public site.</li>
+</ul>
+<p><strong>FastAPI or Flask?</strong> Start the server from <code>main.py</code> itself. For FastAPI, add <code>fastapi</code> and <code>uvicorn</code> to <code>requirements.txt</code> and end the file with this:</p>
+<div class="code"><pre><code class="language-python">if __name__ == &quot;__main__&quot;:
+    import uvicorn
+    uvicorn.run(app, host=&quot;0.0.0.0&quot;, port=8000)
+</code></pre><button type="button">Copy</button></div>
+</div>
+<nav class="next" aria-label="More pages"><a href="#host-node"><span>Previous</span>Host a Node.js app</a><a href="#host-database"><span>Next</span>Run a database</a></nav>
+</article>
+<article id="host-database" data-name="Run a database" data-group="Tutorials" hidden>
+<h1>Run a database</h1>
+<div class="text">
+<p>Run PostgreSQL and connect to it from your PC or from another app.</p>
+<ol>
+<li>Open <strong>Apps</strong>, press <strong>Run an app</strong>, then <strong>Database</strong>.</li>
+<li>Open <strong>More choices</strong>. Copy the value of <code>POSTGRES_PASSWORD</code> and keep it somewhere safe. It is random and new each time.</li>
+<li>Press <strong>Run</strong>.</li>
+</ol>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/apps-more.webp" width="549" height="653" loading="lazy" alt="The database example, with its password and its kept folder."></button><figcaption>The database example, with its password and its kept folder.</figcaption></figure>
+
+<h2 id="connect-from-your-pc" data-name="Connect from your PC">Connect from your PC<a class="link" href="#connect-from-your-pc" aria-label="Link to Connect from your PC">#</a></h2>
+<p>Use any PostgreSQL program, such as DBeaver or pgAdmin.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host</td>
+<td><code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td><code>5432</code></td>
+</tr>
+<tr>
+<td>User and database</td>
+<td><code>postgres</code></td>
+</tr>
+<tr>
+<td>Password</td>
+<td>The value you copied</td>
+</tr>
+</tbody>
+</table></div>
+<p>If PostgreSQL already runs on your PC, port 5432 is taken. Then use <code>5433:5432</code> under <strong>Ports</strong> and connect to port 5433.</p>
+<h2 id="connect-from-another-app-in-the-same-server" data-name="Connect from another app in the same server">Connect from another app in the same server<a class="link" href="#connect-from-another-app-in-the-same-server" aria-label="Link to Connect from another app in the same server">#</a></h2>
+<p>Inside a container, <code>127.0.0.1</code> means the container itself. Use the address of Docker’s own network, normally <code>172.17.0.1</code>, with port 5432.</p>
+<h2 id="try-it-in-the-terminal" data-name="Try it in the terminal">Try it in the terminal<a class="link" href="#try-it-in-the-terminal" aria-label="Link to Try it in the terminal">#</a></h2>
+<div class="code"><pre><code class="language-bash">docker exec -it database psql -U postgres -c &quot;select version();&quot;
+</code></pre><button type="button">Copy</button></div>
+<h2 id="where-the-data-is" data-name="Where the data is">Where the data is<a class="link" href="#where-the-data-is" aria-label="Link to Where the data is">#</a></h2>
+<p>The data is in a volume called <code>database</code>. It stays when you stop, restart or remove the app. It goes when you delete the server, so <a href="#backups">make backups</a>.</p>
+<p>Databases never get a <strong>Go live</strong> button. They don’t belong on the public internet.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#host-python"><span>Previous</span>Host a Python app</a><a href="#host-game"><span>Next</span>Run a game server</a></nav>
+</article>
+<article id="host-game" data-name="Run a game server" data-group="Tutorials" hidden>
+<h1>Run a game server</h1>
+<div class="text">
+<p>The <strong>Block game</strong> example runs Luanti, a free block-building game, as a server on your PC.</p>
+<p><strong>Before you start:</strong> a running server with <a href="#docker">Docker installed</a> and <a href="#web-access">web access</a> on.</p>
+<ol>
+<li>Open <strong>Apps</strong>, press <strong>Run an app</strong>, then <strong>Block game</strong>.</li>
+<li>Press <strong>Run</strong>. The first start installs the game, which can take a few minutes. Press <strong>Logs</strong> to follow it.</li>
+<li>Install the free <a rel="noopener" href="https://www.luanti.org">Luanti</a> client on your PC.</li>
+<li>In Luanti, open <strong>Join Game</strong>. Type address <code>127.0.0.1</code> and port <code>30000</code>, then a player name and a password.</li>
+</ol>
+<p>The world is kept in a volume called <code>block-game</code>, so it survives a restart.</p>
+<div class="admonition note">
+<p class="admonition-title">Only your own computer can join for now</p>
+<p>Ports open on your PC alone. Public links for games are listed in the app as coming later.</p>
+</div>
+<h2 id="other-games" data-name="Other games">Other games<a class="link" href="#other-games" aria-label="Link to Other games">#</a></h2>
+<p>Many games offer a Docker image. Fill in its name, and add <code>/udp</code> to the port when the game’s instructions say UDP, such as <code>30000:30000/udp</code>. UDP games answer only while Green Server is open.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#host-database"><span>Previous</span>Run a database</a><a href="#host-kubernetes"><span>Next</span>Run an app on Kubernetes</a></nav>
+</article>
+<article id="host-kubernetes" data-name="Run an app on Kubernetes" data-group="Tutorials" hidden>
+<h1>Run an app on Kubernetes</h1>
+<div class="text">
+<p>Run two copies of a website and let Kubernetes keep them going.</p>
+<p><strong>Before you start:</strong> a running server with <a href="#kubernetes">Kubernetes installed</a>.</p>
+<ol>
+<li>Open the <strong>Kubernetes</strong> tab and press <strong>Apply YAML</strong>.</li>
+<li>Replace the text with this, then press <strong>Apply</strong>.</li>
+</ol>
+<div class="code"><pre><code class="language-yaml">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: web }
+  template:
+    metadata:
+      labels: { app: web }
+    spec:
+      containers:
+        - name: web
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  type: NodePort
+  selector: { app: web }
+  ports:
+    - port: 80
+      nodePort: 30080
+</code></pre><button type="button">Copy</button></div>
+<ol start="3">
+<li>Wait until <strong>Workloads</strong> shows <em>2 of 2</em>.</li>
+<li>Open the <strong>Ports</strong> tab. Type <code>30080</code> as the port in the server and press <strong>Open port</strong>.</li>
+<li>Press <strong>Open</strong>.</li>
+</ol>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/kubernetes.webp" width="885" height="585" loading="lazy" alt="Two copies of the website, both ready."></button><figcaption>Two copies of the website, both ready.</figcaption></figure>
+
+<h2 id="see-it-repair-itself" data-name="See it repair itself">See it repair itself<a class="link" href="#see-it-repair-itself" aria-label="Link to See it repair itself">#</a></h2>
+<p>Under <strong>Pods</strong>, press <strong>Delete</strong> on one pod, then <strong>Really delete</strong>. Kubernetes starts a new one within seconds, because you asked for two.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#host-game"><span>Previous</span>Run a game server</a><a href="#servers"><span>Next</span>Servers: start, stop, sizes</a></nav>
+</article>
+<article id="servers" data-name="Servers: start, stop, sizes" data-group="Guides" hidden>
+<h1>Servers: start, stop, sizes</h1>
+<div class="text">
+<p>You can have several servers. Each has its own Linux, memory, disk and apps, and they can’t reach each other.</p>
+<h2 id="states" data-name="States">States<a class="link" href="#states" aria-label="Link to States">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Being created</td>
+<td>Its disk is being prepared</td>
+</tr>
+<tr>
+<td>Waking up</td>
+<td>Linux is starting</td>
+</tr>
+<tr>
+<td>Running</td>
+<td>Ready to use</td>
+</tr>
+<tr>
+<td>Shutting down</td>
+<td>Apps are closing and files are being saved</td>
+</tr>
+<tr>
+<td>Asleep</td>
+<td>Off. It uses no memory or processor. Its files are kept.</td>
+</tr>
+<tr>
+<td>Backing up</td>
+<td>Off, while a copy is made</td>
+</tr>
+<tr>
+<td>Failed</td>
+<td>It couldn’t be made. The reason is on its page.</td>
+</tr>
+</tbody>
+</table></div>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/overview-asleep.webp" width="885" height="615" loading="lazy" alt="A server that is asleep."></button><figcaption>A server that is asleep.</figcaption></figure>
+
+<h2 id="start-and-stop" data-name="Start and stop">Start and stop<a class="link" href="#start-and-stop" aria-label="Link to Start and stop">#</a></h2>
+<ul>
+<li>Press <strong>Start server</strong> at the top or on <strong>Overview</strong>.</li>
+<li>Press <strong>Stop</strong> to shut down safely, as with a power button. It can take up to two minutes. Public links close.</li>
+<li>Press <strong>Force off</strong>, then <strong>Cut the power now</strong>, only when Stop doesn’t work. Unsaved data in the server is lost.</li>
+</ul>
+<p>Apps with <strong>Start again after a crash or a restart</strong> ticked come back with the server. In our tests Docker was ready about 30 seconds after a start, and Kubernetes after about 43.</p>
+<h2 id="add-another-server" data-name="Add another server">Add another server<a class="link" href="#add-another-server" aria-label="Link to Add another server">#</a></h2>
+<p>Press <strong>Add a server</strong> on the left. The downloads are already there, so you only choose a name and a size.</p>
+<p>A server starts only if enough memory stays free for Windows: 1 GB for a single server, or 2 GB when another one is on.</p>
+<h2 id="change-the-size" data-name="Change the size">Change the size<a class="link" href="#change-the-size" aria-label="Link to Change the size">#</a></h2>
+<ol>
+<li>Stop the server and open <strong>Settings</strong>.</li>
+<li>Move the sliders, or press one of the two quick sizes.</li>
+<li>Press <strong>Save size</strong>, then start the server.</li>
+</ol>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/settings.webp" width="885" height="570" loading="lazy" alt="Size and web access can be changed while the server is asleep."></button><figcaption>Size and web access can be changed while the server is asleep.</figcaption></figure>
+
+<p>The disk can grow but never shrink.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#host-kubernetes"><span>Previous</span>Run an app on Kubernetes</a><a href="#overview-details"><span>Next</span>The Overview page</a></nav>
+</article>
+<article id="overview-details" data-name="The Overview page" data-group="Guides" hidden>
+<h1>The Overview page</h1>
+<div class="text">
+<p>The first tab shows how a server is doing, and holds the buttons you need most.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/overview-full.webp" width="930" height="1170" loading="lazy" alt="The whole Overview page of a running server."></button><figcaption>The whole Overview page of a running server.</figcaption></figure>
+
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The house</strong></td>
+<td>A lit window is a running app, with its name. An app that stopped is dark. When the server sleeps, the whole house is dark.</td>
+</tr>
+<tr>
+<td><strong>Processor and Memory</strong></td>
+<td>What the server uses now, and the last minutes as a line. It’s measured while the window is open.</td>
+</tr>
+<tr>
+<td><strong>What would you like to do?</strong></td>
+<td>Shortcuts to run an app, copy a project in, or open a terminal</td>
+</tr>
+<tr>
+<td><strong>Who gets this computer?</strong></td>
+<td><a href="#sharing-pc">Hosting, Balanced and Personal</a></td>
+</tr>
+<tr>
+<td><strong>Tools in this server</strong></td>
+<td>Install <a href="#docker">Docker, Podman</a> or <a href="#kubernetes">Kubernetes</a></td>
+</tr>
+<tr>
+<td><strong>Details</strong></td>
+<td>System, size, last start, disk use, data received and sent, and the <a href="#ssh">SSH</a> command</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<nav class="next" aria-label="More pages"><a href="#servers"><span>Previous</span>Servers: start, stop, sizes</a><a href="#sharing-pc"><span>Next</span>Hosting, Balanced and Personal</a></nav>
+</article>
+<article id="sharing-pc" data-name="Hosting, Balanced and Personal" data-group="Guides" hidden>
+<h1>Hosting, Balanced and Personal</h1>
+<div class="text">
+<p>Three buttons on <strong>Overview</strong> decide who gets your computer’s power right now.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/modes.webp" width="549" height="277" loading="lazy" alt="Green Server asks before it restarts anything."></button><figcaption>Green Server asks before it restarts anything.</figcaption></figure>
+
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hosting</strong></td>
+<td>The server gets up to half of your processor and memory.</td>
+</tr>
+<tr>
+<td><strong>Balanced</strong></td>
+<td>The server gets up to a quarter. Good for every day.</td>
+</tr>
+<tr>
+<td><strong>Personal</strong></td>
+<td>All servers stop. Your PC is all yours.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sizes depend on the memory that is free at that moment, and always leave 2 GB for Windows. If a button says <strong>Needs more free memory</strong>, close some programs.</p>
+<p>Changing between Hosting and Balanced restarts the server. In our tests that took 15 to 85 seconds. Apps are away meanwhile, and public links close.</p>
+<p>A size that is too large is refused, and the server stays on. If the server can’t start with its new size, it’s meant to go back to the old one. We haven’t tested that last part.</p>
+<div class="admonition note">
+<p class="admonition-title">Using an older version?</p>
+<p>Versions from before December 23, 2026 can offer too little memory here. Update, or change the size in <strong>Settings</strong>.</p>
+</div>
+</div>
+<nav class="next" aria-label="More pages"><a href="#overview-details"><span>Previous</span>The Overview page</a><a href="#web-access"><span>Next</span>Web access</a></nav>
+</article>
+<article id="web-access" data-name="Web access" data-group="Guides" hidden>
+<h1>Web access</h1>
+<div class="text">
+<p>A server starts closed. Web access lets it reach public websites, to download software and call web services.</p>
+<h2 id="turn-it-on-or-off" data-name="Turn it on or off">Turn it on or off<a class="link" href="#turn-it-on-or-off" aria-label="Link to Turn it on or off">#</a></h2>
+<ul>
+<li>For a new server, tick <strong>Give the server web access</strong>.</li>
+<li>Later, stop the server, open <strong>Settings</strong> and press <strong>Turn web access on</strong>. Then start it again.</li>
+</ul>
+<h2 id="what-it-allows" data-name="What it allows">What it allows<a class="link" href="#what-it-allows" aria-label="Link to What it allows">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Allowed</th>
+<th>Blocked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public websites on ports 80 and 443</td>
+<td>Your PC and its files</td>
+</tr>
+<tr>
+<td><code>apt</code>, <code>pip</code>, <code>npm</code>, <code>docker pull</code></td>
+<td>Your router, printer and other home devices</td>
+</tr>
+<tr>
+<td>Programs in containers</td>
+<td>Everything else: ping, mail, custom ports, IPv6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Web access works while Green Server is open. Closing the window with <a href="#background"><strong>Keep hosting in the background</strong></a> keeps it working.</p>
+<h2 id="if-a-program-cant-connect" data-name="If a program can’t connect">If a program can’t connect<a class="link" href="#if-a-program-cant-connect" aria-label="Link to If a program can’t connect">#</a></h2>
+<p>The server reaches the web through a filter, set with the usual <code>HTTP_PROXY</code> and <code>HTTPS_PROXY</code> variables. Most tools follow them by themselves. A program that ignores them can’t get out, so look for a “proxy” setting in its instructions.</p>
+<p>Node.js needs <code>NODE_USE_ENV_PROXY=1</code> for its built-in <code>fetch</code>. <strong>Run this Node.js app</strong> sets it for you.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#sharing-pc"><span>Previous</span>Hosting, Balanced and Personal</a><a href="#docker"><span>Next</span>Docker and Podman</a></nav>
+</article>
+<article id="docker" data-name="Docker and Podman" data-group="Guides" hidden>
+<h1>Docker and Podman</h1>
+<div class="text">
+<p>Both run apps in containers. Choose Docker if you’re not sure.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Choose it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Docker</strong></td>
+<td>You want the usual choice, which most guides assume</td>
+</tr>
+<tr>
+<td><strong>Podman</strong></td>
+<td>You want containers without a background service</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="docker-install" data-name="Install">Install<a class="link" href="#docker-install" aria-label="Link to Install">#</a></h2>
+<ol>
+<li>Make sure <a href="#web-access">web access</a> is on and the server is running.</li>
+<li>On <strong>Overview</strong>, press <strong>Install</strong> under the tool. One is installed at a time.</li>
+</ol>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/tool-installing.webp" width="549" height="310" loading="lazy" alt="Docker is being installed."></button><figcaption>Docker is being installed.</figcaption></figure>
+
+<p>With both installed, buttons in the <strong>Apps</strong> tab switch between them. Each has its own containers and images.</p>
+<h2 id="use-them-in-the-terminal" data-name="Use them in the terminal">Use them in the terminal<a class="link" href="#use-them-in-the-terminal" aria-label="Link to Use them in the terminal">#</a></h2>
+<div class="code"><pre><code class="language-bash">docker ps
+docker compose version
+</code></pre><button type="button">Copy</button></div>
+<p>Docker works without <code>sudo</code>, and Docker Compose is included.</p>
+<div class="admonition note">
+<p class="admonition-title">Using Podman</p>
+<p>If Podman can’t find an image, write its full name, such as <code>docker.io/library/nginx:alpine</code>. For apps that must come back by themselves after a restart, use Docker. We haven’t tested that with Podman.</p>
+</div>
+</div>
+<nav class="next" aria-label="More pages"><a href="#web-access"><span>Previous</span>Web access</a><a href="#apps"><span>Next</span>Apps</a></nav>
+</article>
+<article id="apps" data-name="Apps" data-group="Guides" hidden>
+<h1>Apps</h1>
+<div class="text">
+<p>The <strong>Apps</strong> tab shows every container in your server and lets you run new ones.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/apps.webp" width="885" height="570" loading="lazy" alt="Four running apps and one that has stopped."></button><figcaption>Four running apps and one that has stopped.</figcaption></figure>
+
+<h2 id="run-an-app" data-name="Run an app">Run an app<a class="link" href="#run-an-app" aria-label="Link to Run an app">#</a></h2>
+<p>Press <strong>Run an app</strong>, choose an example or fill in the form, and press <strong>Run</strong>.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/apps-run.webp" width="549" height="451" loading="lazy" alt="The form, filled in by the Website example."></button><figcaption>The form, filled in by the Website example.</figcaption></figure>
+
+<ol>
+<li><strong>Examples.</strong> Each one fills in the form. Nothing starts until you press Run.</li>
+<li><strong>Image.</strong> The packaged app to download. Thousands are listed on <a rel="noopener" href="https://hub.docker.com">Docker Hub</a>.</li>
+<li><strong>Name.</strong> What you want to call it. Each name can be used once.</li>
+<li><strong>Ports.</strong> The server’s port, then the app’s own port. <code>8080:80</code> means “port 80 in the app answers on 8080”. Separate several with a space, and add <code>/udp</code> for games that need it.</li>
+<li><strong>Start again after a crash or a restart.</strong> Keep this ticked for anything that should stay up.</li>
+<li><strong>Let this computer open its ports.</strong> Makes the app answer on <code>127.0.0.1</code>.</li>
+</ol>
+<h2 id="the-examples" data-name="The examples">The examples<a class="link" href="#the-examples" aria-label="Link to The examples">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Example</th>
+<th>Image</th>
+<th>Port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Example">Website</td>
+<td data-l="Image"><code>nginx:alpine</code></td>
+<td data-l="Port">8080</td>
+</tr>
+<tr>
+<td data-l="Example">Database</td>
+<td data-l="Image"><code>postgres:17-alpine</code></td>
+<td data-l="Port">5432</td>
+</tr>
+<tr>
+<td data-l="Example">Fast storage</td>
+<td data-l="Image"><code>redis:7-alpine</code></td>
+<td data-l="Port">6379</td>
+</tr>
+<tr>
+<td data-l="Example">Uptime monitor</td>
+<td data-l="Image"><code>louislam/uptime-kuma:1</code></td>
+<td data-l="Port">3001</td>
+</tr>
+<tr>
+<td data-l="Example">Block game</td>
+<td data-l="Image"><code>ubuntu:24.04</code></td>
+<td data-l="Port">30000, UDP</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="more-choices" data-name="More choices">More choices<a class="link" href="#more-choices" aria-label="Link to More choices">#</a></h2>
+<ul>
+<li><strong>Variables</strong> are settings for the app, one per line, as <code>NAME=value</code>.</li>
+<li><strong>Kept folders</strong> are volumes, one per line, as <code>name:/path</code>. Data there survives when you remove the app. Without one, removing the app deletes its data.</li>
+<li><strong>Command</strong> replaces what the image normally runs.</li>
+</ul>
+<h2 id="manage-an-app" data-name="Manage an app">Manage an app<a class="link" href="#manage-an-app" aria-label="Link to Manage an app">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Open</strong></td>
+<td>Opens the app in your browser</td>
+</tr>
+<tr>
+<td><strong>Copy</strong></td>
+<td>Copies the address, for apps that aren’t websites</td>
+</tr>
+<tr>
+<td><strong>Go live</strong></td>
+<td>Gives it a <a href="#go-live">public link</a></td>
+</tr>
+<tr>
+<td><strong>Stop</strong>, <strong>Start</strong>, <strong>Restart</strong></td>
+<td>Controls the container</td>
+</tr>
+<tr>
+<td><strong>Logs</strong></td>
+<td>Shows the last 500 lines the app wrote</td>
+</tr>
+<tr>
+<td><strong>Remove</strong></td>
+<td>Deletes the container after a second press. Kept folders stay.</td>
+</tr>
+</tbody>
+</table></div>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/apps-logs.webp" width="549" height="141" loading="lazy" alt="An app’s logs. Press Refresh for newer lines."></button><figcaption>An app’s logs. Press Refresh for newer lines.</figcaption></figure>
+
+<p><strong>Downloaded images</strong> at the bottom lists what takes up space. Press <strong>Remove</strong> to delete one that no app uses.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#docker"><span>Previous</span>Docker and Podman</a><a href="#kubernetes"><span>Next</span>Kubernetes</a></nav>
+</article>
+<article id="kubernetes" data-name="Kubernetes" data-group="Guides" hidden>
+<h1>Kubernetes</h1>
+<div class="text">
+<p>Kubernetes keeps a chosen number of copies of an app running, and replaces the ones that fail. Green Server uses k3s, a small and complete version. It’s easiest once you know <a href="#apps">containers</a>.</p>
+<h2 id="kubernetes-install" data-name="Install">Install<a class="link" href="#kubernetes-install" aria-label="Link to Install">#</a></h2>
+<ol>
+<li>Give the server at least 2 GB of memory, and turn <a href="#web-access">web access</a> on.</li>
+<li>On <strong>Overview</strong>, press <strong>Install</strong> under <strong>Kubernetes (k3s)</strong>.</li>
+<li>Open the <strong>Kubernetes</strong> tab.</li>
+</ol>
+<p>The very first start downloads its parts and can take several minutes. Keep Green Server open until it’s done.</p>
+<h2 id="describe-what-you-want" data-name="Describe what you want">Describe what you want<a class="link" href="#describe-what-you-want" aria-label="Link to Describe what you want">#</a></h2>
+<p>Press <strong>Apply YAML</strong>. The box starts with a working example. Edit it and press <strong>Apply</strong>.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/kubernetes-yaml.webp" width="549" height="381" loading="lazy" alt="The example runs two copies of nginx."></button><figcaption>The example runs two copies of nginx.</figcaption></figure>
+
+<h2 id="the-lists" data-name="The lists">The lists<a class="link" href="#the-lists" aria-label="Link to The lists">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>List</th>
+<th>Shows</th>
+<th>Buttons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="List"><strong>Workloads</strong></td>
+<td data-l="Shows">Your apps, and how many copies are ready</td>
+<td data-l="Buttons">Fewer, More, Restart, Delete</td>
+</tr>
+<tr>
+<td data-l="List"><strong>Pods</strong></td>
+<td data-l="Shows">The running copies</td>
+<td data-l="Buttons">Logs, Delete</td>
+</tr>
+<tr>
+<td data-l="List"><strong>Services</strong></td>
+<td data-l="Shows">Fixed addresses that lead to pods</td>
+<td data-l="Buttons">Delete</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tick <strong>Show Kubernetes’ own parts</strong> to see the pods that run the cluster itself.</p>
+<h2 id="open-an-app-in-your-browser" data-name="Open an app in your browser">Open an app in your browser<a class="link" href="#open-an-app-in-your-browser" aria-label="Link to Open an app in your browser">#</a></h2>
+<p>Add a Service of type <code>NodePort</code> with a port from 30000 to 32767, then open that port in the <strong>Ports</strong> tab. <a href="#host-kubernetes">This tutorial</a> shows it step by step.</p>
+<h2 id="use-kubectl" data-name="Use kubectl">Use kubectl<a class="link" href="#use-kubectl" aria-label="Link to Use kubectl">#</a></h2>
+<p><code>kubectl</code> works in the terminal without <code>sudo</code>:</p>
+<div class="code"><pre><code class="language-bash">kubectl get pods --all-namespaces
+kubectl describe deployment web
+</code></pre><button type="button">Copy</button></div>
+</div>
+<nav class="next" aria-label="More pages"><a href="#apps"><span>Previous</span>Apps</a><a href="#terminal"><span>Next</span>Terminal</a></nav>
+</article>
+<article id="terminal" data-name="Terminal" data-group="Guides" hidden>
+<h1>Terminal</h1>
+<div class="text">
+<p>A real Linux shell in your server.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/terminal.webp" width="885" height="480" loading="lazy" alt="A shell with a few commands typed in."></button><figcaption>A shell with a few commands typed in.</figcaption></figure>
+
+<ul>
+<li>Type a command and press Enter.</li>
+<li><strong>New tab</strong> opens another shell. Use one to watch logs while you work in the other.</li>
+<li><strong>Close tab</strong> ends the shell and what runs in it.</li>
+</ul>
+<p>You are the user <code>ubuntu</code>. Put <code>sudo</code> in front of a command that needs administrator rights. It doesn’t ask for a password.</p>
+<h2 id="useful-commands" data-name="Useful commands">Useful commands<a class="link" href="#useful-commands" aria-label="Link to Useful commands">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ls -la</code></td>
+<td>Lists the files here</td>
+</tr>
+<tr>
+<td><code>cd my-shop</code></td>
+<td>Goes into a folder</td>
+</tr>
+<tr>
+<td><code>free -h</code></td>
+<td>Shows memory</td>
+</tr>
+<tr>
+<td><code>df -h /</code></td>
+<td>Shows disk space</td>
+</tr>
+<tr>
+<td><code>sudo apt update &amp;&amp; sudo apt install -y htop</code></td>
+<td>Installs a program (needs web access)</td>
+</tr>
+<tr>
+<td><code>docker logs -f website</code></td>
+<td>Follows an app’s logs. Press Ctrl+C to stop.</td>
+</tr>
+<tr>
+<td><code>sudo poweroff</code></td>
+<td>Shuts the server down</td>
+</tr>
+</tbody>
+</table></div>
+<p>To connect with another program, see <a href="#ssh">SSH</a>.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#kubernetes"><span>Previous</span>Kubernetes</a><a href="#ssh"><span>Next</span>SSH and SFTP</a></nav>
+</article>
+<article id="ssh" data-name="SSH and SFTP" data-group="Guides" hidden>
+<h1>SSH and SFTP</h1>
+<div class="text">
+<p>Other programs on your PC can log in to the server too, such as Windows Terminal, VS Code or WinSCP.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/details.webp" width="549" height="248" loading="lazy" alt="The SSH command is under Details on Overview. The Ports tab shows it as well."></button><figcaption>The SSH command is under Details on Overview. The Ports tab shows it as well.</figcaption></figure>
+
+<ol>
+<li>Start the server and copy the command from <strong>Overview</strong> or <strong>Ports</strong>.</li>
+<li>Paste it into Windows Terminal and press Enter.</li>
+<li>The first time, type <code>yes</code> to trust the server.</li>
+</ol>
+<div class="code"><pre><code class="language-powershell">ssh -i &quot;C:\Users\you\AppData\Local\LocalServer\servers\3f9a1c20\login&quot; -p 52144 ubuntu@127.0.0.1
+</code></pre><button type="button">Copy</button></div>
+<p>There is no password. The <code>login</code> file is the key. Don’t share it.</p>
+<div class="admonition note">
+<p class="admonition-title">The port can change</p>
+<p>If another program has taken the port, the server gets a new one when it starts. Copy the command again if it stops working.</p>
+</div>
+<h2 id="copy-files-with-scp" data-name="Copy files with scp">Copy files with scp<a class="link" href="#copy-files-with-scp" aria-label="Link to Copy files with scp">#</a></h2>
+<p>It takes the same key and port, with a capital <code>-P</code>:</p>
+<div class="code"><pre><code class="language-powershell">scp -i &quot;C:\Users\you\AppData\Local\LocalServer\servers\3f9a1c20\login&quot; -P 52144 photo.jpg ubuntu@127.0.0.1:/home/ubuntu/
+</code></pre><button type="button">Copy</button></div>
+<h2 id="work-in-vs-code" data-name="Work in VS Code">Work in VS Code<a class="link" href="#work-in-vs-code" aria-label="Link to Work in VS Code">#</a></h2>
+<p>Install the <strong>Remote - SSH</strong> extension, choose <strong>Add New SSH Host</strong> and paste the whole command.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#terminal"><span>Previous</span>Terminal</a><a href="#files"><span>Next</span>Files</a></nav>
+</article>
+<article id="files" data-name="Files" data-group="Guides" hidden>
+<h1>Files</h1>
+<div class="text">
+<p>Browse, edit and create files in the server. They are separate from your Windows files. The server can’t open your folders, and only gets the copies you send.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/files.webp" width="885" height="480" loading="lazy" alt="Your home folder in the server."></button><figcaption>Your home folder in the server.</figcaption></figure>
+
+<ul>
+<li>Press a folder to open it. The path at the top leads back.</li>
+<li>Press a file to edit it.</li>
+<li>Type a name at the bottom, then press <strong>Create file</strong> or <strong>Create folder</strong>.</li>
+<li>Press <strong>Delete</strong>, then <strong>Really delete</strong>, to remove something. There is no recycle bin.</li>
+</ul>
+<h2 id="edit-a-file" data-name="Edit a file">Edit a file<a class="link" href="#edit-a-file" aria-label="Link to Edit a file">#</a></h2>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/files-edit.webp" width="885" height="525" loading="lazy" alt="The built-in editor."></button><figcaption>The built-in editor.</figcaption></figure>
+
+<p>Press <strong>Save</strong> when you’re done. If something else changed the file meanwhile, Green Server refuses to overwrite it. Close the file and open it again.</p>
+<p>The editor opens text files up to 1 MB. Use the terminal for larger ones.</p>
+<h2 id="copy-a-project-in" data-name="Copy a project in">Copy a project in<a class="link" href="#copy-a-project-in" aria-label="Link to Copy a project in">#</a></h2>
+<ol>
+<li>Go to the folder that should hold the copy.</li>
+<li>Press <strong>Copy a project in</strong> and choose a folder on your PC.</li>
+<li>Check what will be copied, and what is left out.</li>
+<li>Choose a name and press <strong>Copy</strong>.</li>
+</ol>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/files-copy.webp" width="549" height="266" loading="lazy" alt="You see every file before anything is copied."></button><figcaption>You see every file before anything is copied.</figcaption></figure>
+
+<p>One copy can hold up to 1,000 files and 100 MB. The new folder’s name must not exist yet.</p>
+<h3 id="what-is-never-copied" data-name="What is never copied">What is never copied<a class="link" href="#what-is-never-copied" aria-label="Link to What is never copied">#</a></h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Left out</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passwords and keys</td>
+<td><code>.env</code>, <code>*.pem</code>, <code>*.key</code>, <code>id_rsa</code>, <code>credentials</code>, <code>secrets</code></td>
+</tr>
+<tr>
+<td>Hidden files</td>
+<td><code>.git</code>, <code>.vscode</code></td>
+</tr>
+<tr>
+<td>Folders that can be rebuilt</td>
+<td><code>node_modules</code>, <code>dist</code>, <code>build</code>, <code>target</code>, <code>venv</code>, <code>vendor</code></td>
+</tr>
+<tr>
+<td>Links</td>
+<td>Shortcuts to other places on the disk</td>
+</tr>
+<tr>
+<td>Names with spaces or symbols</td>
+<td><code>my photo.jpg</code>, <code>résumé.pdf</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>If your app needs settings from <code>.env</code>, type them under <strong>Variables</strong> when you run it.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#ssh"><span>Previous</span>SSH and SFTP</a><a href="#ports"><span>Next</span>Ports</a></nav>
+</article>
+<article id="ports" data-name="Ports" data-group="Guides" hidden>
+<h1>Ports</h1>
+<div class="text">
+<p>A port is a numbered door. Open one, and an app in the server answers on your PC.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/ports.webp" width="885" height="615" loading="lazy" alt="Four open ports and the SSH command."></button><figcaption>Four open ports and the SSH command.</figcaption></figure>
+
+<ol>
+<li>Type the port that the app uses in the server, such as 8080.</li>
+<li>Leave <strong>Port on this computer</strong> empty for the same number, or type another one.</li>
+<li>Choose <strong>TCP</strong> for most apps, or <strong>UDP</strong> for some games.</li>
+<li>Press <strong>Open port</strong>, then <strong>Open</strong>.</li>
+</ol>
+<p>Apps you start with <strong>Let this computer open its ports</strong> ticked do this for you.</p>
+<h2 id="good-to-know" data-name="Good to know">Good to know<a class="link" href="#good-to-know" aria-label="Link to Good to know">#</a></h2>
+<ul>
+<li>Only this computer can use the address <code>127.0.0.1</code>. Your home network and the internet can’t.</li>
+<li>Open ports are remembered and come back after a restart.</li>
+<li>UDP ports answer only while Green Server is open.</li>
+<li><strong>Another program already uses this port</strong> means the number is taken on your PC. Type a different one under <strong>Port on this computer</strong>.</li>
+</ul>
+</div>
+<nav class="next" aria-label="More pages"><a href="#files"><span>Previous</span>Files</a><a href="#go-live"><span>Next</span>Public links (Go live)</a></nav>
+</article>
+<article id="go-live" data-name="Public links (Go live)" data-group="Guides" hidden>
+<h1>Public links (Go live)</h1>
+<div class="text">
+<p><strong>Go live</strong> gives one app an address that people outside your home can open. You don’t change your router, and your home address stays hidden from visitors.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Kind of link</th>
+<th>Address</th>
+<th>Account</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Kind of link"><strong>Temporary link</strong></td>
+<td data-l="Address">New each time</td>
+<td data-l="Account">None</td>
+<td data-l="State"><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td data-l="Kind of link"><strong>Free permanent address</strong></td>
+<td data-l="Address">Always the same</td>
+<td data-l="Account">Tailscale</td>
+<td data-l="State"><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td data-l="Kind of link"><strong>My own domain</strong></td>
+<td data-l="Address">You choose it</td>
+<td data-l="Account">Cloudflare, and a domain</td>
+<td data-l="State"><span class="state ok">Tested</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition danger">
+<p class="admonition-title">Before you share</p>
+<ul>
+<li>If someone breaks into your app, everything in that server is at risk. Use a separate server for public apps, and keep nothing private in it.</li>
+<li>The company that carries the link can read what passes through it.</li>
+<li>Anyone with an open link can use the app, unless the app asks for a password.</li>
+</ul>
+</div>
+<h2 id="temporary-link" data-name="Temporary link">Temporary link<a class="link" href="#temporary-link" aria-label="Link to Temporary link">#</a></h2>
+<ol>
+<li>Press <strong>Go live</strong> next to an app in <strong>Apps</strong> or <strong>Ports</strong>.</li>
+<li>Choose <strong>Temporary link</strong>.</li>
+<li>Choose who may open it:<ul>
+<li><strong>Only people I invite.</strong> Type their emails. They get a code by email and need no account. Write <code>*@example.com</code> for everyone at a company or school. You can invite up to 100 addresses.</li>
+<li><strong>Anyone with the link.</strong></li>
+</ul>
+</li>
+<li>Read the terms and the privacy policy. Tick the box if you accept them.</li>
+<li>Press <strong>Go live</strong>.</li>
+</ol>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/live-form.webp" width="534" height="932" loading="lazy" alt="The form for a temporary link."></button><figcaption>The form for a temporary link.</figcaption></figure>
+
+<p>Making the link can take a few minutes. Then a green bar shows the address on every tab, so you never forget that something is public.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/live-on.webp" width="573" height="129" loading="lazy" alt="Copy the link, open it, or stop sharing."></button><figcaption>Copy the link, open it, or stop sharing.</figcaption></figure>
+
+<h2 id="free-permanent-address" data-name="Free permanent address">Free permanent address<a class="link" href="#free-permanent-address" aria-label="Link to Free permanent address">#</a></h2>
+<p>This uses Tailscale Funnel. The address stays the same, and each server can share one app this way.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/live-tailscale.webp" width="534" height="840" loading="lazy" alt="The form for a permanent address."></button><figcaption>The form for a permanent address.</figcaption></figure>
+
+<ol>
+<li>Choose <strong>Free permanent address</strong>, read the terms and press <strong>Go live</strong>.</li>
+<li>When the bar shows <strong>Open this page to continue</strong>, press it. You can also press <strong>Copy its address</strong> and paste that into your browser. Sign in or make an account, and approve the server.</li>
+<li>The button may come back once more, to allow public access. Tailscale calls this Funnel.</li>
+<li>The bar shows the address when it’s ready. In our test that took about 40 seconds.</li>
+</ol>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/live-visit.webp" width="573" height="113" loading="lazy" alt="Green Server waits here while you sign in."></button><figcaption>Green Server waits here while you sign in.</figcaption></figure>
+
+<p>Use <strong>the same account on every page</strong>. Signing in with two different accounts makes it fail.</p>
+<p>The server becomes a device in your Tailscale network. If someone breaks into it, they may be able to reach your other Tailscale devices.</p>
+<h3 id="sign-out" data-name="Sign out">Sign out<a class="link" href="#sign-out" aria-label="Link to Sign out">#</a></h3>
+<p>Open <strong>Settings</strong>, find <strong>Connected accounts</strong> and press <strong>Sign out</strong> while the server is running. You have to do this before you can delete the server.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/accounts.webp" width="549" height="187" loading="lazy" alt="A server that is signed in to Tailscale."></button><figcaption>A server that is signed in to Tailscale.</figcaption></figure>
+
+<h2 id="my-own-domain" data-name="My own domain">My own domain<a class="link" href="#my-own-domain" aria-label="Link to My own domain">#</a></h2>
+<p>For a domain you already own and use with Cloudflare.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/live-domain.webp" width="534" height="999" loading="lazy" alt="The form, once Cloudflare is connected."></button><figcaption>The form, once Cloudflare is connected.</figcaption></figure>
+
+<ol>
+<li>Choose <strong>My own domain</strong>, read the terms and press <strong>Connect Cloudflare</strong>.</li>
+<li>In your browser, sign in, choose your domain and allow access.</li>
+<li>Back in Green Server, type an address such as <code>shop.example.com</code>. Press <strong>Go live</strong>. In our test the page opened in under a minute.</li>
+</ol>
+<p>Green Server creates the address and never replaces one that’s already in use, so your existing website stays as it is. It keeps a key for that one domain, encrypted on your PC, until you press <strong>Disconnect</strong>.</p>
+<p>After <strong>Stop sharing</strong>, the address itself stays in your Cloudflare account. Visitors see a Cloudflare error page until you go live again. If you no longer want the address, delete its DNS record in Cloudflare.</p>
+<div class="admonition note">
+<p class="admonition-title">What the app says</p>
+<p>The app may still call this choice “not tested with a real account yet”, as in the picture. It has since passed a test with one.</p>
+</div>
+<h2 id="stop-sharing" data-name="Stop sharing">Stop sharing<a class="link" href="#stop-sharing" aria-label="Link to Stop sharing">#</a></h2>
+<p>Press <strong>Stop sharing</strong> in the bar. Links also close when the server stops or Green Server closes. They never come back by themselves, not even with a schedule.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#ports"><span>Previous</span>Ports</a><a href="#backups"><span>Next</span>Backups</a></nav>
+</article>
+<article id="backups" data-name="Backups" data-group="Guides" hidden>
+<h1>Backups</h1>
+<div class="text">
+<p>A backup is a full copy of a server: its apps, databases and files. Make one before a big change.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/backups.webp" width="885" height="570" loading="lazy" alt="Backups of this server, and of your others."></button><figcaption>Backups of this server, and of your others.</figcaption></figure>
+
+<h2 id="make-a-backup" data-name="Make a backup">Make a backup<a class="link" href="#make-a-backup" aria-label="Link to Make a backup">#</a></h2>
+<ol>
+<li>Open <strong>Backups</strong>.</li>
+<li>Press <strong>Choose a folder</strong> and pick one on an external drive. Otherwise, backups go to the same drive as your servers, and you lose both if it breaks.</li>
+<li>Press <strong>Back up now</strong>.</li>
+</ol>
+<p>A running server stops while it is copied, then starts again. The copy is compared with the original before it counts as finished.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/backup-copying.webp" width="549" height="190" loading="lazy" alt="You can cancel. The unfinished copy is removed."></button><figcaption>You can cancel. The unfinished copy is removed.</figcaption></figure>
+
+<p>In our test, a 971 MB backup took 36 seconds. The drive needs room for the copy plus 5 GB.</p>
+<div class="admonition warning">
+<p class="admonition-title">Backups are not encrypted</p>
+<p>Anyone who can open the folder can read what is in the server.</p>
+</div>
+<h2 id="restore" data-name="Restore">Restore<a class="link" href="#restore" aria-label="Link to Restore">#</a></h2>
+<ol>
+<li>Press <strong>Restore as new</strong>, type a name and press <strong>Restore</strong>.</li>
+<li>Start the new server when it’s ready.</li>
+</ol>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/backup-restore.webp" width="885" height="585" loading="lazy" alt="Restoring always makes a new server."></button><figcaption>Restoring always makes a new server.</figcaption></figure>
+
+<p>Your old server isn’t touched. The new one differs in a few ways:</p>
+<ul>
+<li>Its ports on your PC have new numbers. Look in <strong>Ports</strong>.</li>
+<li>It has no public links and is signed out of every account.</li>
+<li>It has no schedule.</li>
+<li>Its terminal still shows the old name.</li>
+</ul>
+<p>If a backup was changed or damaged, Green Server says so and doesn’t restore it.</p>
+<h2 id="delete-a-backup" data-name="Delete a backup">Delete a backup<a class="link" href="#delete-a-backup" aria-label="Link to Delete a backup">#</a></h2>
+<p>Press <strong>Delete</strong>, then <strong>Delete for good</strong>. Backups on a drive that isn’t connected are not in the list.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#go-live"><span>Previous</span>Public links (Go live)</a><a href="#schedule"><span>Next</span>Schedule</a></nav>
+</article>
+<article id="schedule" data-name="Schedule" data-group="Guides" hidden>
+<h1>Schedule</h1>
+<div class="text">
+<p>Let a server start and stop by itself, for example only during working hours.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/schedule.webp" width="549" height="479" loading="lazy" alt="On from 8:00 to 17:00, Monday to Friday."></button><figcaption>On from 8:00 to 17:00, Monday to Friday.</figcaption></figure>
+
+<ol>
+<li>Open <strong>Settings</strong> and find <strong>Schedule</strong>.</li>
+<li>Tick the days. Set <strong>Start at</strong> and <strong>Stop at</strong>.</li>
+<li>Press <strong>Add</strong>. You can add more times for the same server.</li>
+</ol>
+<p>If the stop time is earlier than the start time, it means the next day.</p>
+<h2 id="schedule-good-to-know" data-name="Good to know">Good to know<a class="link" href="#schedule-good-to-know" aria-label="Link to Good to know">#</a></h2>
+<ul>
+<li>Schedules work while Green Server is open, also in the background. Tick <strong>Open Green Server in the background when I sign in to Windows</strong> so that you don’t have to think about it.</li>
+<li>Adding a schedule changes nothing right away. It acts at the next start or stop time.</li>
+<li>You can still start and stop the server yourself.</li>
+<li>Public links stay off until you turn them on.</li>
+</ul>
+</div>
+<nav class="next" aria-label="More pages"><a href="#backups"><span>Previous</span>Backups</a><a href="#power"><span>Next</span>Power and battery</a></nav>
+</article>
+<article id="power" data-name="Power and battery" data-group="Guides" hidden>
+<h1>Power and battery</h1>
+<div class="text">
+<p>These choices are in <strong>Settings</strong> and count for all your servers.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/power.webp" width="549" height="187" loading="lazy" alt="Keeping the PC awake, and the battery level."></button><figcaption>Keeping the PC awake, and the battery level.</figcaption></figure>
+
+<h2 id="keep-this-computer-awake" data-name="Keep this computer awake">Keep this computer awake<a class="link" href="#keep-this-computer-awake" aria-label="Link to Keep this computer awake">#</a></h2>
+<p>Tick <strong>Keep this computer awake while a server is on</strong>. It works only while your PC is plugged in. Closing the lid or choosing Sleep still puts it to sleep. It’s off at first.</p>
+<h2 id="when-the-battery-is-low" data-name="When the battery is low">When the battery is low<a class="link" href="#when-the-battery-is-low" aria-label="Link to When the battery is low">#</a></h2>
+<p>Choose a level from 5% to 50%, or <strong>Do nothing</strong>. At that level, public links close and all servers shut down safely. It’s set to 10% at first. A warning appears earlier on every tab.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/battery.webp" width="573" height="85" loading="lazy" alt="The warning on a laptop that isn’t plugged in."></button><figcaption>The warning on a laptop that isn’t plugged in.</figcaption></figure>
+
+<div class="admonition note">
+<p class="admonition-title">Not confirmed yet</p>
+<p>These features haven’t been tried with a real battery or a sleeping laptop. Save your work, and don’t rely on them for important data.</p>
+</div>
+<p>When you shut Windows down, Green Server asks your servers to stop first. Windows may say that it is waiting for Green Server. Let it finish.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#schedule"><span>Previous</span>Schedule</a><a href="#background"><span>Next</span>Closing and the background</a></nav>
+</article>
+<article id="background" data-name="Closing and the background" data-group="Guides" hidden>
+<h1>Closing and the background</h1>
+<div class="text">
+<p>When you close the window while a server is on, Green Server asks what to do.</p>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/close.webp" width="360" height="268" loading="lazy" alt="Three ways to close."></button><figcaption>Three ways to close.</figcaption></figure>
+
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Choice</th>
+<th>Servers</th>
+<th>Web access, games, public links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Choice"><strong>Keep hosting in the background</strong></td>
+<td data-l="Servers">Stay on</td>
+<td data-l="Web access, games, public links">Keep working</td>
+</tr>
+<tr>
+<td data-l="Choice"><strong>Stop the servers, then close</strong></td>
+<td data-l="Servers">Shut down safely</td>
+<td data-l="Web access, games, public links">End</td>
+</tr>
+<tr>
+<td data-l="Choice"><strong>Close, and leave the servers on</strong></td>
+<td data-l="Servers">Stay on</td>
+<td data-l="Web access, games, public links">End until you open it again</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the background, Green Server sits next to the clock. Press its icon to open the window. Right-click it for <strong>Open Green Server</strong> and <strong>Close Green Server</strong>.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#power"><span>Previous</span>Power and battery</a><a href="#logs"><span>Next</span>Logs</a></nav>
+</article>
+<article id="logs" data-name="Logs" data-group="Guides" hidden>
+<h1>Logs</h1>
+<div class="text">
+<p>Look here first when something goes wrong.</p>
+<ul>
+<li><strong>Server screen</strong> shows what Linux printed while it started, like a monitor plugged into the server.</li>
+<li><strong>Engine</strong> shows what Green Server did: starts, stops, installs, ports, links and errors. The last 1,000 lines are kept, also after you close the app.</li>
+</ul>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/logs.webp" width="885" height="465" loading="lazy" alt="The Server screen, with the messages of a normal start."></button><figcaption>The Server screen, with the messages of a normal start.</figcaption></figure>
+
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/logs-engine.webp" width="885" height="465" loading="lazy" alt="The Engine log, with the time of each step."></button><figcaption>The Engine log, with the time of each step.</figcaption></figure>
+
+<p>For one app’s messages, press <strong>Logs</strong> next to it in <a href="#apps">Apps</a>. For a pod, use the <a href="#kubernetes">Kubernetes</a> tab.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#background"><span>Previous</span>Closing and the background</a><a href="#delete-server"><span>Next</span>Delete a server</a></nav>
+</article>
+<article id="delete-server" data-name="Delete a server" data-group="Guides" hidden>
+<h1>Delete a server</h1>
+<div class="text">
+<p>Deleting erases the server’s disk with all its apps, databases and files. It can’t be undone, so <a href="#backups">make a backup</a> first if you may need it.</p>
+<ol>
+<li>If <strong>Settings</strong> shows connected accounts, sign out of them first.</li>
+<li>Stop the server.</li>
+<li>Open <strong>Settings</strong> and scroll to <strong>Delete this server</strong>.</li>
+<li>Type its name and press <strong>Delete server</strong>.</li>
+</ol>
+<figure><button type="button" aria-label="Enlarge picture"><img src="img/delete.webp" width="549" height="121" loading="lazy" alt="You type the name, so it can’t happen by accident."></button><figcaption>You type the name, so it can’t happen by accident.</figcaption></figure>
+
+<p>Backups are kept. Your other servers and the downloaded Ubuntu are not affected.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#logs"><span>Previous</span>Logs</a><a href="#a-to-z"><span>Next</span>All features, A to Z</a></nav>
+</article>
+<article id="a-to-z" data-name="All features, A to Z" data-group="Reference" data-toc=no hidden>
+<h1>All features, A to Z</h1>
+<div class="text">
+<p>Every feature, where to find it in the app, and the page that explains it.</p>
+<nav class="letters" aria-label="Letters"><a href="#letter-a">A</a> <a href="#letter-b">B</a> <a href="#letter-c">C</a> <a href="#letter-d">D</a> <a href="#letter-e">E</a> <a href="#letter-f">F</a> <a href="#letter-g">G</a> <a href="#letter-h">H</a> <a href="#letter-i">I</a> <a href="#letter-k">K</a> <a href="#letter-m">M</a> <a href="#letter-n">N</a> <a href="#letter-o">O</a> <a href="#letter-p">P</a> <a href="#letter-q">Q</a> <a href="#letter-r">R</a> <a href="#letter-s">S</a> <a href="#letter-t">T</a> <a href="#letter-u">U</a> <a href="#letter-v">V</a> <a href="#letter-w">W</a> <a href="#letter-y">Y</a></nav>
+
+<h2 id="letter-a" data-name="A">A<a class="link" href="#letter-a" aria-label="Link to A">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#sign-out">Account sign-in</a></td>
+<td data-l="What it does">Connect Tailscale or Cloudflare on their own pages</td>
+<td data-l="Where">Settings, Go live</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#add-another-server">Add a server</a></td>
+<td data-l="What it does">Make another server on the same PC</td>
+<td data-l="Where">Left side</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#the-examples">App examples</a></td>
+<td data-l="What it does">Website, database, fast storage, uptime monitor, block game</td>
+<td data-l="Where">Apps</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#manage-an-app">App logs</a></td>
+<td data-l="What it does">The last 500 lines an app wrote</td>
+<td data-l="Where">Apps</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#apps">Apps</a></td>
+<td data-l="What it does">Run, stop, restart and remove containers</td>
+<td data-l="Where">Apps</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-b" data-name="B">B<a class="link" href="#letter-b" aria-label="Link to B">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#background">Background hosting</a></td>
+<td data-l="What it does">Keep servers and links on without the window</td>
+<td data-l="Where">Closing the window</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#make-a-backup">Backup</a></td>
+<td data-l="What it does">Copy a whole server to a folder or drive</td>
+<td data-l="Where">Backups</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#sharing-pc">Balanced</a></td>
+<td data-l="What it does">Give the server up to a quarter of your PC</td>
+<td data-l="Where">Overview</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#when-the-battery-is-low">Battery level</a></td>
+<td data-l="What it does">Shut down safely before the battery is empty</td>
+<td data-l="Where">Settings</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-c" data-name="C">C<a class="link" href="#letter-c" aria-label="Link to C">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#more-choices">Command</a></td>
+<td data-l="What it does">Replace what an image normally runs</td>
+<td data-l="Where">Apps, More choices</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#turn-on-virtualization">Computer check</a></td>
+<td data-l="What it does">Finds missing Windows features and says how to fix them</td>
+<td data-l="Where">First page</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#copy-a-project-in">Copy a project in</a></td>
+<td data-l="What it does">Send a folder from Windows to the server</td>
+<td data-l="Where">Files</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-d" data-name="D">D<a class="link" href="#letter-d" aria-label="Link to D">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#host-database">Database</a></td>
+<td data-l="What it does">PostgreSQL with a random password</td>
+<td data-l="Where">Apps</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#delete-server">Delete a server</a></td>
+<td data-l="What it does">Erase a server for good</td>
+<td data-l="Where">Settings</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#overview-details">Details</a></td>
+<td data-l="What it does">System, size, disk use, network use, last start</td>
+<td data-l="Where">Overview</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#change-the-size">Disk size</a></td>
+<td data-l="What it does">Let the disk grow larger</td>
+<td data-l="Where">Settings</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#docker">Docker</a></td>
+<td data-l="What it does">Install and use Docker with Compose</td>
+<td data-l="Where">Overview, Apps</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-e" data-name="E">E<a class="link" href="#letter-e" aria-label="Link to E">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#edit-a-file">Editor</a></td>
+<td data-l="What it does">Change text files up to 1 MB</td>
+<td data-l="Where">Files</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#logs">Engine log</a></td>
+<td data-l="What it does">What Green Server did, and what went wrong</td>
+<td data-l="Where">Logs</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-f" data-name="F">F<a class="link" href="#letter-f" aria-label="Link to F">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#the-examples">Fast storage</a></td>
+<td data-l="What it does">Redis, a store that keeps data in memory</td>
+<td data-l="Where">Apps</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#files">Files</a></td>
+<td data-l="What it does">Browse, create, edit and delete</td>
+<td data-l="Where">Files</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#start-and-stop">Force off</a></td>
+<td data-l="What it does">Cut the power when Stop doesn’t work</td>
+<td data-l="Where">Top of the page</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-g" data-name="G">G<a class="link" href="#letter-g" aria-label="Link to G">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#host-game">Game server</a></td>
+<td data-l="What it does">The Block game example (Luanti)</td>
+<td data-l="Where">Apps</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#go-live">Go live</a></td>
+<td data-l="What it does">Give an app a public address</td>
+<td data-l="Where">Apps, Ports</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-h" data-name="H">H<a class="link" href="#letter-h" aria-label="Link to H">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#sharing-pc">Hosting</a></td>
+<td data-l="What it does">Give the server up to half of your PC</td>
+<td data-l="Where">Overview</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#overview-details">House picture</a></td>
+<td data-l="What it does">Every lit window is a running app</td>
+<td data-l="Where">Overview</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-i" data-name="I">I<a class="link" href="#letter-i" aria-label="Link to I">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#manage-an-app">Images</a></td>
+<td data-l="What it does">See and remove downloaded app packages</td>
+<td data-l="Where">Apps</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#temporary-link">Invited visitors</a></td>
+<td data-l="What it does">Only chosen emails can open a link</td>
+<td data-l="Where">Go live</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-k" data-name="K">K<a class="link" href="#letter-k" aria-label="Link to K">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#keep-this-computer-awake">Keep awake</a></td>
+<td data-l="What it does">Stop the PC from sleeping while a server is on</td>
+<td data-l="Where">Settings</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#more-choices">Kept folders (volumes)</a></td>
+<td data-l="What it does">Data that survives when an app is removed</td>
+<td data-l="Where">Apps, More choices</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#use-kubectl">kubectl</a></td>
+<td data-l="What it does">Control Kubernetes by command</td>
+<td data-l="Where">Terminal</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#kubernetes">Kubernetes</a></td>
+<td data-l="What it does">Install k3s and run workloads</td>
+<td data-l="Where">Overview, Kubernetes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-m" data-name="M">M<a class="link" href="#letter-m" aria-label="Link to M">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#change-the-size">Memory and processor</a></td>
+<td data-l="What it does">Choose how much a server gets</td>
+<td data-l="Where">New server, Settings</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#overview-details">Meters</a></td>
+<td data-l="What it does">Live processor and memory use</td>
+<td data-l="Where">Overview</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#my-own-domain">My own domain</a></td>
+<td data-l="What it does">An address such as shop.example.com</td>
+<td data-l="Where">Go live</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-n" data-name="N">N<a class="link" href="#letter-n" aria-label="Link to N">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#host-node">Node.js</a></td>
+<td data-l="What it does">Run a Node.js project with one button</td>
+<td data-l="Where">Files</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-o" data-name="O">O<a class="link" href="#letter-o" aria-label="Link to O">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#schedule">Open at sign-in</a></td>
+<td data-l="What it does">Start with Windows, in the background</td>
+<td data-l="Where">Settings</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-p" data-name="P">P<a class="link" href="#letter-p" aria-label="Link to P">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#free-permanent-address">Permanent address</a></td>
+<td data-l="What it does">A free address that stays the same</td>
+<td data-l="Where">Go live</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#sharing-pc">Personal</a></td>
+<td data-l="What it does">Stop every server</td>
+<td data-l="Where">Overview</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#docker">Podman</a></td>
+<td data-l="What it does">Containers without a background service</td>
+<td data-l="Where">Overview, Apps</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#the-lists">Pods</a></td>
+<td data-l="What it does">See, read and delete running copies</td>
+<td data-l="Where">Kubernetes</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#ports">Ports</a></td>
+<td data-l="What it does">Reach a server’s app from your PC</td>
+<td data-l="Where">Ports</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#host-python">Python</a></td>
+<td data-l="What it does">Run a Python project with one button</td>
+<td data-l="Where">Files</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-q" data-name="Q">Q<a class="link" href="#letter-q" aria-label="Link to Q">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#first-server">Quick sizes</a></td>
+<td data-l="What it does">Keep my computer fast, or Give the server more</td>
+<td data-l="Where">New server, Settings</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-r" data-name="R">R<a class="link" href="#letter-r" aria-label="Link to R">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#run-an-app">Restart policy</a></td>
+<td data-l="What it does">Bring an app back after a crash or restart</td>
+<td data-l="Where">Apps</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#restore">Restore</a></td>
+<td data-l="What it does">Make a new server from a backup</td>
+<td data-l="Where">Backups, First page</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#host-node">Run this project</a></td>
+<td data-l="What it does">Recognises Node.js, Python and websites</td>
+<td data-l="Where">Files</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-s" data-name="S">S<a class="link" href="#letter-s" aria-label="Link to S">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#schedule">Schedule</a></td>
+<td data-l="What it does">Start and stop at set times</td>
+<td data-l="Where">Settings</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#logs">Server screen</a></td>
+<td data-l="What it does">What Linux prints while starting</td>
+<td data-l="Where">Logs</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#the-lists">Services</a></td>
+<td data-l="What it does">Fixed addresses for pods</td>
+<td data-l="Where">Kubernetes</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#ssh">SSH command</a></td>
+<td data-l="What it does">Log in with other programs</td>
+<td data-l="Where">Overview, Ports</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#start-and-stop">Start and Stop</a></td>
+<td data-l="What it does">Power on, or shut down safely</td>
+<td data-l="Where">Top of the page</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#stop-sharing">Stop sharing</a></td>
+<td data-l="What it does">Close a public link at once</td>
+<td data-l="Where">Green bar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-t" data-name="T">T<a class="link" href="#letter-t" aria-label="Link to T">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#temporary-link">Temporary link</a></td>
+<td data-l="What it does">A free public address without an account</td>
+<td data-l="Where">Go live</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#terminal">Terminal</a></td>
+<td data-l="What it does">A Linux shell with several tabs</td>
+<td data-l="Where">Terminal</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#background">Tray icon</a></td>
+<td data-l="What it does">Open or close Green Server</td>
+<td data-l="Where">Next to the clock</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-u" data-name="U">U<a class="link" href="#letter-u" aria-label="Link to U">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#first-server">Ubuntu versions</a></td>
+<td data-l="What it does">26.04 LTS or 24.04 LTS</td>
+<td data-l="Where">New server</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#ports">UDP</a></td>
+<td data-l="What it does">For games that need it</td>
+<td data-l="Where">Apps, Ports</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#the-examples">Uptime monitor</a></td>
+<td data-l="What it does">Tells you when a website is down</td>
+<td data-l="Where">Apps</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-v" data-name="V">V<a class="link" href="#letter-v" aria-label="Link to V">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#more-choices">Variables</a></td>
+<td data-l="What it does">Settings given to an app</td>
+<td data-l="Where">Apps, More choices</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-w" data-name="W">W<a class="link" href="#letter-w" aria-label="Link to W">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#web-access">Web access</a></td>
+<td data-l="What it does">Let the server reach public websites</td>
+<td data-l="Where">New server, Settings</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#host-website">Website</a></td>
+<td data-l="What it does">Serve HTML with nginx</td>
+<td data-l="Where">Files, Apps</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#the-lists">Workloads</a></td>
+<td data-l="What it does">Apps and their number of copies</td>
+<td data-l="Where">Kubernetes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="letter-y" data-name="Y">Y<a class="link" href="#letter-y" aria-label="Link to Y">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Feature"><a href="#describe-what-you-want">YAML</a></td>
+<td data-l="What it does">Describe an app as text and apply it</td>
+<td data-l="Where">Kubernetes</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<nav class="next" aria-label="More pages"><a href="#delete-server"><span>Previous</span>Delete a server</a><a href="#limits"><span>Next</span>Limits and defaults</a></nav>
+</article>
+<article id="limits" data-name="Limits and defaults" data-group="Reference" hidden>
+<h1>Limits and defaults</h1>
+<div class="text">
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server name</td>
+<td>1 to 40 small letters, numbers and dashes. No dash at the start or end.</td>
+</tr>
+<tr>
+<td>Memory for a server</td>
+<td>From 1 GB, up to your PC’s memory minus 2 GB</td>
+</tr>
+<tr>
+<td>Disk for a server</td>
+<td>From 10 GB in the form, up to 2,048 GB. It can only grow.</td>
+</tr>
+<tr>
+<td>Memory left for Windows at a start</td>
+<td>1 GB, or 2 GB when another server is on</td>
+</tr>
+<tr>
+<td>Time to start</td>
+<td>Up to 10 minutes, then an error</td>
+</tr>
+<tr>
+<td>Time to stop</td>
+<td>Up to 2 minutes, then an error. The server stays on.</td>
+</tr>
+<tr>
+<td>Copying a project in</td>
+<td>1,000 files and 100 MB</td>
+</tr>
+<tr>
+<td>Built-in editor</td>
+<td>Text files up to 1 MB</td>
+</tr>
+<tr>
+<td>App and pod logs</td>
+<td>The last 500 lines</td>
+</tr>
+<tr>
+<td>Engine log</td>
+<td>The last 1,000 lines</td>
+</tr>
+<tr>
+<td>People invited to one link</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Tailscale links</td>
+<td>One app for each server</td>
+</tr>
+<tr>
+<td>Schedule</td>
+<td>50 times for each server</td>
+</tr>
+<tr>
+<td>Free space for a backup</td>
+<td>Its size plus 5 GB</td>
+</tr>
+<tr>
+<td>Low battery level</td>
+<td>5% to 50%. 10% at first.</td>
+</tr>
+<tr>
+<td>Web access</td>
+<td>Off at first. Ports 80 and 443 only.</td>
+</tr>
+<tr>
+<td>Keep awake</td>
+<td>Off at first</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<nav class="next" aria-label="More pages"><a href="#a-to-z"><span>Previous</span>All features, A to Z</a><a href="#data-location"><span>Next</span>Where your data is</a></nav>
+</article>
+<article id="data-location" data-name="Where your data is" data-group="Reference" hidden>
+<h1>Where your data is</h1>
+<div class="text">
+<p>Everything is in one folder on your PC. OneDrive doesn’t copy it.</p>
+<div class="code"><pre><code class="language-text">%LOCALAPPDATA%\LocalServer
+</code></pre><button type="button">Copy</button></div>
+<p>Paste that into the address bar of File Explorer to open it. The folder keeps the app’s first name, LocalServer.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Inside</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>images</code></td>
+<td>Downloaded Ubuntu systems</td>
+</tr>
+<tr>
+<td><code>qemu</code></td>
+<td>The program that runs the servers</td>
+</tr>
+<tr>
+<td><code>servers</code></td>
+<td>One folder per server: its disk, settings, log and login key</td>
+</tr>
+<tr>
+<td><code>backups</code></td>
+<td>Backups, unless you chose another folder</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>Programs for public links, and the encrypted Cloudflare key</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition danger">
+<p class="admonition-title">Don’t change files here</p>
+<p>Moving or editing these files can break your servers. Use the app instead. Don’t delete anything in <code>images</code> while you have servers, because their disks build on it.</p>
+</div>
+<h2 id="what-is-in-a-backup" data-name="What is in a backup">What is in a backup<a class="link" href="#what-is-in-a-backup" aria-label="Link to What is in a backup">#</a></h2>
+<p>Each backup is a folder named <code>green-server-&lt;name&gt;-&lt;id&gt;</code>. It holds <code>disk.qcow2</code>, the complete disk, and <code>backup.json</code>, with the settings and a fingerprint that shows whether the copy is intact. It needs nothing else, so you can move the whole folder to another drive.</p>
+<h2 id="remove-green-server-completely" data-name="Remove Green Server completely">Remove Green Server completely<a class="link" href="#remove-green-server-completely" aria-label="Link to Remove Green Server completely">#</a></h2>
+<ol>
+<li>Delete your servers in the app.</li>
+<li>Untick <strong>Open Green Server in the background when I sign in to Windows</strong>.</li>
+<li>Close Green Server and delete the <code>LocalServer</code> folder and the program.</li>
+</ol>
+</div>
+<nav class="next" aria-label="More pages"><a href="#limits"><span>Previous</span>Limits and defaults</a><a href="#security"><span>Next</span>Security</a></nav>
+</article>
+<article id="security" data-name="Security" data-group="Reference" hidden>
+<h1>Security</h1>
+<div class="text">
+<p>What protects your PC, and what is up to you.</p>
+<h2 id="what-green-server-does" data-name="What Green Server does">What Green Server does<a class="link" href="#what-green-server-does" aria-label="Link to What Green Server does">#</a></h2>
+<ul>
+<li><strong>Separate computers.</strong> Each server is a virtual machine with its own Linux and disk. It doesn’t see your Windows files.</li>
+<li><strong>Closed at first.</strong> A server can’t reach the internet, your PC or your home network until you allow <a href="#web-access">web access</a>. Even then, it only reaches public websites.</li>
+<li><strong>Local ports.</strong> Open ports answer on <code>127.0.0.1</code> only.</li>
+<li><strong>No administrator rights</strong> are used to run servers.</li>
+<li><strong>Checked downloads.</strong> QEMU, Ubuntu and the tunnel programs are compared with known fingerprints.</li>
+<li><strong>No passwords.</strong> You sign in to Tailscale and Cloudflare on their own pages.</li>
+<li><strong>Nothing public by itself.</strong> Every public link starts with your click and ends with the server.</li>
+</ul>
+<h2 id="what-you-should-do" data-name="What you should do">What you should do<a class="link" href="#what-you-should-do" aria-label="Link to What you should do">#</a></h2>
+<ul>
+<li>Keep public apps in a server of their own.</li>
+<li>Update the server now and then: <code>sudo apt update &amp;&amp; sudo apt upgrade -y</code>.</li>
+<li>Use strong passwords in your apps. Don’t reuse them.</li>
+<li>Keep backups in a place only you can open. They are not encrypted.</li>
+<li>Only run images from publishers you trust.</li>
+</ul>
+</div>
+<nav class="next" aria-label="More pages"><a href="#data-location"><span>Previous</span>Where your data is</a><a href="#troubleshooting"><span>Next</span>Troubleshooting</a></nav>
+</article>
+<article id="troubleshooting" data-name="Troubleshooting" data-group="Reference" hidden>
+<h1>Troubleshooting</h1>
+<div class="text">
+<p>Find the message you see. If it isn’t here, open <strong>Logs</strong> and look at <strong>Engine</strong>.</p>
+<h2 id="setting-up" data-name="Setting up">Setting up<a class="link" href="#setting-up" aria-label="Link to Setting up">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware virtualization is turned off</td>
+<td>Turn on VT-x or AMD-V. See <a href="#turn-on-virtualization">Install</a>.</td>
+</tr>
+<tr>
+<td>Windows does not let programs use its hypervisor</td>
+<td>Turn on Windows Hypervisor Platform. See <a href="#turn-on-virtualization">Install</a>.</td>
+</tr>
+<tr>
+<td>QEMU was downloaded but does not run on this computer</td>
+<td>Your security program may block it. Check its history, then try again.</td>
+</tr>
+<tr>
+<td>Download this Ubuntu version first</td>
+<td>Press <strong>Download</strong> for the system you chose.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="starting-and-stopping" data-name="Starting and stopping">Starting and stopping<a class="link" href="#starting-and-stopping" aria-label="Link to Starting and stopping">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This server needs … GB of memory</td>
+<td>Close some programs, stop another server, or give this one less memory in <strong>Settings</strong>.</td>
+</tr>
+<tr>
+<td>The server switched off while it was starting</td>
+<td>Look at <strong>Logs</strong>, then <strong>Server screen</strong>. Try again.</td>
+</tr>
+<tr>
+<td>The server is on, but it did not accept a login in time</td>
+<td>Your PC may be very busy. Press <strong>Force off</strong> and start it again.</td>
+</tr>
+<tr>
+<td>The server did not shut down in time</td>
+<td>Wait and press <strong>Stop</strong> again. Use <strong>Force off</strong> as a last resort.</td>
+</tr>
+<tr>
+<td>The new size did not work</td>
+<td>The server has its old size back. Choose a smaller one.</td>
+</tr>
+<tr>
+<td>A disk can grow but not shrink</td>
+<td>Choose the old disk size or more.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="troubleshooting-apps" data-name="Apps">Apps<a class="link" href="#troubleshooting-apps" aria-label="Link to Apps">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Message or problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Needs web access</td>
+<td>Stop the server, turn on <a href="#web-access">web access</a> and start it.</td>
+</tr>
+<tr>
+<td>Another tool is still being installed</td>
+<td>Wait for it. Tools are installed one at a time.</td>
+</tr>
+<tr>
+<td>Docker says the name is already in use</td>
+<td>Remove the old app, or choose another name.</td>
+</tr>
+<tr>
+<td>Docker says the port is already allocated</td>
+<td>Another app in the server uses it. Change the first number under <strong>Ports</strong>.</td>
+</tr>
+<tr>
+<td>The container runs, but its port could not be opened</td>
+<td>A program on your PC uses the number. Open another one in <a href="#ports">Ports</a>.</td>
+</tr>
+<tr>
+<td>Open shows an error page</td>
+<td>Press <strong>Logs</strong>. The app may still be starting, or it listens on <code>localhost</code> instead of <code>0.0.0.0</code>.</td>
+</tr>
+<tr>
+<td>This project doesn’t say how it starts</td>
+<td>Add a <code>start</code> script to <code>package.json</code>, or name the main file <code>server.js</code> or <code>index.js</code>.</td>
+</tr>
+<tr>
+<td>Kubernetes is starting</td>
+<td>Wait. The first start can take several minutes.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="troubleshooting-files" data-name="Files">Files<a class="link" href="#troubleshooting-files" aria-label="Link to Files">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The limit is 1,000 files and 100 MB in one copy</td>
+<td>Choose a smaller folder, or use <a href="#ssh">scp</a>.</td>
+</tr>
+<tr>
+<td>There’s nothing in that folder that can be copied</td>
+<td>Everything in it is on the <a href="#what-is-never-copied">never copied</a> list.</td>
+</tr>
+<tr>
+<td>The file changed since you opened it</td>
+<td>Close it, open it again and repeat your edit.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="public-links" data-name="Public links">Public links<a class="link" href="#public-links" aria-label="Link to Public links">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloudflare connected the link, but its new address does not work</td>
+<td>This happens sometimes with temporary links. Stop sharing and try again a few minutes later.</td>
+</tr>
+<tr>
+<td>The public link did not connect in time</td>
+<td>Check your internet connection and try again.</td>
+</tr>
+<tr>
+<td>“While you were logged into tailnet…”</td>
+<td>Two different Tailscale accounts were used. Try again with the same one on every page.</td>
+</tr>
+<tr>
+<td><strong>Open this page to continue</strong> opens a folder instead of the browser</td>
+<td>This happened in versions before December 23, 2026. Install the newer version, or use <strong>Copy its address</strong> where you see it.</td>
+</tr>
+<tr>
+<td>This server already has a Tailscale link</td>
+<td>Stop sharing the other app first.</td>
+</tr>
+<tr>
+<td>Cloudflare did not accept this address</td>
+<td>It may already be in use. Choose another word in front.</td>
+</tr>
+<tr>
+<td>Sign this server out first</td>
+<td>Open <strong>Settings</strong>, then <strong>Connected accounts</strong>. See <a href="#sign-out">Sign out</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="troubleshooting-backups" data-name="Backups">Backups<a class="link" href="#troubleshooting-backups" aria-label="Link to Backups">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This drive needs … GB of free space</td>
+<td>Free some space, or choose another folder.</td>
+</tr>
+<tr>
+<td>This backup was not found</td>
+<td>Connect the drive it’s on.</td>
+</tr>
+<tr>
+<td>This backup was changed or damaged</td>
+<td>Use another backup.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-window" data-name="The window">The window<a class="link" href="#the-window" aria-label="Link to The window">#</a></h2>
+<p><strong>The engine isn’t answering.</strong> Press <strong>Try again</strong>. If that doesn’t help, close Green Server from its icon next to the clock and open it again. Your servers stay on.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#security"><span>Previous</span>Security</a><a href="#faq"><span>Next</span>Questions and answers</a></nav>
+</article>
+<article id="faq" data-name="Questions and answers" data-group="Reference" hidden>
+<h1>Questions and answers</h1>
+<div class="text">
+<h3 id="does-my-computer-have-to-stay-on" data-name="Does my computer have to stay on?">Does my computer have to stay on?<a class="link" href="#does-my-computer-have-to-stay-on" aria-label="Link to Does my computer have to stay on?">#</a></h3>
+<p>Yes. Your server lives in your PC. When the PC is off or asleep, so are your apps.</p>
+<h3 id="will-it-slow-my-computer-down" data-name="Will it slow my computer down?">Will it slow my computer down?<a class="link" href="#will-it-slow-my-computer-down" aria-label="Link to Will it slow my computer down?">#</a></h3>
+<p>A running server uses the memory and processor you gave it. Press <strong>Personal</strong>, or stop the server, to get everything back.</p>
+<h3 id="does-it-cost-anything" data-name="Does it cost anything?">Does it cost anything?<a class="link" href="#does-it-cost-anything" aria-label="Link to Does it cost anything?">#</a></h3>
+<p>Green Server, QEMU, Ubuntu, Docker, Podman and k3s are free to use here. The temporary and permanent links are free for personal use. A domain of your own usually costs money each year.</p>
+<h3 id="can-friends-on-my-wi-fi-open-my-app" data-name="Can friends on my Wi-Fi open my app?">Can friends on my Wi-Fi open my app?<a class="link" href="#can-friends-on-my-wi-fi-open-my-app" aria-label="Link to Can friends on my Wi-Fi open my app?">#</a></h3>
+<p>Not directly. Ports open on your PC only. Use a <a href="#temporary-link">temporary link</a>.</p>
+<h3 id="can-i-use-wsl-or-docker-desktop-at-the-same-time" data-name="Can I use WSL or Docker Desktop at the same time?">Can I use WSL or Docker Desktop at the same time?<a class="link" href="#can-i-use-wsl-or-docker-desktop-at-the-same-time" aria-label="Link to Can I use WSL or Docker Desktop at the same time?">#</a></h3>
+<p>Green Server doesn’t need them and hasn’t been tested next to them. They share your memory and may use the same port numbers.</p>
+<h3 id="can-i-move-a-server-to-another-pc" data-name="Can I move a server to another PC?">Can I move a server to another PC?<a class="link" href="#can-i-move-a-server-to-another-pc" aria-label="Link to Can I move a server to another PC?">#</a></h3>
+<p>There is no button for it. Restoring on another PC hasn’t been tested.</p>
+<h3 id="why-is-it-called-localserver-in-some-places" data-name="Why is it called LocalServer in some places?">Why is it called LocalServer in some places?<a class="link" href="#why-is-it-called-localserver-in-some-places" aria-label="Link to Why is it called LocalServer in some places?">#</a></h3>
+<p>That was the first name. The data folder kept it.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#troubleshooting"><span>Previous</span>Troubleshooting</a><a href="#developers"><span>Next</span>How it is built</a></nav>
+</article>
+<article id="developers" data-name="How it is built" data-group="For developers" hidden>
+<h1>How it is built</h1>
+<div class="text">
+<p>Green Server is a Rust workspace with two crates and no web build step.</p>
+<div class="code"><pre><code class="language-text">Window (HTML, CSS, JavaScript in WebView2)
+   │  Tauri commands
+crates/desktop     window, tray, Docker, kubectl, files, project copying
+   │  Rust calls
+crates/engine      servers, QEMU, images, ports, links, backups, schedules
+   │  QEMU control socket and SSH
+Ubuntu virtual machine      QEMU 11.2, Windows Hypervisor Platform
+</code></pre><button type="button">Copy</button></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Virtual machines behind an interface</td>
+<td><code>crates/engine/src/backend.rs</code>, <code>qemu.rs</code></td>
+</tr>
+<tr>
+<td>Server life cycle, sizes, ports</td>
+<td><code>crates/engine/src/servers.rs</code></td>
+</tr>
+<tr>
+<td>Web access filter</td>
+<td><code>crates/engine/src/proxy.rs</code></td>
+</tr>
+<tr>
+<td>Public links</td>
+<td><code>crates/engine/src/live/</code></td>
+</tr>
+<tr>
+<td>Backups</td>
+<td><code>crates/engine/src/backup.rs</code></td>
+</tr>
+<tr>
+<td>Schedules, power and clock</td>
+<td><code>crates/engine/src/schedule.rs</code>, <code>watch.rs</code></td>
+</tr>
+<tr>
+<td>Window commands</td>
+<td><code>crates/desktop/src/main.rs</code></td>
+</tr>
+<tr>
+<td>Docker, kubectl and files</td>
+<td><code>crates/desktop/src/guest.rs</code></td>
+</tr>
+<tr>
+<td>Interface</td>
+<td><code>crates/desktop/ui/</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="check-your-changes" data-name="Check your changes">Check your changes<a class="link" href="#check-your-changes" aria-label="Link to Check your changes">#</a></h2>
+<div class="code"><pre><code class="language-powershell">cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo build --workspace
+</code></pre><button type="button">Copy</button></div>
+<h2 id="test-on-a-real-server" data-name="Test on a real server">Test on a real server<a class="link" href="#test-on-a-real-server" aria-label="Link to Test on a real server">#</a></h2>
+<p>Use a throwaway folder. <code>download</code> fetches Ubuntu, and <code>setup</code> fetches QEMU.</p>
+<div class="code"><pre><code class="language-powershell">cargo run -p engine --example setup -- C:\gs-test
+cargo run -p engine --example download -- C:\gs-test ubuntu-24.04
+cargo run -p engine --example milestone -- C:\gs-test
+cargo run -p engine --example workloads -- C:\gs-test create start node python game docker build k3s kubernetes stop start restarted
+</code></pre><button type="button">Copy</button></div>
+<p>The <code>workloads</code> example also has the steps <code>backup</code>, <code>size</code>, <code>pair</code>, <code>schedule</code> and <code>clock</code>. <code>schedule</code> needs the server off. The other four need it on.</p>
+<h2 id="add-a-command-to-the-window" data-name="Add a command to the window">Add a command to the window<a class="link" href="#add-a-command-to-the-window" aria-label="Link to Add a command to the window">#</a></h2>
+<ol>
+<li>Write the function in <code>crates/desktop/src/main.rs</code> and add it to the handler list.</li>
+<li>Name it in <code>build.rs</code>.</li>
+<li>Allow it in <code>capabilities/main.json</code>.</li>
+</ol>
+<p>All three must agree, because the window may only call commands that are listed. It never sends a Windows path or a program to run. It sends names and choices, and Rust decides.</p>
+<h2 id="environment-variable" data-name="Environment variable">Environment variable<a class="link" href="#environment-variable" aria-label="Link to Environment variable">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GREEN_FEWER_RIGHTS=1</code></td>
+<td>Starts QEMU with low integrity and almost no privileges. It protects your files from changes, not from being read. Off by default.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<nav class="next" aria-label="More pages"><a href="#faq"><span>Previous</span>Questions and answers</a><a href="#engine-api"><span>Next</span>Engine API</a></nav>
+</article>
+<article id="engine-api" data-name="Engine API" data-group="For developers" hidden>
+<h1>Engine API</h1>
+<div class="text">
+<p>The public methods of <code>engine::Engine</code>. Long jobs return at once and report their progress through the method in the last column.</p>
+<div class="code"><pre><code class="language-rust">use engine::{Engine, NewServer};
+
+let engine = Engine::open()?;
+let id = engine.create(NewServer {
+    name: &quot;my-server&quot;.into(),
+    image: &quot;ubuntu-26.04&quot;.into(),
+    vcpus: 2,
+    memory_mib: 2048,
+    disk_gib: 20,
+    internet: true,
+})?;
+// Wait until `servers()` shows it as stopped, then:
+engine.start(&amp;id)?;
+</code></pre><button type="button">Copy</button></div>
+<p>QEMU and the image must be downloaded first.</p>
+<h2 id="computer-and-downloads" data-name="Computer and downloads">Computer and downloads<a class="link" href="#computer-and-downloads" aria-label="Link to Computer and downloads">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+<th>Follow with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Method"><code>open()</code>, <code>open_at(root)</code></td>
+<td data-l="Does">Opens the data folder</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>host()</code></td>
+<td data-l="Does">Describes this PC and what is missing</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>setup_backend()</code>, <code>cancel_backend_setup()</code></td>
+<td data-l="Does">Downloads QEMU</td>
+<td data-l="Follow with"><code>backend_setup()</code></td>
+</tr>
+<tr>
+<td data-l="Method"><code>images()</code></td>
+<td data-l="Does">Lists the Ubuntu versions</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>download_image(id)</code>, <code>cancel_download(id)</code></td>
+<td data-l="Does">Downloads one</td>
+<td data-l="Follow with"><code>images()</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="engine-api-servers" data-name="Servers">Servers<a class="link" href="#engine-api-servers" aria-label="Link to Servers">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+<th>Follow with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Method"><code>servers()</code></td>
+<td data-l="Does">Lists servers and their state</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>create(NewServer)</code></td>
+<td data-l="Does">Makes a stopped server, returns its id</td>
+<td data-l="Follow with"><code>servers()</code></td>
+</tr>
+<tr>
+<td data-l="Method"><code>start(id)</code>, <code>stop(id)</code></td>
+<td data-l="Does">Power on, or a clean shutdown</td>
+<td data-l="Follow with"><code>servers()</code></td>
+</tr>
+<tr>
+<td data-l="Method"><code>kill(id)</code></td>
+<td data-l="Does">Cuts the power</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>delete(id)</code></td>
+<td data-l="Does">Erases a stopped server</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>resize(id, vcpus, memory_mib, disk_gib)</code></td>
+<td data-l="Does">Changes a stopped server</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>sizes(id)</code></td>
+<td data-l="Does">Suggests Hosting and Balanced sizes</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>change_size(id, vcpus, memory_mib)</code></td>
+<td data-l="Does">Same, with a restart if it’s on</td>
+<td data-l="Follow with"><code>servers()</code></td>
+</tr>
+<tr>
+<td data-l="Method"><code>set_internet(id, on)</code></td>
+<td data-l="Does">Web access, on a stopped server</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>stop_all()</code></td>
+<td data-l="Does">Asks every server to stop</td>
+<td data-l="Follow with"><code>servers()</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="inside-a-server" data-name="Inside a server">Inside a server<a class="link" href="#inside-a-server" aria-label="Link to Inside a server">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+<th>Follow with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Method"><code>exec(id, argv, stdin)</code></td>
+<td data-l="Does">Runs one program and waits</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>shell_open(id, cols, rows, output)</code></td>
+<td data-l="Does">Opens an interactive shell</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>stats(id)</code></td>
+<td data-l="Does">Processor, memory, disk, network</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>components(id)</code></td>
+<td data-l="Does">Docker, Podman and k3s versions</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>install_component(id, name)</code></td>
+<td data-l="Does">Installs <code>docker</code>, <code>podman</code> or <code>k3s</code></td>
+<td data-l="Follow with"><code>components(id)</code></td>
+</tr>
+<tr>
+<td data-l="Method"><code>log(id, after)</code>, <code>console(id)</code></td>
+<td data-l="Does">Engine log, server screen</td>
+<td data-l="Follow with"></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ports-and-public-links" data-name="Ports and public links">Ports and public links<a class="link" href="#ports-and-public-links" aria-label="Link to Ports and public links">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+<th>Follow with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Method"><code>ports(id)</code></td>
+<td data-l="Does">Lists open ports</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>publish(id, guest, host)</code>, <code>unpublish(id, host)</code></td>
+<td data-l="Does">Opens or closes a TCP port</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>publish_as(…)</code>, <code>unpublish_as(…)</code></td>
+<td data-l="Does">Same, for TCP or UDP</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>providers()</code></td>
+<td data-l="Does">Companies that carry links</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>terms_accepted(p)</code>, <code>accept_terms(p)</code></td>
+<td data-l="Does">Reads or records the person’s consent</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>go_live(id, port, p, mails)</code></td>
+<td data-l="Does">Makes a link. No mails means everyone.</td>
+<td data-l="Follow with"><code>live(id)</code></td>
+</tr>
+<tr>
+<td data-l="Method"><code>go_live_at(id, port, p, address)</code></td>
+<td data-l="Does">Same, on the person’s own domain</td>
+<td data-l="Follow with"><code>live(id)</code></td>
+</tr>
+<tr>
+<td data-l="Method"><code>go_offline(id, port)</code></td>
+<td data-l="Does">Closes a link</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>connect(p)</code>, <code>disconnect(p)</code></td>
+<td data-l="Does">An account shared by all servers</td>
+<td data-l="Follow with"><code>account(p)</code></td>
+</tr>
+<tr>
+<td data-l="Method"><code>sign_out(id, p)</code>, <code>forget_account(id, p)</code></td>
+<td data-l="Does">Removes a server from an account</td>
+<td data-l="Follow with"></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="backups-schedules-and-power" data-name="Backups, schedules and power">Backups, schedules and power<a class="link" href="#backups-schedules-and-power" aria-label="Link to Backups, schedules and power">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+<th>Follow with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Method"><code>backup(id, folder)</code>, <code>cancel_backup(id)</code></td>
+<td data-l="Does">Copies a stopped server</td>
+<td data-l="Follow with"><code>backup_progress(id)</code></td>
+</tr>
+<tr>
+<td data-l="Method"><code>backups()</code>, <code>delete_backup(b)</code></td>
+<td data-l="Does">Lists or deletes</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>restore(b, name)</code></td>
+<td data-l="Does">Makes a new server from a backup</td>
+<td data-l="Follow with"><code>servers()</code></td>
+</tr>
+<tr>
+<td data-l="Method"><code>schedule(id)</code>, <code>set_schedule(id, slots)</code></td>
+<td data-l="Does">Weekly start and stop times</td>
+<td data-l="Follow with"></td>
+</tr>
+<tr>
+<td data-l="Method"><code>power()</code>, <code>set_power(awake, percent)</code></td>
+<td data-l="Does">Keep awake, low battery level</td>
+<td data-l="Follow with"></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errors" data-name="Errors">Errors<a class="link" href="#errors" aria-label="Link to Errors">#</a></h2>
+<p>Every method that can fail returns <code>engine::Error</code> with three fields: <code>code</code>, a fixed word for programs, <code>message</code>, a sentence for people, and <code>detail</code>, the original text of the cause.</p>
+</div>
+<nav class="next" aria-label="More pages"><a href="#developers"><span>Previous</span>How it is built</a><i></i></nav>
+</article>
+</main>
+<nav id="toc" aria-label="On this page"></nav>
+</div>
+</div>
+<dialog id="zoom" aria-label="Enlarged picture"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
+<script>
+{
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const pages = $$("main > article");
+const side = $("#side"), menu = $("#menu"), toc = $("#toc"), q = $("#q"), hits = $("#hits"), zoom = $("#zoom");
+
+// Shows the page that holds the element named in the address, then goes to it.
+function show() {
+  const target = document.getElementById(location.hash.slice(1)) ?? pages[0];
+  const page = target.closest("main > article") ?? pages[0];
+  for (const other of pages) other.hidden = other !== page;
+  for (const link of $$("a", side)) {
+    const here = link.hash === "#" + page.id;
+    link.toggleAttribute("aria-current", here);
+    if (here) { link.setAttribute("aria-current", "page"); link.scrollIntoView({ block: "nearest" }); }
+  }
+  const parts = page.dataset.toc === "no" ? [] : $$("h2", page);
+  toc.replaceChildren();
+  if (parts.length > 1) {
+    const title = document.createElement("strong");
+    title.textContent = "On this page";
+    toc.append(title, ...parts.map(part => link("#" + part.id, part.dataset.name)));
+  }
+  closeMenu();
+  if (target === page) scrollTo(0, 0); else target.scrollIntoView();
+}
+
+function link(href, text) {
+  const a = document.createElement("a");
+  a.href = href;
+  a.textContent = text;
+  return a;
+}
+
+function closeMenu() { side.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }
+menu.addEventListener("click", () => {
+  menu.setAttribute("aria-expanded", side.classList.toggle("open"));
+  scrollTo(0, 0);
+});
+
+// The search looks at each part of each page: its heading and the text below it.
+const parts = pages.flatMap(page => {
+  const title = page.dataset.name, found = [{ id: page.id, name: title, page: page.dataset.group, text: "" }];
+  // The A to Z list leads straight to the page of each feature.
+  if (page.id === "a-to-z") return found.concat($$("td a", page).map(a => ({ id: a.hash.slice(1), name: a.textContent, page: "A to Z", text: a.closest("tr").textContent }))).map(ready);
+  for (const node of $(".text", page).children) {
+    if (/^H[23]$/.test(node.tagName)) found.push({ id: node.id, name: node.dataset.name, page: title, text: "" });
+    else found.at(-1).text += " " + node.textContent;
+  }
+  return found.map(ready);
+});
+function ready(part) {
+  return { ...part, low: part.name.toLowerCase(), all: (part.page + " " + part.name + " " + part.text).toLowerCase() };
+}
+
+function search() {
+  const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  hits.hidden = !words.length;
+  if (!words.length) return;
+  const score = part => words.reduce((sum, word) => sum + (part.low === word ? 9 : part.low.startsWith(word) ? 6 : part.low.includes(word) ? 4 : 1), 0) + (part.id === "a-to-z" ? -9 : 0);
+  const best = parts.filter(part => words.every(word => part.all.includes(word))).sort((a, b) => score(b) - score(a)).slice(0, 12);
+  hits.replaceChildren(...best.map((part, index) => {
+    const a = link("#" + part.id, ""), name = document.createElement("b"), where = document.createElement("span");
+    name.textContent = part.name;
+    where.textContent = part.page;
+    a.append(name, where);
+    a.classList.toggle("on", index === 0);
+    return a;
+  }));
+  if (!best.length) {
+    const none = document.createElement("p");
+    none.textContent = "Nothing found. Try one shorter word, or open the A to Z list.";
+    hits.append(none);
+  }
+}
+q.addEventListener("input", search);
+q.addEventListener("focus", search);
+q.addEventListener("keydown", event => {
+  const all = $$("a", hits), now = all.findIndex(a => a.classList.contains("on"));
+  if (event.key === "Escape") { hits.hidden = true; return; }
+  if (event.key === "Enter" && all[now]) { all[now].click(); return; }
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  if (!step || !all.length) return;
+  event.preventDefault();
+  all[now]?.classList.remove("on");
+  const next = all[(now + step + all.length) % all.length];
+  next.classList.add("on");
+  next.scrollIntoView({ block: "nearest" });
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { event.preventDefault(); q.focus(); }
+});
+document.addEventListener("click", async event => {
+  const a = event.target.closest('a[href^="#"]');
+  if (a && a.hash === location.hash) show();
+  if (a?.closest("#hits")) { q.value = ""; q.blur(); hits.hidden = true; }
+  else if (!event.target.closest(".find")) hits.hidden = true;
+  const picture = event.target.closest("figure button");
+  if (picture) {
+    const small = $("img", picture), large = $("img", zoom);
+    large.src = small.src;
+    large.alt = small.alt;
+    zoom.showModal();
+  }
+  if (event.target === zoom) zoom.close();
+  const copy = event.target.closest(".code button");
+  if (copy) {
+    try { await navigator.clipboard.writeText($("pre", copy.parentElement).textContent.trimEnd()); copy.textContent = "Copied"; }
+    catch { copy.textContent = "Select and copy"; }
+    setTimeout(() => copy.textContent = "Copy", 1600);
+  }
+});
+addEventListener("hashchange", show);
+show();
+}
+</script>
+</body>
+</html>
