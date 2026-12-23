@@ -114,6 +114,7 @@ Find the message you see. If it isn’t here, open **Logs** and look at **Engine
 | Docker says the name is already in use | Remove the old app, or choose another name. |
 | Docker says the port is already allocated | Another app in the server uses it. Change the first number under **Ports**. |
 | The container runs, but its port could not be opened | A program on your PC uses the number. Open another one in [Ports](#ports). |
+| The browser shows an old page, such as “Welcome to nginx!” | Check that the address ends in your app’s port, such as `:8080`. Then press **Ctrl+F5** to load the newest page. |
 | Open shows an error page | Press **Logs**. The app may still be starting, or it listens on `localhost` instead of `0.0.0.0`. |
 | This project doesn’t say how it starts | Add a `start` script to `package.json`, or name the main file `server.js` or `index.js`. |
 | Kubernetes is starting | Wait. The first start can take several minutes. |
