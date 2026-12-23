@@ -16,6 +16,8 @@ Only the newest release gets fixes.
 
 ## What it does not protect
 
+Nobody independent has reviewed the security yet. Treat the list above as what the code is made to do.
+
 - An app you put online can be attacked like any other website. Everything in that server is then at risk. Keep important data elsewhere, and make backups.
 - The company that carries a public link can read what passes through it.
 - Other programs that run as your Windows user can read your servers' disks.

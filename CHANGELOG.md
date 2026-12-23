@@ -6,4 +6,6 @@ The first public version. Expect rough edges, and keep backups of anything impor
 - Public links through Cloudflare or Tailscale, or your own domain
 - Backups, schedules, terminal, files and logs
 
+Tested on one laptop only. The README lists what has not been tested yet.
+
 The installer is not signed yet, so Windows may show a warning. `SHA256SUMS.txt` holds its checksum.
