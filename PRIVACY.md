@@ -62,4 +62,6 @@ Deleting a server in the app erases its disk. Backups stay until you delete them
 
 If this text changes, the new version comes with a new version of the app, and older versions stay visible on GitHub.
 
-Contact: CONTACT ADDRESS TO BE ADDED BEFORE RELEASE
+Contact: https://github.com/priyaranjan21
+
+Messages on GitHub can be public, so leave out anything private.

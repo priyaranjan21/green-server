@@ -2,6 +2,8 @@
 
 **Turn your Windows PC into a real Linux server, without giving up your PC.**
 
+[Support this project on Ko-fi](https://ko-fi.com/priyaranjan)
+
 ![Green Server showing a running server as a house with one lit window for each app](docs/img/overview.webp)
 
 Green Server runs Ubuntu inside your computer, in a virtual machine of its own. Host a website, a Node.js or Python app, a database, a game server or a small Kubernetes cluster. Put it online when you want to, and take your computer back when you're done.
@@ -88,6 +90,10 @@ cargo deny check
 ```
 
 `cargo deny` needs `cargo install --locked cargo-deny` once. The programs in `crates/engine/examples` test a real server from start to finish. `workloads.rs` lists its steps.
+
+## Support this project
+
+Green Server is free. If it saves you a hosting bill or teaches you something, you can [support its development on Ko-fi](https://ko-fi.com/priyaranjan). Starring the repository and telling a friend help too.
 
 ## Contribute
 
