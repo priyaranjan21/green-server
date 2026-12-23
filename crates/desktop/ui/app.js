@@ -10,7 +10,7 @@
   // Everything shown comes from the engine. Null means "not known", and is drawn as a dash.
   const S = {
     host: null, images: [], servers: null, next: null, asking: null, fatal: null, id: null, tab: "overview", busy: new Set(), sure: null,
-    parts: null, partsTrouble: null, runtime: null, boxes: [], pictures: [], cluster: null, ports: [], log: [], screen: "", samples: [], stats: null,
+    parts: null, partsTrouble: null, runtime: null, boxes: [], listed: false, pictures: [], cluster: null, ports: [], log: [], screen: "", samples: [], stats: null,
     trouble: null, form: null, output: null, listing: null, doc: null, going: null, project: null, draft: null, setup: null, live: [], names: {}, sharing: null, providers: [],
     backups: [], place: null, restoring: null, leaving: null, sizes: [], copied: null, power: null, plan: [], signIn: null, support: {},
   };
@@ -181,7 +181,7 @@
   function overview(one) {
     const on = one.state === "running", live = S.boxes.filter((box) => box.state === "running"), ssh = sshCommand(one);
     const [title, text] = {
-      creating: ["Building your server", "This takes a moment."], starting: ["Your server is waking up", "Linux is starting, just like a real computer."], running: ["Your server is running", live.length ? `${live.length} ${live.length === 1 ? "app is" : "apps are"} running. Each lit window is one app.` : "It’s ready for its first app. Each window in the house is a place for one."],
+      creating: ["Building your server", "This takes a moment."], starting: ["Your server is waking up", "Linux is starting, just like a real computer."], running: ["Your server is running", live.length ? `${live.length} ${live.length === 1 ? "app is" : "apps are"} running. Each lit window is one app.` : !S.listed ? "Looking for your apps." : "It’s ready for its first app. Each window in the house is a place for one."],
       stopping: ["Your server is shutting down", "Apps are closing and files are being saved."], copying: ["Your server is being backed up", "Its apps are away until the copy is done and checked."], stopped: ["Your server is asleep", "It uses no memory or processor now. Its files are kept."], failed: ["Your server couldn’t be made", "The reason is below. You can delete it in Settings and try again."],
     }[one.state];
     const room = (box) => html`<button class="room" data-key="${box.id}" data-act="tab" data-tab="containers">${icon(appIcon(box.image))}<span>${box.name}</span><small>${box.image.split("/").at(-1)}</small></button>`;
@@ -275,7 +275,7 @@
         <label class="check wide"><input type="checkbox" id="c-open" checked>Let this computer open its ports</label>
         <div class="wide row"><button class="go" ${busy("run")}>${S.busy.has("run") ? html`<span class="spin">${icon("refresh-cw")}</span>Downloading and starting…` : html`${icon("play")}Run`}</button></div></form>` : ""}
       ${S.boxes.some((box) => box.runtime === S.runtime) ? table(["Name", "State", "Ports", ""], S.boxes.filter((box) => box.runtime === S.runtime).map((box) => { const on = box.state === "running", key = `box-${box.id}`; return html`<tr data-key="${box.id}"><td class="name"><span class="state">${icon(appIcon(box.image))}${box.name}</span><small title="${box.image}">${box.image}</small></td><td>${light(on ? "good" : box.state === "exited" ? "" : "wait", box.status.replace("Less than a second", "1 second").replace(/About an? /, "1 "))}</td><td class="small"><code>${[...new Set(box.ports.split(", ").map((port) => port.replace(/^(0\.0\.0\.0|\[::\]|::):/, "").replace("->", " → ").replace("/tcp", "")))].join(", ")}</code></td>
-        <td><div class="row">${on ? doors(box).map((port, i, all) => html`${visit(port, all.length > 1)}${shareButton(port, box.name)}`) : ""}<button data-act="box" data-name="${box.id}" data-action="${on ? "stop" : "start"}" ${busy(key)}>${icon(on ? "square" : "play")}${on ? "Stop" : "Start"}</button>${on ? html`<button data-act="box" data-name="${box.id}" data-action="restart" ${busy(key)}>${icon("rotate-cw")}Restart</button>` : ""}<button data-act="box-logs" data-name="${box.id}" data-title="${box.name}">${icon("scroll-text")}Logs</button>${risky(key, "Remove", "Really remove", "box", { name: box.id, action: "remove" })}</div></td></tr>`; }), "") : blank("container", "No apps yet", "Press Run an app and pick an example to start.")}
+        <td><div class="row">${on ? doors(box).map((port, i, all) => html`${visit(port, all.length > 1)}${shareButton(port, box.name)}`) : ""}<button data-act="box" data-name="${box.id}" data-action="${on ? "stop" : "start"}" ${busy(key)}>${icon(on ? "square" : "play")}${on ? "Stop" : "Start"}</button>${on ? html`<button data-act="box" data-name="${box.id}" data-action="restart" ${busy(key)}>${icon("rotate-cw")}Restart</button>` : ""}<button data-act="box-logs" data-name="${box.id}" data-title="${box.name}">${icon("scroll-text")}Logs</button>${risky(key, "Remove", "Really remove", "box", { name: box.id, action: "remove" })}</div></td></tr>`; }), "") : S.listed ? blank("container", "No apps yet", "Press Run an app and pick an example to start.") : S.trouble ? "" : progress(null, "Looking for your apps")}
       ${output()}
       ${S.pictures.length ? html`<section class="block"><h2>Downloaded images</h2>${table(["Image", "Size", "Made", ""], S.pictures.map((image) => html`<tr><td><code>${image.name}</code></td><td class="small">${image.size}</td><td class="small">${image.created}</td><td><div class="row">${risky(`box-${image.id}`, "Remove", "Really remove", "box", { name: image.id, action: "remove_image" })}</div></td></tr>`), "")}</section>` : ""}</section>`;
   }
@@ -504,6 +504,20 @@
     let queue = opened.catch(() => {});
     const send = (command, extra) => { queue = queue.then(() => (one.ended ? null : invoke(command, { shell: key, ...extra }))).catch((error) => { if (!one.ended) complain(error); }); };
     term.onData((text) => send("shell_write", { text }));
+    // As in Windows Terminal: Ctrl+V pastes, and Ctrl+C copies when text is selected. Otherwise Ctrl+C goes to the server.
+    term.attachCustomKeyEventHandler((event) => {
+      const key = event.key.toLowerCase();
+      if (!event.ctrlKey || event.altKey || event.metaKey) return true;
+      // The page pastes by itself when the terminal leaves the key alone.
+      if (key === "v") return false;
+      if (key !== "c" || !term.hasSelection()) return true;
+      if (event.type === "keydown") {
+        event.preventDefault();
+        ACTIONS.copy({ text: term.getSelection() });
+        term.clearSelection();
+      }
+      return false;
+    });
     term.onResize(({ cols, rows }) => send("shell_resize", { cols, rows }));
     try {
       await opened;
@@ -540,13 +554,13 @@
   const LOADERS = {
     async overview(id) {
       const boxes = await readBoxes(runtimes()), stats = await invoke("stats", { id });
-      return { boxes, stats, samples: [...S.samples, stats].slice(-60) };
+      return { boxes, listed: true, stats, samples: [...S.samples, stats].slice(-60) };
     },
     async containers(id) {
       const names = runtimes(), runtime = names.includes(S.runtime) ? S.runtime : names[0];
       if (!runtime) return { runtime };
       const [boxes, pictures, ports] = await Promise.all([readBoxes(names), invoke("container_images", { id, runtime }), invoke("ports", { id })]);
-      return { runtime, boxes, pictures, ports };
+      return { runtime, boxes, listed: true, pictures, ports };
     },
     kubernetes: async (id) => (installed("k3s") ? { cluster: await invoke("cluster", { id }) } : null),
     files: async (id) => (S.doc ? null : { listing: await invoke("list_files", { id, path: S.listing?.path ?? null }) }),
@@ -587,7 +601,7 @@
       }
       if (!running()) {
         for (const key of [...shells.keys()]) closeShell(key);
-        Object.assign(S, { parts: null, boxes: [], pictures: [], cluster: null, samples: [], stats: null, closedAll: false, live: [], sharing: null });
+        Object.assign(S, { parts: null, boxes: [], listed: false, pictures: [], cluster: null, samples: [], stats: null, closedAll: false, live: [], sharing: null });
       }
     } catch (error) {
       if (!stale()) { S.fatal = problem(error); render(); }
@@ -718,7 +732,7 @@
   function select(id) {
     if (id === S.id) return;
     for (const key of [...shells.keys()]) closeShell(key);
-    Object.assign(S, { id, tab: "overview", shellTrouble: null, parts: null, partsTrouble: null, partsTrouble: null, runtime: null, boxes: [], pictures: [], cluster: null, ports: [], log: [], screen: "", samples: [], stats: null, trouble: null, form: null, output: null, listing: null, doc: null, going: null, project: null, draft: null, closedAll: false, live: [], names: {}, sharing: null });
+    Object.assign(S, { id, tab: "overview", shellTrouble: null, parts: null, partsTrouble: null, partsTrouble: null, runtime: null, boxes: [], listed: false, pictures: [], cluster: null, ports: [], log: [], screen: "", samples: [], stats: null, trouble: null, form: null, output: null, listing: null, doc: null, going: null, project: null, draft: null, closedAll: false, live: [], names: {}, sharing: null });
   }
 
   // Runs one request, blocks its own button meanwhile, then shows the engine's new answer.
