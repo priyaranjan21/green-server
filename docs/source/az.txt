@@ -26,6 +26,7 @@ Go live | Apps, Ports | Give an app a public address | go-live
 Hosting | Overview | Give the server up to half of your PC | sharing-pc
 House picture | Overview | Every lit window is a running app | overview-details
 Images | Apps | See and remove downloaded app packages | manage-an-app
+Installer | Releases page on GitHub | Install Green Server without administrator rights | install
 Invited visitors | Go live | Only chosen emails can open a link | temporary-link
 Keep awake | Settings | Stop the PC from sleeping while a server is on | keep-this-computer-awake
 Kept folders (volumes) | Apps, More choices | Data that survives when an app is removed | more-choices
@@ -61,6 +62,8 @@ Terminal | Terminal | A Linux shell with several tabs | terminal
 Tray icon | Next to the clock | Open or close Green Server | background
 Ubuntu versions | New server | 26.04 LTS or 24.04 LTS | first-server
 UDP | Apps, Ports | For games that need it | ports
+Uninstall | Windows Settings | Remove the app and keep your servers | uninstall
+Update | Releases page on GitHub | Run the newer installer over the old version | update
 Uptime monitor | Apps | Tells you when a website is down | the-examples
 Variables | Apps, More choices | Settings given to an app | more-choices
 Web access | New server, Settings | Let the server reach public websites | web-access

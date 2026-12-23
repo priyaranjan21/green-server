@@ -238,7 +238,7 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 <article id="install" data-name="Install Green Server" data-group="Start here" hidden>
 <h1>Install Green Server</h1>
 <div class="text">
-<p>There is no ready-made installer yet, so you start Green Server from its source code. You do this once. After that you open it like any other program.</p>
+<p>The installer is small and needs no administrator rights. The big downloads, QEMU and Ubuntu, come later in the app.</p>
 <h2 id="what-your-computer-needs" data-name="What your computer needs">What your computer needs<a class="link" href="#what-your-computer-needs" aria-label="Link to What your computer needs">#</a></h2>
 <div class="scroll"><table>
 <thead>
@@ -271,19 +271,44 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 </tbody>
 </table></div>
 <p>You don’t need administrator rights to run Green Server. You may need them once, to turn on a Windows feature.</p>
-<h2 id="build-and-open-it" data-name="Build and open it">Build and open it<a class="link" href="#build-and-open-it" aria-label="Link to Build and open it">#</a></h2>
+<h2 id="download-and-install-it" data-name="Download and install it">Download and install it<a class="link" href="#download-and-install-it" aria-label="Link to Download and install it">#</a></h2>
 <ol>
-<li>Install <a rel="noopener" href="https://rustup.rs">Rust</a>. Its installer offers the Microsoft C++ build tools too. Accept them.</li>
-<li>Open PowerShell in the folder that holds the Green Server source code.</li>
-<li>Run this command. The first time takes several minutes.</li>
+<li>Open the <a rel="noopener" href="https://github.com/priyaranjan21/green-server/releases">Releases page</a> of Green Server on GitHub.</li>
+<li>Under the newest version, download the file that ends in <code>x64-setup.exe</code>. For version 0.3.0 it’s <code>Green-Server_0.3.0_x64-setup.exe</code>.</li>
+<li><a href="#check-your-download">Check the file</a>, then open it.</li>
+<li>On <strong>Welcome to Green Server Setup</strong>, press <strong>Next</strong>.</li>
+<li><strong>Choose Install Location</strong> proposes a folder of your own user. You can leave it. When you press <strong>Next</strong>, the installation starts right away. It needs about 15 MB.</li>
+<li>On <strong>Installation Complete</strong>, press <strong>Next</strong>.</li>
+<li>On the last page, leave <strong>Run Green Server</strong> ticked and press <strong>Finish</strong>. Untick <strong>Create desktop shortcut</strong> if you don’t want one.</li>
 </ol>
-<div class="code"><pre><code class="language-powershell">cargo run --locked -p desktop
+<p>The Green Server window opens. Now <a href="#first-server">create your first server</a>.</p>
+<h2 id="check-your-download" data-name="Check your download">Check your download<a class="link" href="#check-your-download" aria-label="Link to Check your download">#</a></h2>
+<p>The installer isn’t signed yet, so Windows or your browser may warn you about it. A warning alone doesn’t tell you whether the file is good. This check shows that it’s the file we published:</p>
+<ol>
+<li>On the Releases page, open <code>SHA256SUMS.txt</code>.</li>
+<li>Open PowerShell in your Downloads folder and run this command.</li>
+<li>Compare the long number with the one in the text file. Capital and small letters don’t matter.</li>
+</ol>
+<div class="code"><pre><code class="language-powershell">Get-FileHash .\Green-Server*.exe
 </code></pre><button type="button">Copy</button></div>
-<p>The Green Server window opens. Node.js isn’t needed for this.</p>
-<div class="admonition note">
-<p class="admonition-title">To open it later without PowerShell</p>
-<p>Run <code>cargo build --release --locked -p desktop</code>. Then open <code>target\release\desktop.exe</code>. You can pin it to the taskbar.</p>
+<div class="admonition danger">
+<p class="admonition-title">If the numbers differ, don’t open the file</p>
+<p>Delete it and download it again, only from the Releases page.</p>
 </div>
+<h2 id="update" data-name="Update">Update<a class="link" href="#update" aria-label="Link to Update">#</a></h2>
+<p>Green Server doesn’t update itself. Close it, then download the newer installer and run it over the old version. Your servers are kept in a different folder.</p>
+<div class="admonition note">
+<p class="admonition-title">Back up first</p>
+<p>Installing the same version again left servers untouched in our test. Going from one version to a newer one hasn’t been tried yet, so make a <a href="#backups">backup</a> of anything important.</p>
+</div>
+<h2 id="uninstall" data-name="Uninstall">Uninstall<a class="link" href="#uninstall" aria-label="Link to Uninstall">#</a></h2>
+<ol>
+<li>Close Green Server, also in the <a href="#background">background</a>.</li>
+<li>Open Windows <strong>Settings</strong>, then <strong>Apps</strong>, then <strong>Installed apps</strong>.</li>
+<li>Find Green Server and choose <strong>Uninstall</strong>.</li>
+<li>Leave <strong>Delete the application data</strong> unticked. We haven’t tested what it removes.</li>
+</ol>
+<p>Your servers and downloads stay on your PC. To remove them too, see <a href="#remove-green-server-completely">Remove Green Server completely</a>.</p>
 <h2 id="turn-on-virtualization" data-name="Turn on virtualization">Turn on virtualization<a class="link" href="#turn-on-virtualization" aria-label="Link to Turn on virtualization">#</a></h2>
 <p>Green Server checks this for you on its first page. If something is missing, it says so in red.</p>
 <figure><button type="button" aria-label="Enlarge picture"><img src="img/setup-problem.webp" width="534" height="292" loading="lazy" alt="A missing Windows feature, and how to fix it."></button><figcaption>A missing Windows feature, and how to fix it.</figcaption></figure>
@@ -347,6 +372,10 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 <li>When the website appears in the list, press <strong>Open</strong>.</li>
 </ol>
 <p>Your browser shows the nginx welcome page from your own server. Next, <a href="#host-website">host your own website</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Already have a website on another server?</p>
+<p>Two servers can’t use the same port on your PC, so the app says that 8080 is taken. Open the <a href="#ports">Ports</a> tab and open port 8080 of this server under another number, such as 8081.</p>
+</div>
 </div>
 <nav class="next" aria-label="More pages"><a href="#install"><span>Previous</span>Install Green Server</a><a href="#features-status"><span>Next</span>What works today</a></nav>
 </article>
@@ -362,6 +391,14 @@ figcaption{margin-top:8px;color:var(--soft);font-size:14px}
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Installing, installing again and uninstalling</td>
+<td><span class="state ok">Tested</span></td>
+</tr>
+<tr>
+<td>Updating to a newer version</td>
+<td><span class="state no">Not tested yet</span></td>
+</tr>
 <tr>
 <td>Create, start, stop, force off and delete a server</td>
 <td><span class="state ok">Tested</span></td>
@@ -1803,6 +1840,11 @@ kubectl describe deployment web
 <td data-l="Where">Apps</td>
 </tr>
 <tr>
+<td data-l="Feature"><a href="#install">Installer</a></td>
+<td data-l="What it does">Install Green Server without administrator rights</td>
+<td data-l="Where">Releases page on GitHub</td>
+</tr>
+<tr>
 <td data-l="Feature"><a href="#temporary-link">Invited visitors</a></td>
 <td data-l="What it does">Only chosen emails can open a link</td>
 <td data-l="Where">Go live</td>
@@ -2110,6 +2152,16 @@ kubectl describe deployment web
 <td data-l="Where">Apps, Ports</td>
 </tr>
 <tr>
+<td data-l="Feature"><a href="#uninstall">Uninstall</a></td>
+<td data-l="What it does">Remove the app and keep your servers</td>
+<td data-l="Where">Windows Settings</td>
+</tr>
+<tr>
+<td data-l="Feature"><a href="#update">Update</a></td>
+<td data-l="What it does">Run the newer installer over the old version</td>
+<td data-l="Where">Releases page on GitHub</td>
+</tr>
+<tr>
 <td data-l="Feature"><a href="#the-examples">Uptime monitor</a></td>
 <td data-l="What it does">Tells you when a website is down</td>
 <td data-l="Where">Apps</td>
@@ -2309,10 +2361,13 @@ kubectl describe deployment web
 <p>Each backup is a folder named <code>green-server-&lt;name&gt;-&lt;id&gt;</code>. It holds <code>disk.qcow2</code>, the complete disk, and <code>backup.json</code>, with the settings and a fingerprint that shows whether the copy is intact. It needs nothing else, so you can move the whole folder to another drive.</p>
 <h2 id="remove-green-server-completely" data-name="Remove Green Server completely">Remove Green Server completely<a class="link" href="#remove-green-server-completely" aria-label="Link to Remove Green Server completely">#</a></h2>
 <ol>
-<li>Delete your servers in the app.</li>
+<li>In the app, sign out of <a href="#sign-out">connected accounts</a> and remove <a href="#remove-an-address">addresses</a> you no longer need.</li>
+<li>Delete your servers.</li>
 <li>Untick <strong>Open Green Server in the background when I sign in to Windows</strong>.</li>
-<li>Close Green Server and delete the <code>LocalServer</code> folder and the program.</li>
+<li>Close Green Server and <a href="#uninstall">uninstall it</a>.</li>
+<li>Delete the <code>LocalServer</code> folder, and the folders called <code>app.localserver.desktop</code> in <code>%APPDATA%</code> and <code>%LOCALAPPDATA%</code>.</li>
 </ol>
+<p>Backups in a folder you chose yourself stay until you delete them.</p>
 </div>
 <nav class="next" aria-label="More pages"><a href="#limits"><span>Previous</span>Limits and defaults</a><a href="#security"><span>Next</span>Security</a></nav>
 </article>
@@ -2619,6 +2674,19 @@ Ubuntu virtual machine      QEMU 11.2, Windows Hypervisor Platform
 </tr>
 </tbody>
 </table></div>
+<h2 id="build-it-yourself" data-name="Build it yourself">Build it yourself<a class="link" href="#build-it-yourself" aria-label="Link to Build it yourself">#</a></h2>
+<ol>
+<li>Install stable <a rel="noopener" href="https://rustup.rs">Rust</a>. Its installer offers the Microsoft C++ build tools too. Accept them.</li>
+<li>Open PowerShell in the folder that holds the source code.</li>
+<li>Run this command. The first time takes several minutes. Node.js isn’t needed.</li>
+</ol>
+<div class="code"><pre><code class="language-powershell">cargo run --locked -p desktop
+</code></pre><button type="button">Copy</button></div>
+<p>To make the installer:</p>
+<div class="code"><pre><code class="language-powershell">cargo install --locked tauri-cli --version &quot;^2&quot;
+cd crates/desktop
+cargo tauri build -- --locked
+</code></pre><button type="button">Copy</button></div>
 <h2 id="check-your-changes" data-name="Check your changes">Check your changes<a class="link" href="#check-your-changes" aria-label="Link to Check your changes">#</a></h2>
 <div class="code"><pre><code class="language-powershell">cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings

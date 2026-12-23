@@ -51,9 +51,13 @@ Each backup is a folder named `green-server-<name>-<id>`. It holds `disk.qcow2`,
 
 ## Remove Green Server completely
 
-1. Delete your servers in the app.
-2. Untick **Open Green Server in the background when I sign in to Windows**.
-3. Close Green Server and delete the `LocalServer` folder and the program.
+1. In the app, sign out of [connected accounts](#sign-out) and remove [addresses](#remove-an-address) you no longer need.
+2. Delete your servers.
+3. Untick **Open Green Server in the background when I sign in to Windows**.
+4. Close Green Server and [uninstall it](#uninstall).
+5. Delete the `LocalServer` folder, and the folders called `app.localserver.desktop` in `%APPDATA%` and `%LOCALAPPDATA%`.
+
+Backups in a folder you chose yourself stay until you delete them.
 
 @@ security | Reference | Security
 What protects your PC, and what is up to you.
@@ -192,6 +196,24 @@ Ubuntu virtual machine      QEMU 11.2, Windows Hypervisor Platform
 | Window commands | `crates/desktop/src/main.rs` |
 | Docker, kubectl and files | `crates/desktop/src/guest.rs` |
 | Interface | `crates/desktop/ui/` |
+
+## Build it yourself
+
+1. Install stable [Rust](https://rustup.rs). Its installer offers the Microsoft C++ build tools too. Accept them.
+2. Open PowerShell in the folder that holds the source code.
+3. Run this command. The first time takes several minutes. Node.js isn’t needed.
+
+```powershell
+cargo run --locked -p desktop
+```
+
+To make the installer:
+
+```powershell
+cargo install --locked tauri-cli --version "^2"
+cd crates/desktop
+cargo tauri build -- --locked
+```
 
 ## Check your changes
 

@@ -38,7 +38,7 @@ The **i** icon beside the name Green Server opens [About](#about-app), on every 
     The pictures show the app’s own screens filled with sample data. Your names, sizes and times will differ. Select a picture to enlarge it.
 
 @@ install | Start here | Install Green Server
-There is no ready-made installer yet, so you start Green Server from its source code. You do this once. After that you open it like any other program.
+The installer is small and needs no administrator rights. The big downloads, QEMU and Ubuntu, come later in the app.
 
 ## What your computer needs
 
@@ -52,20 +52,48 @@ There is no ready-made installer yet, so you start Green Server from its source 
 
 You don’t need administrator rights to run Green Server. You may need them once, to turn on a Windows feature.
 
-## Build and open it
+## Download and install it
 
-1. Install [Rust](https://rustup.rs). Its installer offers the Microsoft C++ build tools too. Accept them.
-2. Open PowerShell in the folder that holds the Green Server source code.
-3. Run this command. The first time takes several minutes.
+1. Open the [Releases page](https://github.com/priyaranjan21/green-server/releases) of Green Server on GitHub.
+2. Under the newest version, download the file that ends in `x64-setup.exe`. For version 0.3.0 it’s `Green-Server_0.3.0_x64-setup.exe`.
+3. [Check the file](#check-your-download), then open it.
+4. On **Welcome to Green Server Setup**, press **Next**.
+5. **Choose Install Location** proposes a folder of your own user. You can leave it. When you press **Next**, the installation starts right away. It needs about 15 MB.
+6. On **Installation Complete**, press **Next**.
+7. On the last page, leave **Run Green Server** ticked and press **Finish**. Untick **Create desktop shortcut** if you don’t want one.
+
+The Green Server window opens. Now [create your first server](#first-server).
+
+## Check your download
+
+The installer isn’t signed yet, so Windows or your browser may warn you about it. A warning alone doesn’t tell you whether the file is good. This check shows that it’s the file we published:
+
+1. On the Releases page, open `SHA256SUMS.txt`.
+2. Open PowerShell in your Downloads folder and run this command.
+3. Compare the long number with the one in the text file. Capital and small letters don’t matter.
 
 ```powershell
-cargo run --locked -p desktop
+Get-FileHash .\Green-Server*.exe
 ```
 
-The Green Server window opens. Node.js isn’t needed for this.
+!!! danger "If the numbers differ, don’t open the file"
+    Delete it and download it again, only from the Releases page.
 
-!!! note "To open it later without PowerShell"
-    Run `cargo build --release --locked -p desktop`. Then open `target\release\desktop.exe`. You can pin it to the taskbar.
+## Update
+
+Green Server doesn’t update itself. Close it, then download the newer installer and run it over the old version. Your servers are kept in a different folder.
+
+!!! note "Back up first"
+    Installing the same version again left servers untouched in our test. Going from one version to a newer one hasn’t been tried yet, so make a [backup](#backups) of anything important.
+
+## Uninstall
+
+1. Close Green Server, also in the [background](#background).
+2. Open Windows **Settings**, then **Apps**, then **Installed apps**.
+3. Find Green Server and choose **Uninstall**.
+4. Leave **Delete the application data** unticked. We haven’t tested what it removes.
+
+Your servers and downloads stay on your PC. To remove them too, see [Remove Green Server completely](#remove-green-server-completely).
 
 ## Turn on virtualization
 
@@ -136,11 +164,16 @@ On **Overview**, find **Tools in this server** and press **Install** under **Doc
 
 Your browser shows the nginx welcome page from your own server. Next, [host your own website](#host-website).
 
+!!! note "Already have a website on another server?"
+    Two servers can’t use the same port on your PC, so the app says that 8080 is taken. Open the [Ports](#ports) tab and open port 8080 of this server under another number, such as 8081.
+
 @@ features-status | Start here | What works today
 Green Server is young. This page says plainly what has been tried on real servers, so you know what to rely on. The tests ran on one Windows 11 Home laptop with 16 GB of memory in December 2026.
 
 | Feature | State |
 |---|---|
+| Installing, installing again and uninstalling | {ok} |
+| Updating to a newer version | {no} |
 | Create, start, stop, force off and delete a server | {ok} |
 | Docker, Podman and Kubernetes (k3s) | {ok} |
 | Node.js, Python, website, database and block game apps | {ok} |
