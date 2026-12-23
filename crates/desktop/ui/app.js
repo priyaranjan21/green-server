@@ -69,7 +69,7 @@
   const LOGO = new Markup('<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 14h18v11a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z" fill="#34c77b"/><path d="M14.700 4a2 2 0 0 1 2.600 0l11.200 9.600c1.200 1 .5 2.900-1 2.900h-23c-1.500 0-2.200-1.900-1-2.900z" fill="#fff"/><path d="M11.700 25.600c-1-5 2.600-7.900 9.300-7.900.5 6.200-2.300 8.900-6.300 8.900-1.200 0-2.300-.4-3-1z" fill="#0c3324"/><path d="M12.200 25.800c1.700-2.600 3.500-4.100 6-5.300" stroke="#34c77b" stroke-width=".9" stroke-linecap="round" fill="none"/></svg>');
   function drawRail() {
     const { host } = S;
-    draw(rail, html`<div class="brand">${LOGO}Green Server</div>
+    draw(rail, html`<div class="brand">${LOGO}Green Server<button data-act="about" aria-label="About Green Server" title="About Green Server" aria-haspopup="dialog">${icon("info")}</button></div>
       <nav class="places" aria-label="Servers">${S.servers?.length ? html`<p>Your servers</p>${S.servers.map((one) => html`<button data-act="select" data-id="${one.id}" ${one.id === S.id ? html`aria-current="page"` : ""}><i class="dot ${dot(one.state)}"></i><span>${one.name}</span></button>`)}
         <button class="add" data-act="select" data-id="" ${S.id === null ? html`aria-current="page"` : ""}>${icon("plus")}<span>Add a server</span></button>` : ""}</nav>
       ${host ? html`<div class="pc"><strong>This computer</strong><span>${icon("cpu")}${host.cpu_model ?? "Processor not known"}</span><span>${icon("memory-stick")}${mib(host.memory_mib)} memory</span><span>${icon("hard-drive")}${mib(host.free_disk_mib)} free on disk</span></div>` : ""}`);
@@ -157,7 +157,8 @@
   }
 
   /* One server */
-  const support = () => (S.support.donate || S.support.code ? html`<section class="block" data-key="support"><h2>Support Green Server</h2><p class="lead">Green Server is free and open source.</p><div class="row">${S.support.donate ? html`<button data-act="support" data-page="donate">${icon("heart")}Support this project</button>` : ""}${S.support.code ? html`<button data-act="support" data-page="code">${icon("external-link")}See the code on GitHub</button>` : ""}</div></section>` : "");
+  const supportButtons = () => html`${S.support.donate ? html`<button data-act="support" data-page="donate">${icon("heart")}Support this project</button>` : ""}${S.support.code ? html`<button data-act="support" data-page="code">${icon("external-link")}See the code on GitHub</button>` : ""}`;
+  const support = () => html`<section class="block" data-key="support"><h2>About Green Server</h2><p class="lead">See what Green Server does with your data${S.support.donate ? ", or help keep it going" : ""}.</p><div class="row">${supportButtons()}<button data-act="about" data-page="privacy" aria-haspopup="dialog">${icon("shield-check")}Privacy policy</button></div></section>`;
   const TABS = [["overview", "Overview", "layout-dashboard"], ["terminal", "Terminal", "square-terminal"], ["containers", "Apps", "boxes"], ["kubernetes", "Kubernetes", "ship-wheel"], ["files", "Files", "folder"], ["network", "Ports", "waypoints"], ["backups", "Backups", "archive"], ["logs", "Logs", "scroll-text"], ["settings", "Settings", "settings"]];
   function serverTop(one) {
     const power = one.state === "running" ? html`<button data-act="power" data-action="stop" ${busy("power")}>${icon("square")}Stop</button>` : one.state === "stopped" ? wake() : "";
@@ -683,6 +684,29 @@
   listen();
   invoke("support_pages").then((pages) => { S.support = pages; });
 
+  /* About */
+  const about = document.getElementById("about");
+  // The policy is a plain text file: headings, lists and paragraphs.
+  const policy = (text) => (text ?? "").trim().split(/\r?\n\s*\r?\n/).map((part) => {
+    const lines = part.split(/\r?\n/);
+    if (/^#+ /.test(part)) return html`<h3>${lines[0].replace(/^#+ /, "")}</h3>${lines.length > 1 ? policy(lines.slice(1).join("\n")) : ""}`;
+    const first = lines.findIndex((line) => line.startsWith("- "));
+    if (first < 0) return html`<p>${part}</p>`;
+    const items = lines.slice(first).join("\n").slice(2).split("\n- ");
+    return html`${first ? html`<p>${lines.slice(0, first).join(" ")}</p>` : ""}<ul>${items.map((item) => html`<li>${item}</li>`)}</ul>`;
+  });
+  function showAbout(part) {
+    draw(about, html`<div class="row between"><h2 id="about-title">About Green Server</h2><button class="text" data-act="about-close" aria-label="Close">${icon("x")}</button></div>
+      <p>Green Server turns this computer into a server of your own. Version ${S.support.version}.</p>
+      <div class="row">${supportButtons()}</div>
+      <details><summary>Privacy policy</summary><div class="policy">${policy(S.support.privacy)}</div></details>`);
+    const details = about.querySelector("details");
+    details.open = part === "privacy";
+    about.showModal();
+    about.scrollTop = 0;
+    if (details.open) details.querySelector("summary").focus();
+  }
+
   let timer;
   async function loop() {
     clearTimeout(timer);
@@ -870,6 +894,8 @@
     "backup-place": () => work("backup-place", () => invoke("choose_backup_place"), (place) => { S.place = place; }),
     "backup-usual": () => work("backup-place", () => invoke("usual_backup_place"), (place) => { S.place = place; }),
     "plan-remove": ({ index }) => savePlan(S.plan.filter((_, i) => i !== Number(index))),
+    about: ({ page }) => showAbout(page),
+    "about-close": () => about.close(),
     support: ({ page }) => work("support", () => invoke("open_support", { page })),
     "leave-no"() { leave.close(); },
     "leave-hide"() { leave.close(); invoke("leave", { hide: true }).catch(complain); },

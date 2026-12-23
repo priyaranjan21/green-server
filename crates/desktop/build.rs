@@ -81,6 +81,15 @@ const COMMANDS: &[&str] = &[
 ];
 
 fn main() {
+    // The privacy policy is built into the app, so a release can't go out with a gap in it.
+    let policy = concat!(env!("CARGO_MANIFEST_DIR"), "/../../PRIVACY.md");
+    println!("cargo:rerun-if-changed={policy}");
+    let policy = std::fs::read_to_string(policy).expect("PRIVACY.md");
+    assert!(
+        std::env::var("PROFILE").as_deref() != Ok("release")
+            || !policy.contains("TO BE ADDED BEFORE RELEASE"),
+        "PRIVACY.md still needs a contact address"
+    );
     let manifest = tauri_build::AppManifest::new().commands(COMMANDS);
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest))
         .expect("Tauri build configuration");

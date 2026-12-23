@@ -363,8 +363,10 @@ fn open_page(app: State<App>, provider: String, page: Page) -> Result<()> {
 }
 
 /// Green Server's own pages. While an address is empty, the window shows no button for it.
-const DONATE: &str = "";
-const CODE: &str = "";
+const DONATE: &str = "https://ko-fi.com/priyaranjan";
+const CODE: &str = "https://github.com/priyaranjan21/green-server";
+/// The same file that GitHub shows, built in so that it can be read without internet.
+const PRIVACY: &str = include_str!("../../../PRIVACY.md");
 
 #[derive(Clone, Copy, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -387,6 +389,8 @@ impl Support {
 struct SupportPages {
     donate: bool,
     code: bool,
+    version: &'static str,
+    privacy: &'static str,
 }
 
 #[tauri::command]
@@ -394,6 +398,8 @@ fn support_pages() -> SupportPages {
     SupportPages {
         donate: Support::Donate.address().is_some(),
         code: Support::Code.address().is_some(),
+        version: env!("CARGO_PKG_VERSION"),
+        privacy: PRIVACY,
     }
 }
 
